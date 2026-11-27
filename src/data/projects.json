@@ -1,7 +1,6 @@
 [
   {
     "id": 1,
-    "state": "main",
     "name": "Hireterra",
     "category": "first",
     "image": "img/portfolio-1.png",
@@ -9,7 +8,6 @@
   },
   {
     "id": 2,
-    "state": "main",
     "name": "L'Oreal",
     "category": "second",
     "image": "img/portfolio-2.png",
@@ -17,7 +15,6 @@
   },
   {
     "id": 3,
-    "state": "main",
     "name": "Shu Uemura",
     "category": "third",
     "image": "img/portfolio-3.png",
@@ -25,7 +22,6 @@
   },
   {
     "id": 4,
-    "state": "main",
     "name": "Graphyte",
     "category": "first",
     "image": "img/portfolio-4.png",
@@ -33,7 +29,6 @@
   },
   {
     "id": 5,
-    "state": "main",
     "name": "IT Tutor",
     "category": "second",
     "image": "img/portfolio-5.png",
@@ -41,7 +36,6 @@
   },
   {
     "id": 6,
-    "state": "main",
     "name": "Epicentr",
     "category": "third",
     "image": "img/portfolio-6.png",

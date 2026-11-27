@@ -34,7 +34,7 @@
             </h2>
             <h2 class="typed-text-output d-inline font-weight-lighter text-white"></h2>
             <div class="typed-text d-none">
-              <%= positions.map(position => position.title).join(', ') %>
+              <%= specializations.map(specialization => specialization.title).join(', ') %>
             </div>
             <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
               <a href="<%= pagePath('print-resume', language) %>" class="btn btn-outline-light me-5" target="_blank" rel="noopener"><%= text.printResume %></a>

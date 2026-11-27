@@ -1,7 +1,6 @@
 [
   {
     "id": 1,
-    "state": "draft",
     "title": { "en": "Cost Calculation Algorithms in RAUZ Mode", "ru": "Алгоритмы расчета себестоимости в режиме РАУЗ", "ua": "Алгоритми розрахунку собівартості в режимі РАУЗ", "bg": "Алгоритми за изчисляване на себестойността в режим РАУЗ" },
     "startDate": "2014-04-01",
     "description": {
@@ -13,7 +12,6 @@
   },
   {
     "id": 2,
-    "state": "draft",
     "title": { "en": "SAP Courses", "ru": "Курсы SAP", "ua": "Курси SAP", "bg": "Курсове по SAP" },
     "startDate": "2008-06-01",
     "endDate": "2008-09-01",
@@ -26,7 +24,6 @@
   },
   {
     "id": 3,
-    "state": "draft",
     "title": { "en": "Accountant", "ru": "Бухгалтер", "ua": "Бухгалтер", "bg": "Счетоводител" },
     "institution": { "en": "Perspektiva - XXI Century Specialized Training Center", "ru": "Специализированный учебный центр «Перспектива - XXI век»", "ua": "Спеціалізований навчальний центр «Перспектива - XXI століття»", "bg": "Специализиран учебен център „Перспектива - XXI век“" },
     "startDate": "2005-12-01",

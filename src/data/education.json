@@ -1,7 +1,6 @@
 [
   {
     "id": 1,
-    "state": "main",
     "title": {
       "en": "Bachelor in Computer Production",
       "ru": "Бакалавр компьютерного производства",
@@ -25,7 +24,6 @@
   },
   {
     "id": 2,
-    "state": "main",
     "title": {
       "en": "Military Service",
       "ru": "Военная служба",
@@ -49,7 +47,6 @@
   },
   {
     "id": 3,
-    "state": "main",
     "title": {
       "en": "Master in Applied Mathematic",
       "ru": "Магистр прикладной математики",
@@ -73,7 +70,6 @@
   },
   {
     "id": 4,
-    "state": "main",
     "title": {
       "en": "Full Stack Developer",
       "ru": "Full Stack разработчик",

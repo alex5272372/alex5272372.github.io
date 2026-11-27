@@ -1,7 +1,6 @@
 [
 	{
 		"id": 1,
-		"state": "draft",
 		"title": { "en": "Lead 1C Programmer", "ru": "Ведущий программист 1С", "ua": "Провідний програміст 1С", "bg": "Водещ програмист 1С" },
 		"description": {
 			"en": "Seeking professional growth and the opportunity to strengthen programming knowledge, skills, and practices.",
@@ -12,7 +11,6 @@
 	},
 	{
 		"id": 2,
-		"state": "draft",
 		"title": { "en": "Full Stack JavaScript Developer", "ru": "Full Stack JavaScript разработчик", "ua": "Full Stack JavaScript розробник", "bg": "Full Stack JavaScript разработчик" },
 		"description": {
 			"en": "Seeking a Full Stack Developer position on a team of professionals. Interested in expanding web and software development experience, increasing knowledge, and solving a variety of challenges.",
@@ -23,7 +21,6 @@
 	},
 	{
 		"id": 3,
-		"state": "draft",
 		"title": { "en": "Software Development Engineer", "ru": "Инженер по разработке программного обеспечения", "ua": "Інженер з розробки програмного забезпечення", "bg": "Инженер по софтуерна разработка" },
 		"description": {
 			"en": "Result-driven Software Development Engineer with over 10 years of experience delivering high-quality solutions across payroll and HR, e-commerce, and enterprise systems. Skilled in TypeScript, C#, Node.js, React.js, cloud services, database optimization, and integrations. Collaborative problem-solver focused on performance and scalability.",
@@ -34,7 +31,6 @@
 	},
 	{
 		"id": 4,
-		"state": "main",
 		"title": { "en": "Full Stack Developer & Web Developer", "ru": "Full Stack и веб-разработчик", "ua": "Full Stack і веброзробник", "bg": "Full Stack и уеб разработчик" },
 		"description": {
 			"en": "To succeed in an environment of growth and excellence and earn a job that provides me job Satisfaction and self-development and helps me achieve personal as well as organization goals. I want to work in an environment, which provides more avenues in the fields of software engineering. I want to obtain a position of responsibility that utilizes my skills and experience and am keen to work in an environment where I can enrich my knowledge. My goal is to become associated with a company where I can utilize my skills and gain further experience while enhancing the company's productivity and reputation.",
@@ -45,7 +41,6 @@
 	},
 	{
 		"id": 5,
-		"state": "draft",
 		"title": { "en": "Full Stack Developer", "ru": "Full Stack разработчик", "ua": "Full Stack розробник", "bg": "Full Stack разработчик" },
 		"description": {
 			"en": "Ever since I was a little kid, software development has been my passion. For 30 years, I discover something new every day. As a result, I got something more than just skills. It is the ability to quickly learn new technologies. I`m looking for position of Web Developer to become part of a team of professionals and positive people. I want to increase my knowledge and enhance experience in web development. In the future, I want to expand the experience in the field of software development, solution of various challenges.",

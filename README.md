@@ -32,14 +32,13 @@ The English pages use `index.html` and `print-resume.html`. Russian, Ukrainian, 
 
 ## Updating portfolio content
 
-Portfolio content is stored in JSON files in `src/data/`. Each record has a `state` field:
+Content is stored in JSON files in `src/data/`. The files `src/datasets/portfolio.json` and `src/datasets/print-resume.json` select records independently for the portfolio and printable resume. Each section contains an array of IDs corresponding to records in the matching data file; the array order determines display order. Language records use their `code` as the identifier.
 
-- `main` records are included in the rendered site.
-- `draft` records are retained in the data but hidden.
-
-To change which records are rendered, edit the relevant JSON file and set the record's state. The shared `appState` in `src/templateData.js` is set to `main`; keep it that way to render the published records.
+To show or hide a record, add or remove its identifier in the relevant dataset. Records not selected by a dataset remain in the data files. Each identifier must be unique within its data file and dataset section; missing or duplicate references fail the build.
 
 Translatable data fields use objects with `en`, `ru`, `ua`, and `bg` keys. Language-independent values such as dates, URLs, and technology names remain shared. Interface labels are translated in `src/translations.js`. Ukrainian uses `ua` as the data key and `uk` as the HTML language tag.
+
+Certification records can include an optional `certificateNumber`, which is displayed with the title.
 
 Available content files:
 
@@ -51,7 +50,7 @@ Available content files:
 | `experience.json` | Work experience |
 | `interests.json` | Interests |
 | `languages.json` | Languages |
-| `positions.json` | Animated position titles |
+| `specializations.json` | Animated specialization titles |
 | `projects.json` | Portfolio projects |
 | `recommendations.json` | Recommendations |
 | `skills.json` | Skills |

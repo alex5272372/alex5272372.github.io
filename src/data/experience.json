@@ -1,7 +1,6 @@
 [
   {
     "id": 1,
-    "state": "draft",
     "title": { "en": "Computer Engineer", "ru": "Компьютерный инженер", "ua": "Комп'ютерний інженер", "bg": "Компютърен инженер" },
     "company": { "en": "Bobrovytsia Professional College", "ru": "Бобровицкий профессиональный колледж", "ua": "Бобровицький фаховий коледж", "bg": "Бобровицки професионален колеж" },
     "startDate": "2000-05-16",
@@ -17,7 +16,6 @@
   },
   {
     "id": 2,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": "Ukrposhta",
     "startDate": "2001-07-31",
@@ -32,7 +30,6 @@
   },
   {
     "id": 3,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": { "en": "Naftogaz of Ukraine", "ru": "Нафтогаз Украины", "ua": "Нафтогаз України", "bg": "Нафтогаз на Украйна" },
     "startDate": "2001-09-14",
@@ -47,7 +44,6 @@
   },
   {
     "id": 4,
-    "state": "draft",
     "title": { "en": "First-category technician", "ru": "Техник первой категории", "ua": "Технік першої категорії", "bg": "Техник първа категория" },
     "company": "Ukrtelecom",
     "startDate": "2002-10-01",
@@ -62,7 +58,6 @@
   },
   {
     "id": 5,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": { "en": "Viaduk-Telecom CJSC", "ru": "ЗАО «Виадук-Телеком»", "ua": "ЗАТ «Віадук-Телеком»", "bg": "ЗАД „Виадук-Телеком“" },
     "startDate": "2004-07-01",
@@ -80,7 +75,6 @@
   },
   {
     "id": 6,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": { "en": "Yumis LLC (Soyuzagrokomplekt)", "ru": "ООО «Юмис» (Союзагрокомплект)", "ua": "ТОВ «Юміс» (Союзагрокомплект)", "bg": "ООД „Юмис“ (Союзагрокомплект)" },
     "startDate": "2005-06-09",
@@ -97,7 +91,6 @@
   },
   {
     "id": 7,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": { "en": "Ukrprominvest Corporation", "ru": "Корпорация «Укрпроминвест»", "ua": "Корпорація «Укрпромінвест»", "bg": "Корпорация „Укрпроминвест“" },
     "startDate": "2006-12-01",
@@ -114,7 +107,6 @@
   },
   {
     "id": 8,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": { "en": "Tulchinmyaso LLC", "ru": "ООО «Тульчинмясо»", "ua": "ТОВ «Тульчинм'ясо»", "bg": "ООД „Тулчинмясо“" },
     "startDate": "2008-11-21",
@@ -131,7 +123,6 @@
   },
   {
     "id": 9,
-    "state": "draft",
     "title": { "en": "Application Programmer", "ru": "Прикладной программист", "ua": "Прикладний програміст", "bg": "Приложен програмист" },
     "company": "UGMK",
     "startDate": "2009-05-21",
@@ -152,7 +143,6 @@
   },
   {
     "id": 10,
-    "state": "draft",
     "title": { "en": "1C Freelancer", "ru": "Фрилансер 1С", "ua": "Фрилансер 1С", "bg": "1С фрийлансър" },
     "company": { "en": "Freelance", "ru": "Фриланс", "ua": "Фриланс", "bg": "Свободна практика" },
     "startDate": "2010-01-23",
@@ -170,7 +160,6 @@
   },
   {
     "id": 11,
-    "state": "draft",
     "title": { "en": "Head of 1C Development", "ru": "Руководитель разработки 1С", "ua": "Керівник розробки 1С", "bg": "Ръководител на разработката на 1С" },
     "company": { "en": "Compenta LLC", "ru": "ООО «Компента»", "ua": "ТОВ «Компента»", "bg": "ООД „Компента“" },
     "startDate": "2010-03-15",
@@ -188,7 +177,6 @@
   },
   {
     "id": 12,
-    "state": "draft",
     "title": { "en": "Lead Software Engineer", "ru": "Ведущий инженер-программист", "ua": "Провідний інженер-програміст", "bg": "Водещ софтуерен инженер" },
     "company": { "en": "Mobilochka LLC", "ru": "ООО «Мобилочка»", "ua": "ТОВ «Мобілочка»", "bg": "ООД „Мобилочка“" },
     "startDate": "2011-07-15",
@@ -205,7 +193,6 @@
   },
   {
     "id": 13,
-    "state": "draft",
     "title": { "en": "Software Engineer", "ru": "Инженер-программист", "ua": "Інженер-програміст", "bg": "Софтуерен инженер" },
     "company": { "en": "Agromars Complex LLC", "ru": "ООО «Комплекс Агромарс»", "ua": "ТОВ «Комплекс Агромарс»", "bg": "ООД „Комплекс Агромарс“" },
     "startDate": "2011-11-16",
@@ -218,7 +205,6 @@
   },
   {
     "id": 14,
-    "state": "draft",
     "title": { "en": "Software Engineer", "ru": "Инженер-программист", "ua": "Інженер-програміст", "bg": "Софтуерен инженер" },
     "company": { "en": "Alcohol Traditions LLC", "ru": "ООО «Алкогольные традиции»", "ua": "ТОВ «Алкогольні традиції»", "bg": "ООД „Алкохолни традиции“" },
     "startDate": "2012-03-13",
@@ -237,7 +223,6 @@
   },
   {
     "id": 15,
-    "state": "draft",
     "title": { "en": "Lead Programmer", "ru": "Ведущий программист", "ua": "Провідний програміст", "bg": "Водещ програмист" },
     "company": { "en": "Imperial Group of Companies", "ru": "Группа компаний «Империал»", "ua": "Група компаній «Імперіал»", "bg": "Група компании „Империал“" },
     "startDate": "2012-10-01",
@@ -257,7 +242,6 @@
   },
   {
     "id": 16,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": "Socar Energy Ukraine",
     "startDate": "2015-09-01",
@@ -276,7 +260,6 @@
   },
   {
     "id": 17,
-    "state": "draft",
     "title": { "en": "Programmer", "ru": "Программист", "ua": "Програміст", "bg": "Програмист" },
     "company": "Triumph Media Group",
     "startDate": "2016-08-11",
@@ -294,7 +277,6 @@
   },
   {
     "id": 18,
-    "state": "draft",
     "title": { "en": "Software Developer", "ru": "Разработчик программного обеспечения", "ua": "Розробник програмного забезпечення", "bg": "Софтуерен разработчик" },
     "company": "Epicentr K",
     "startDate": "2017-06-02",
@@ -314,7 +296,6 @@
   },
   {
     "id": 19,
-    "state": "draft",
     "title": { "en": "Software Development Engineer", "ru": "Инженер по разработке программного обеспечения", "ua": "Інженер з розробки програмного забезпечення", "bg": "Инженер по софтуерна разработка" },
     "company": "Astound Commerce",
     "startDate": "2019-08-01",
@@ -339,7 +320,6 @@
   },
   {
     "id": 20,
-    "state": "main",
     "title": { "en": "Software Development Engineer", "ru": "Инженер по разработке программного обеспечения", "ua": "Інженер з розробки програмного забезпечення", "bg": "Инженер по софтуерна разработка" },
     "company": "Intecracy Group",
     "startDate": "2020-02-02",
@@ -363,7 +343,6 @@
   },
   {
     "id": 21,
-    "state": "main",
     "title": { "en": "Full Stack Developer", "ru": "Full Stack разработчик", "ua": "Full Stack розробник", "bg": "Full Stack разработчик" },
     "company": "Svitla Systems",
     "startDate": "2020-10-02",
@@ -393,7 +372,6 @@
   },
   {
     "id": 22,
-    "state": "main",
     "title": { "en": "Full-stack Software Development Engineer", "ru": "Full-stack инженер по разработке программного обеспечения", "ua": "Full-stack інженер з розробки програмного забезпечення", "bg": "Full-stack инженер по софтуерна разработка" },
     "company": "Vialto Partners",
     "startDate": "2023-01-01",
@@ -420,7 +398,6 @@
   },
   {
     "id": 23,
-    "state": "main",
     "title": { "en": "Full-stack Software Development Engineer", "ru": "Full-stack инженер по разработке программного обеспечения", "ua": "Full-stack інженер з розробки програмного забезпечення", "bg": "Full-stack инженер по софтуерна разработка" },
     "company": "Trinetix",
     "startDate": "2024-06-11",

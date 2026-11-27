@@ -20,7 +20,7 @@ export default {
   plugins: Object.keys(locales).flatMap(language =>
     ['index', 'print-resume'].map(page => new HtmlWebpackPlugin({
       filename: pagePath(page, language),
-      template: `./src/${page}.ejs?language=${language}`
+      template: `./src/${page}.ejs?language=${language}&dataset=${page === 'index' ? 'portfolio' : 'print-resume'}`
     }))
   ),
   module: {
@@ -52,11 +52,12 @@ export default {
         test: /\.(ejs|html)$/i,
         loader: 'html-loader',
         options: {
-          preprocessor: (content, loaderContext) => ejs.render(content, templateData(
-            new URLSearchParams(loaderContext.resourceQuery.slice(1)).get('language')
-          ), {
-            filename: loaderContext.resourcePath
-          }),
+          preprocessor: (content, loaderContext) => {
+            const parameters = new URLSearchParams(loaderContext.resourceQuery.slice(1))
+            return ejs.render(content, templateData(parameters.get('language'), parameters.get('dataset')), {
+              filename: loaderContext.resourcePath
+            })
+          },
           sources: { list: ['...'] }
         }
       },

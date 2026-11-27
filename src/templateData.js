@@ -9,10 +9,44 @@ import certifications from './data/certifications.json' with { type: 'json' }
 import languages from './data/languages.json' with { type: 'json' }
 import training from './data/training.json' with { type: 'json' }
 import interests from './data/interests.json' with { type: 'json' }
-import positions from './data/positions.json' with { type: 'json' }
+import specializations from './data/specializations.json' with { type: 'json' }
+import portfolio from './datasets/portfolio.json' with { type: 'json' }
+import printResume from './datasets/print-resume.json' with { type: 'json' }
 import { locales, messages, pagePath } from './translations.js'
 
-const appState = 'main'
+const collections = {
+  projects, education, experience, skills, recommendations, summary, personalInfo,
+  certifications, languages, training, interests, specializations
+}
+const datasets = { portfolio, 'print-resume': printResume }
+
+export function resolveDataset(dataset, sources) {
+  for (const section of Object.keys(dataset)) {
+    if (!Object.hasOwn(sources, section)) throw new Error(`Unknown dataset section: ${section}`)
+  }
+
+  return Object.fromEntries(Object.entries(sources).map(([section, records]) => {
+    const identifiers = dataset[section]
+    if (!Array.isArray(identifiers)) throw new Error(`Missing identifier array for dataset section: ${section}`)
+
+    const recordsById = new Map()
+    for (const record of records) {
+      const id = section === 'languages' ? record.code : record.id
+      if (id === undefined || recordsById.has(id)) throw new Error(`Missing or duplicate identifier in ${section}: ${id}`)
+      recordsById.set(id, record)
+    }
+
+    const selected = new Set()
+    const items = identifiers.map(id => {
+      if (selected.has(id)) throw new Error(`Duplicate identifier in dataset section ${section}: ${id}`)
+      if (!recordsById.has(id)) throw new Error(`Unknown identifier in dataset section ${section}: ${id}`)
+      selected.add(id)
+      return recordsById.get(id)
+    })
+    return [section, items]
+  }))
+}
+
 const localize = (value, language) => {
   if (Array.isArray(value)) return value.map(item => localize(item, language))
   if (value && typeof value === 'object') {
@@ -25,12 +59,11 @@ const localize = (value, language) => {
   return value
 }
 
-export default function templateData(language = 'en') {
+export default function templateData(language = 'en', datasetName = 'portfolio') {
   if (!Object.hasOwn(locales, language)) throw new Error(`Unsupported language: ${language}`)
+  if (!Object.hasOwn(datasets, datasetName)) throw new Error(`Unknown dataset: ${datasetName}`)
 
-  const filterByState = items => items.filter(item => item.state === appState).map(item => localize(item, language))
-  const filterAndSortByStartDate = items =>
-    filterByState(items).sort((a, b) => b.startDate.localeCompare(a.startDate))
+  const selected = resolveDataset(datasets[datasetName], collections)
   const formatDate = value => {
     if (!value) return ''
 
@@ -45,17 +78,6 @@ export default function templateData(language = 'en') {
 
   return {
     language, locales, text: messages[language], pagePath, formatDate,
-    projects: filterByState(projects),
-    education: filterAndSortByStartDate(education),
-    experience: filterAndSortByStartDate(experience),
-    skills: filterByState(skills),
-    recommendations: filterByState(recommendations),
-    summary: filterByState(summary),
-    personalInfo: filterByState(personalInfo),
-    certifications: filterByState(certifications),
-    languages: filterByState(languages),
-    training: filterByState(training),
-    interests: filterByState(interests),
-    positions: filterByState(positions)
+    ...localize(selected, language)
   }
 }

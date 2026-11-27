@@ -1,0 +1,14 @@
+{
+  "projects": [1, 2, 3, 4, 5, 6],
+  "education": [4, 3, 2, 1],
+  "experience": [23, 22, 21, 20],
+  "skills": [10, 11, 12, 21, 22, 23],
+  "recommendations": [1, 2, 3],
+  "summary": [4],
+  "personalInfo": [1, 2, 4, 5, 6, 8, 9, 10, 11, 12],
+  "certifications": [],
+  "languages": ["en", "ru", "ua", "bg"],
+  "training": [],
+  "interests": [1, 2],
+  "specializations": [1, 2, 3, 4, 5]
+}
