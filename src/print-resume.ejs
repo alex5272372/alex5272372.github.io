@@ -1,7 +1,7 @@
 <%
-const fullName = contact.find(item => item.type === 'name')?.value || 'Oleksii Nikolaienko'
+const fullName = personalInfo.find(item => item.type === 'name')?.value || 'Oleksii Nikolaienko'
 const nameParts = fullName.trim().split(/\s+/)
-const printContacts = contact.filter(item => ['phone', 'email'].includes(item.type))
+const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(item.type))
 %>
 <!doctype html>
 <html lang="en">

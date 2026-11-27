@@ -2,7 +2,12 @@
   {
     "id": 1,
     "state": "draft",
-    "title": "1C:Professional - Platform 8.2 (Certificate PP880042171)",
+    "title": {
+      "en": "1C:Professional - Platform 8.2 (Certificate PP880042171)",
+      "ru": "1С:Профессионал - Платформа 8.2 (сертификат PP880042171)",
+      "ua": "1С:Професіонал - Платформа 8.2 (сертифікат PP880042171)",
+      "bg": "1С:Професионалист - Платформа 8.2 (сертификат PP880042171)"
+    },
     "institution": "1C",
     "startDate": "2010-05-15",
     "endDate": "2010-05-15",
@@ -11,7 +16,12 @@
   {
     "id": 2,
     "state": "draft",
-    "title": "1C:Specialist - Platform 8.2 (Certificate CS081588)",
+    "title": {
+      "en": "1C:Specialist - Platform 8.2 (Certificate CS081588)",
+      "ru": "1С:Специалист - Платформа 8.2 (сертификат CS081588)",
+      "ua": "1С:Спеціаліст - Платформа 8.2 (сертифікат CS081588)",
+      "bg": "1С:Специалист - Платформа 8.2 (сертификат CS081588)"
+    },
     "institution": "1C",
     "startDate": "2010-10-23",
     "endDate": "2010-10-23",
@@ -20,7 +30,12 @@
   {
     "id": 3,
     "state": "draft",
-    "title": "1C:Professional - Accounting for Ukraine (Certificate PBU80002638)",
+    "title": {
+      "en": "1C:Professional - Accounting for Ukraine (Certificate PBU80002638)",
+      "ru": "1С:Профессионал - Бухгалтерия для Украины (сертификат PBU80002638)",
+      "ua": "1С:Професіонал - Бухгалтерія для України (сертифікат PBU80002638)",
+      "bg": "1С:Професионалист - Счетоводство за Украйна (сертификат PBU80002638)"
+    },
     "institution": "1C",
     "startDate": "2011-01-13",
     "endDate": "2011-01-13",
@@ -29,7 +44,12 @@
   {
     "id": 4,
     "state": "draft",
-    "title": "Full Stack Developer",
+    "title": {
+      "en": "Full Stack Developer",
+      "ru": "Full Stack разработчик",
+      "ua": "Full Stack розробник",
+      "bg": "Full Stack разработчик"
+    },
     "institution": "DAN.IT Education",
     "startDate": "2018-01-01",
     "endDate": "2020-01-01",

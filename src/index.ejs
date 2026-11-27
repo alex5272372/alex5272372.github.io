@@ -30,7 +30,7 @@
       <div class="collapse navbar-collapse px-lg-3" id="navbarCollapse">
         <div class="navbar-nav m-auto py-0">
           <a href="#home" class="nav-item nav-link active">Home</a>
-          <% if (summary.length || contact.length) { %>
+          <% if (summary.length || personalInfo.length) { %>
           <a href="#about" class="nav-item nav-link">About</a>
           <% } %>
           <% if (education.length || experience.length || certifications.length || training.length) { %>
@@ -69,11 +69,12 @@
           <div class="col-lg-7 text-center text-lg-start">
             <h3 class="text-white font-weight-normal mb-3">I'm</h3>
             <h2 class="display-3 text-uppercase text-primary mb-2" style="-webkit-text-stroke: 2px #ffffff;">
-              Oleksii Nikolaienko
+              <%= personalInfo.find(item => item.type === 'firstName').value %>
+              <%= personalInfo.find(item => item.type === 'lastName').value %>
             </h2>
             <h2 class="typed-text-output d-inline font-weight-lighter text-white"></h2>
             <div class="typed-text d-none">
-              Full Stack Developer, Web Developer, Front End Developer, Back End Developer, Apps Developer
+              <%= positions.map(position => position.title).join(', ') %>
             </div>
             <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
               <a href="print-resume.html" class="btn btn-outline-light me-5" target="_blank" rel="noopener">Print Resume</a>
@@ -89,7 +90,7 @@
     <!-- Header End -->
 
     <!-- About Start -->
-    <% if (summary.length || contact.length) { %>
+    <% if (summary.length || personalInfo.length) { %>
     <div class="container-fluid py-5" id="about">
       <div class="container">
         <div class="position-relative d-flex align-items-center justify-content-center">
@@ -109,9 +110,9 @@
             <h3 class="mb-4"><%= summary[0].title %></h3>
             <p><%= summary[0].description %></p>
             <% } %>
-            <% if (contact.length) { %>
+            <% if (personalInfo.length) { %>
             <div class="row mb-3">
-              <% contact.forEach(item => { %>
+              <% personalInfo.forEach(item => { %>
               <div class="col-sm-6 py-2">
                 <h6><%= item.type.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase()) %>:
                   <% if (item.type === 'email') { %>

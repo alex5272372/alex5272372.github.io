@@ -2,47 +2,52 @@
   {
     "id": 1,
     "state": "draft",
-    "name": "1C:Enterprise: Platforms 7.7-8.3; Ukrainian configurations (UNF, Accounting, Payroll and HR Management, Trade Management, Trade Management for Ukraine, Manufacturing Enterprise Management, Document Management); Russian configurations (Enterprise Accounting, Complex Automation, alcohol trade automation); industry configurations (warehouse management, motor transport management, transport logistics and forwarding)"
+    "name": {
+      "en": "1C:Enterprise: Platforms 7.7-8.3; Ukrainian configurations (UNF, Accounting, Payroll and HR Management, Trade Management, Trade Management for Ukraine, Manufacturing Enterprise Management, Document Management); Russian configurations (Enterprise Accounting, Complex Automation, alcohol trade automation); industry configurations (warehouse management, motor transport management, transport logistics and forwarding)",
+      "ru": "1С:Предприятие: платформы 7.7–8.3; украинские конфигурации (УНФ, Бухгалтерия, Зарплата и управление персоналом, Управление торговлей, Управление торговлей для Украины, Управление производственным предприятием, Документооборот); российские конфигурации (Бухгалтерия предприятия, Комплексная автоматизация, автоматизация торговли алкоголем); отраслевые конфигурации (управление складом, управление автотранспортом, транспортная логистика и экспедирование)",
+      "ua": "1С:Підприємство: платформи 7.7–8.3; українські конфігурації (УНФ, Бухгалтерія, Зарплата і управління персоналом, Управління торгівлею, Управління торгівлею для України, Управління виробничим підприємством, Документообіг); російські конфігурації (Бухгалтерія підприємства, Комплексна автоматизація, автоматизація торгівлі алкоголем); галузеві конфігурації (управління складом, управління автотранспортом, транспортна логістика та експедирування)",
+      "bg": "1С:Предприятие: платформи 7.7–8.3; украински конфигурации (УНФ, Счетоводство, Заплати и управление на персонала, Управление на търговията, Управление на търговията за Украйна, Управление на производствено предприятие, Документооборот); руски конфигурации (Счетоводство на предприятието, Комплексна автоматизация, автоматизация на търговията с алкохол); отраслови конфигурации (управление на склад, управление на автотранспорт, транспортна логистика и спедиция)"
+    }
   },
   {
     "id": 2,
     "state": "draft",
-    "name": "1C tools and libraries: Data Conversion, Performance Management Center, Test Center, Scenario Testing; Standard Subsystems Library, Connected Equipment Library, 1C:Document Management Integration Library"
+    "name": { "en": "1C tools and libraries: Data Conversion, Performance Management Center, Test Center, Scenario Testing; Standard Subsystems Library, Connected Equipment Library, 1C:Document Management Integration Library", "ru": "Инструменты и библиотеки 1С: Конвертация данных, Центр управления производительностью, Центр тестирования, Сценарное тестирование; Библиотека стандартных подсистем, Библиотека подключаемого оборудования, Библиотека интеграции с 1С:Документооборотом", "ua": "Інструменти та бібліотеки 1С: Конвертація даних, Центр управління продуктивністю, Центр тестування, Сценарне тестування; Бібліотека стандартних підсистем, Бібліотека підключуваного обладнання, Бібліотека інтеграції з 1С:Документообігом", "bg": "Инструменти и библиотеки на 1С: Конвертиране на данни, Център за управление на производителността, Център за тестване, Сценарно тестване; Библиотека на стандартните подсистеми, Библиотека за свързано оборудване, Библиотека за интеграция с 1С:Документооборот" }
   },
   {
     "id": 3,
     "state": "draft",
-    "name": "SAP: SAP R/3 Human Resources module configuration"
+    "name": { "en": "SAP: SAP R/3 Human Resources module configuration", "ru": "SAP: настройка модуля управления персоналом SAP R/3", "ua": "SAP: налаштування модуля управління персоналом SAP R/3", "bg": "SAP: конфигуриране на модула за човешки ресурси в SAP R/3" }
   },
   {
     "id": 4,
     "state": "draft",
-    "name": "Databases and technologies: Lotus Notes database development, MS SQL Server, 1C HTTP services, distributed information systems, TXT/XML/DBF data exchange, OLE"
+    "name": { "en": "Databases and technologies: Lotus Notes database development, MS SQL Server, 1C HTTP services, distributed information systems, TXT/XML/DBF data exchange, OLE", "ru": "Базы данных и технологии: разработка баз данных Lotus Notes, MS SQL Server, HTTP-сервисы 1С, распределенные информационные системы, обмен данными TXT/XML/DBF, OLE", "ua": "Бази даних і технології: розробка баз даних Lotus Notes, MS SQL Server, HTTP-сервіси 1С, розподілені інформаційні системи, обмін даними TXT/XML/DBF, OLE", "bg": "Бази данни и технологии: разработка на бази данни Lotus Notes, MS SQL Server, HTTP услуги на 1С, разпределени информационни системи, обмен на данни TXT/XML/DBF, OLE" }
   },
   {
     "id": 5,
     "state": "draft",
-    "name": "Programming languages: TypeScript, JavaScript, Java, C#"
+    "name": { "en": "Programming languages: TypeScript, JavaScript, Java, C#", "ru": "Языки программирования: TypeScript, JavaScript, Java, C#", "ua": "Мови програмування: TypeScript, JavaScript, Java, C#", "bg": "Езици за програмиране: TypeScript, JavaScript, Java, C#" }
   },
   {
     "id": 6,
     "state": "draft",
-    "name": "Frameworks & tools: Node.js, React.js, Express, Redux, REST, GraphQL, WebSocket, .NET, webpack, RabbitMQ"
+    "name": { "en": "Frameworks & tools: Node.js, React.js, Express, Redux, REST, GraphQL, WebSocket, .NET, webpack, RabbitMQ", "ru": "Фреймворки и инструменты: Node.js, React.js, Express, Redux, REST, GraphQL, WebSocket, .NET, webpack, RabbitMQ", "ua": "Фреймворки та інструменти: Node.js, React.js, Express, Redux, REST, GraphQL, WebSocket, .NET, webpack, RabbitMQ", "bg": "Рамки и инструменти: Node.js, React.js, Express, Redux, REST, GraphQL, WebSocket, .NET, webpack, RabbitMQ" }
   },
   {
     "id": 7,
     "state": "draft",
-    "name": "Cloud: AWS (RDS, EC2, Amplify, S3, load balancers, Route 53, Lambda, IAM, CloudWatch); Azure (virtual machines, storage accounts, Key Vault)"
+    "name": { "en": "Cloud: AWS (RDS, EC2, Amplify, S3, load balancers, Route 53, Lambda, IAM, CloudWatch); Azure (virtual machines, storage accounts, Key Vault)", "ru": "Облако: AWS (RDS, EC2, Amplify, S3, балансировщики нагрузки, Route 53, Lambda, IAM, CloudWatch); Azure (виртуальные машины, учетные записи хранения, Key Vault)", "ua": "Хмара: AWS (RDS, EC2, Amplify, S3, балансувальники навантаження, Route 53, Lambda, IAM, CloudWatch); Azure (віртуальні машини, облікові записи сховища, Key Vault)", "bg": "Облачни услуги: AWS (RDS, EC2, Amplify, S3, балансиране на натоварването, Route 53, Lambda, IAM, CloudWatch); Azure (виртуални машини, акаунти за съхранение, Key Vault)" }
   },
   {
     "id": 8,
     "state": "draft",
-    "name": "Architecture: Microservices, monolithic"
+    "name": { "en": "Architecture: Microservices, monolithic", "ru": "Архитектура: микросервисная, монолитная", "ua": "Архітектура: мікросервісна, монолітна", "bg": "Архитектура: микросервизна, монолитна" }
   },
   {
     "id": 9,
     "state": "draft",
-    "name": "DBMS: MSSQL, PostgreSQL, Prisma, MongoDB, DynamoDB, Redis"
+    "name": { "en": "DBMS: MSSQL, PostgreSQL, Prisma, MongoDB, DynamoDB, Redis", "ru": "СУБД: MSSQL, PostgreSQL, Prisma, MongoDB, DynamoDB, Redis", "ua": "СУБД: MSSQL, PostgreSQL, Prisma, MongoDB, DynamoDB, Redis", "bg": "СУБД: MSSQL, PostgreSQL, Prisma, MongoDB, DynamoDB, Redis" }
   },
   {
     "id": 10,
@@ -68,22 +73,22 @@
   {
     "id": 13,
     "state": "draft",
-    "name": "Programming languages: 1C:Enterprise built-in language, JavaScript, C#"
+    "name": { "en": "Programming languages: 1C:Enterprise built-in language, JavaScript, C#", "ru": "Языки программирования: встроенный язык 1С:Предприятия, JavaScript, C#", "ua": "Мови програмування: вбудована мова 1С:Підприємства, JavaScript, C#", "bg": "Езици за програмиране: вграденият език на 1С:Предприятие, JavaScript, C#" }
   },
   {
     "id": 14,
     "state": "draft",
-    "name": "Languages: Ukrainian, Russian, technical English"
+    "name": { "en": "Languages: Ukrainian, Russian, technical English", "ru": "Языки: украинский, русский, технический английский", "ua": "Мови: українська, російська, технічна англійська", "bg": "Езици: украински, руски, технически английски" }
   },
   {
     "id": 15,
     "state": "draft",
-    "name": "Personal qualities: Punctuality, attention to detail, responsibility, systems thinking, communication skills"
+    "name": { "en": "Personal qualities: Punctuality, attention to detail, responsibility, systems thinking, communication skills", "ru": "Личные качества: пунктуальность, внимание к деталям, ответственность, системное мышление, коммуникативные навыки", "ua": "Особисті якості: пунктуальність, увага до деталей, відповідальність, системне мислення, комунікативні навички", "bg": "Лични качества: точност, внимание към детайла, отговорност, системно мислене, комуникационни умения" }
   },
   {
     "id": 16,
     "state": "draft",
-    "name": "Testing: Unit, integration, and end-to-end tests"
+    "name": { "en": "Testing: Unit, integration, and end-to-end tests", "ru": "Тестирование: модульные, интеграционные и сквозные тесты", "ua": "Тестування: модульні, інтеграційні та наскрізні тести", "bg": "Тестване: модулни, интеграционни и цялостни тестове" }
   },
   {
     "id": 17,
@@ -93,17 +98,17 @@
   {
     "id": 18,
     "state": "draft",
-    "name": "Project management: Agile, Scrum, Kanban, Jira, Confluence, ClickUp"
+    "name": { "en": "Project management: Agile, Scrum, Kanban, Jira, Confluence, ClickUp", "ru": "Управление проектами: Agile, Scrum, Kanban, Jira, Confluence, ClickUp", "ua": "Управління проєктами: Agile, Scrum, Kanban, Jira, Confluence, ClickUp", "bg": "Управление на проекти: Agile, Scrum, Kanban, Jira, Confluence, ClickUp" }
   },
   {
     "id": 19,
     "state": "draft",
-    "name": "Version control: Git, GitHub, Bitbucket, SVN"
+    "name": { "en": "Version control: Git, GitHub, Bitbucket, SVN", "ru": "Контроль версий: Git, GitHub, Bitbucket, SVN", "ua": "Контроль версій: Git, GitHub, Bitbucket, SVN", "bg": "Контрол на версиите: Git, GitHub, Bitbucket, SVN" }
   },
   {
     "id": 20,
     "state": "draft",
-    "name": "Other: UML diagrams, Power BI, HTML, CSS3, Sass, BEM, 1C"
+    "name": { "en": "Other: UML diagrams, Power BI, HTML, CSS3, Sass, BEM, 1C", "ru": "Другое: UML-диаграммы, Power BI, HTML, CSS3, Sass, BEM, 1С", "ua": "Інше: UML-діаграми, Power BI, HTML, CSS3, Sass, BEM, 1С", "bg": "Друго: UML диаграми, Power BI, HTML, CSS3, Sass, BEM, 1С" }
   },
   {
     "id": 21,

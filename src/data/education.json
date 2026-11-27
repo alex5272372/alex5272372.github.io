@@ -2,37 +2,92 @@
   {
     "id": 1,
     "state": "main",
-    "title": "Bachelor in Computer Production",
-    "institution": "Nizhyn Agrotechnical Institute",
+    "title": {
+      "en": "Bachelor in Computer Production",
+      "ru": "Бакалавр компьютерного производства",
+      "ua": "Бакалавр комп'ютерного виробництва",
+      "bg": "Бакалавър по компютърно производство"
+    },
+    "institution": {
+      "en": "Nizhyn Agrotechnical Institute",
+      "ru": "Нежинский агротехнический институт",
+      "ua": "Ніжинський агротехнічний інститут",
+      "bg": "Нежински агротехнически институт"
+    },
     "startDate": "1994-09-01",
     "endDate": "1998-06-30",
-    "description": "Studied microprocessor circuitry, automatic control systems and robotics. Gained knowledge of low-level programming languages, as well as embedded and system programming languages."
+    "description": {
+      "en": "Studied microprocessor circuitry, automatic control systems and robotics. Gained knowledge of low-level programming languages, as well as embedded and system programming languages.",
+      "ru": "Изучал микропроцессорную схемотехнику, системы автоматического управления и робототехнику. Получил знания языков программирования низкого уровня, а также языков встроенного и системного программирования.",
+      "ua": "Вивчав мікропроцесорну схемотехніку, системи автоматичного керування та робототехніку. Здобув знання мов програмування низького рівня, а також мов вбудованого та системного програмування.",
+      "bg": "Изучавах микропроцесорна схемотехника, системи за автоматично управление и роботика. Придобих знания по езици за програмиране от ниско ниво, както и по езици за вградено и системно програмиране."
+    }
   },
   {
     "id": 2,
     "state": "main",
-    "title": "Military Service",
-    "institution": "Main Directorate of the National Guard of Ukraine",
+    "title": {
+      "en": "Military Service",
+      "ru": "Военная служба",
+      "ua": "Військова служба",
+      "bg": "Военна служба"
+    },
+    "institution": {
+      "en": "Main Directorate of the National Guard of Ukraine",
+      "ru": "Главное управление Национальной гвардии Украины",
+      "ua": "Головне управління Національної гвардії України",
+      "bg": "Главно управление на Националната гвардия на Украйна"
+    },
     "startDate": "1998-12-07",
     "endDate": "2000-04-30",
-    "description": "Completed military service with the Main Directorate of the National Guard of Ukraine."
+    "description": {
+      "en": "Completed military service with the Main Directorate of the National Guard of Ukraine.",
+      "ru": "Прошел военную службу в Главном управлении Национальной гвардии Украины.",
+      "ua": "Пройшов військову службу в Головному управлінні Національної гвардії України.",
+      "bg": "Отбих военна служба в Главното управление на Националната гвардия на Украйна."
+    }
   },
   {
     "id": 3,
     "state": "main",
-    "title": "Master in Applied Mathematic",
-    "institution": "Igor Sikorsky Kyiv Polytechnic Institute",
+    "title": {
+      "en": "Master in Applied Mathematic",
+      "ru": "Магистр прикладной математики",
+      "ua": "Магістр прикладної математики",
+      "bg": "Магистър по приложна математика"
+    },
+    "institution": {
+      "en": "Igor Sikorsky Kyiv Polytechnic Institute",
+      "ru": "Киевский политехнический институт имени Игоря Сикорского",
+      "ua": "Київський політехнічний інститут імені Ігоря Сікорського",
+      "bg": "Киевски политехнически институт „Игор Сикорски“"
+    },
     "startDate": "2000-09-01",
     "endDate": "2006-06-30",
-    "description": "Gained deep knowledge of mathematical methods for solving practical problems, techniques for modeling objects and processes. Studied a variety programming patterns and methods."
+    "description": {
+      "en": "Gained deep knowledge of mathematical methods for solving practical problems, techniques for modeling objects and processes. Studied a variety programming patterns and methods.",
+      "ru": "Получил глубокие знания математических методов решения практических задач и методов моделирования объектов и процессов. Изучил различные шаблоны и методы программирования.",
+      "ua": "Здобув глибокі знання математичних методів розв'язання практичних задач і методів моделювання об'єктів та процесів. Вивчив різноманітні шаблони та методи програмування.",
+      "bg": "Придобих задълбочени знания за математически методи за решаване на практически задачи и методи за моделиране на обекти и процеси. Изучавах различни шаблони и методи за програмиране."
+    }
   },
   {
     "id": 4,
     "state": "main",
-    "title": "Full Stack Developer",
+    "title": {
+      "en": "Full Stack Developer",
+      "ru": "Full Stack разработчик",
+      "ua": "Full Stack розробник",
+      "bg": "Full Stack разработчик"
+    },
     "institution": "DAN.IT Education",
     "startDate": "2018-01-01",
     "endDate": "2020-01-01",
-    "description": "The course is based on original materials adapting the Israeli Telem methodology, latest JavaScript Client technologies (Frontend) and Java Server technologies (Backend), Soft Skills intensive, and real projects practice."
+    "description": {
+      "en": "The course is based on original materials adapting the Israeli Telem methodology, latest JavaScript Client technologies (Frontend) and Java Server technologies (Backend), Soft Skills intensive, and real projects practice.",
+      "ru": "Курс основан на оригинальных материалах с адаптацией израильской методологии Telem, новейших клиентских технологиях JavaScript (Frontend) и серверных технологиях Java (Backend), интенсивном развитии гибких навыков и практике на реальных проектах.",
+      "ua": "Курс ґрунтується на оригінальних матеріалах з адаптацією ізраїльської методології Telem, новітніх клієнтських технологіях JavaScript (Frontend) і серверних технологіях Java (Backend), інтенсивному розвитку м'яких навичок і практиці на реальних проєктах.",
+      "bg": "Курсът се основава на оригинални материали, адаптиращи израелската методология Telem, най-новите клиентски технологии JavaScript (Frontend) и сървърни технологии Java (Backend), интензивно развитие на меки умения и практика по реални проекти."
+    }
   }
 ]

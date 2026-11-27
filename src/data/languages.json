@@ -2,25 +2,29 @@
   {
     "id": 1,
     "state": "main",
-    "name": "Ukrainian",
-    "level": "Fluent"
+    "name": { "en": "Ukrainian", "ru": "Украинский", "ua": "Українська", "bg": "Украински" },
+    "code": "ua",
+    "level": { "en": "Fluent", "ru": "Свободно", "ua": "Вільно", "bg": "Свободно" }
   },
   {
     "id": 2,
     "state": "main",
-    "name": "Russian",
-    "level": "Fluent"
+    "name": { "en": "Russian", "ru": "Русский", "ua": "Російська", "bg": "Руски" },
+    "code": "ru",
+    "level": { "en": "Fluent", "ru": "Свободно", "ua": "Вільно", "bg": "Свободно" }
   },
   {
     "id": 3,
     "state": "main",
-    "name": "English",
+    "name": { "en": "English", "ru": "Английский", "ua": "Англійська", "bg": "Английски" },
+    "code": "en",
     "level": "B2"
   },
   {
     "id": 4,
     "state": "main",
-    "name": "Bulgarian",
+    "name": { "en": "Bulgarian", "ru": "Болгарский", "ua": "Болгарська", "bg": "Български" },
+    "code": "bg",
     "level": "B2"
   }
 ]

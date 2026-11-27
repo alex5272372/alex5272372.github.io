@@ -2,25 +2,40 @@
   {
     "id": 1,
     "state": "draft",
-    "title": "Cost Calculation Algorithms in RAUZ Mode",
+    "title": { "en": "Cost Calculation Algorithms in RAUZ Mode", "ru": "Алгоритмы расчета себестоимости в режиме РАУЗ", "ua": "Алгоритми розрахунку собівартості в режимі РАУЗ", "bg": "Алгоритми за изчисляване на себестойността в режим РАУЗ" },
     "startDate": "2014-04-01",
-    "description": "Training on cost calculation algorithms in RAUZ mode in 1C:Enterprise 8: Manufacturing Enterprise Management for Ukraine."
+    "description": {
+      "en": "Training on cost calculation algorithms in RAUZ mode in 1C:Enterprise 8: Manufacturing Enterprise Management for Ukraine.",
+      "ru": "Обучение алгоритмам расчета себестоимости в режиме РАУЗ в 1С:Предприятие 8: Управление производственным предприятием для Украины.",
+      "ua": "Навчання алгоритмів розрахунку собівартості в режимі РАУЗ у 1С:Підприємство 8: Управління виробничим підприємством для України.",
+      "bg": "Обучение по алгоритми за изчисляване на себестойността в режим РАУЗ в 1С:Предприятие 8: Управление на производствено предприятие за Украйна."
+    }
   },
   {
     "id": 2,
     "state": "draft",
-    "title": "SAP Courses",
+    "title": { "en": "SAP Courses", "ru": "Курсы SAP", "ua": "Курси SAP", "bg": "Курсове по SAP" },
     "startDate": "2008-06-01",
     "endDate": "2008-09-01",
-    "description": "ASAP implementation roadmap; HR organizational structure; organizational management; personnel management; time data management; payroll calculation."
+    "description": {
+      "en": "ASAP implementation roadmap; HR organizational structure; organizational management; personnel management; time data management; payroll calculation.",
+      "ru": "План внедрения ASAP; организационная структура HR; организационное управление; управление персоналом; учет рабочего времени; расчет заработной платы.",
+      "ua": "План впровадження ASAP; організаційна структура HR; організаційне управління; управління персоналом; облік робочого часу; розрахунок заробітної плати.",
+      "bg": "План за внедряване на ASAP; организационна структура на HR; организационно управление; управление на персонала; отчитане на работното време; изчисляване на заплати."
+    }
   },
   {
     "id": 3,
     "state": "draft",
-    "title": "Accountant",
-    "institution": "Perspektiva - XXI Century Specialized Training Center",
+    "title": { "en": "Accountant", "ru": "Бухгалтер", "ua": "Бухгалтер", "bg": "Счетоводител" },
+    "institution": { "en": "Perspektiva - XXI Century Specialized Training Center", "ru": "Специализированный учебный центр «Перспектива - XXI век»", "ua": "Спеціалізований навчальний центр «Перспектива - XXI століття»", "bg": "Специализиран учебен център „Перспектива - XXI век“" },
     "startDate": "2005-12-01",
     "endDate": "2006-02-01",
-    "description": "Studied accounting principles and practice, accounting problem-solving, tax accounting under applicable legislation, and business fundamentals."
+    "description": {
+      "en": "Studied accounting principles and practice, accounting problem-solving, tax accounting under applicable legislation, and business fundamentals.",
+      "ru": "Изучал принципы и практику бухгалтерского учета, решение учетных задач, налоговый учет в соответствии с действующим законодательством и основы бизнеса.",
+      "ua": "Вивчав принципи та практику бухгалтерського обліку, розв'язання облікових задач, податковий облік відповідно до чинного законодавства та основи бізнесу.",
+      "bg": "Изучавах принципите и практиката на счетоводството, решаването на счетоводни задачи, данъчното счетоводство съгласно действащото законодателство и основите на бизнеса."
+    }
   }
 ]
