@@ -1,207 +1,46 @@
 <!doctype html>
 <html lang="<%= locales[language].htmlLang %>">
-
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= text.portfolio %></title>
+    <title><%= text.pagesTitle %></title>
   </head>
+  <body class="landing-page">
+    <%- include('partials/language-selector.ejs', { page: 'index' }) %>
+    <main class="landing-main">
+      <header class="landing-header">
+        <p class="landing-eyebrow"><%= text.pagesEyebrow %></p>
+        <h1><%= text.pagesTitle %></h1>
+        <p><%= text.pagesDescription %></p>
+      </header>
 
-  <body>
-
-    <%- include('templates/language-selector.ejs', { page: 'index' }) %>
-
-    <!-- Header Start -->
-    <div
-      class="container-fluid bg-primary d-flex align-items-center mb-5 py-5"
-      id="home"
-      style="min-height: 100vh;"
-    >
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-5 px-5 ps-lg-0 pb-5 pb-lg-0">
-            <img
-              class="img-fluid w-100 rounded-circle shadow-sm"
-              src="img/profile.png"
-              alt=""
-            >
+      <div class="landing-grid">
+        <a class="landing-card landing-card-link" href="<%= pagePath('portfolio', language) %>">
+          <img class="landing-image" src="img/landing-portfolio.svg" alt="">
+          <div class="landing-card-content">
+            <h2><%= text.portfolio %></h2>
+            <p><%= text.portfolioDescription %></p>
+            <span class="landing-action"><%= text.openPortfolio %> <span aria-hidden="true">&rarr;</span></span>
           </div>
-          <div class="col-lg-7 text-center text-lg-start">
-            <h3 class="text-white font-weight-normal mb-3"><%= text.intro %></h3>
-            <h2 class="display-3 text-uppercase text-primary mb-2" style="-webkit-text-stroke: 2px #ffffff;">
-              <%= personalInfo.find(item => item.type === 'firstName').value %>
-              <%= personalInfo.find(item => item.type === 'lastName').value %>
-            </h2>
-            <h2 class="typed-text-output d-inline font-weight-lighter text-white"></h2>
-            <div class="typed-text d-none">
-              <%= specializations.map(specialization => specialization.title).join(', ') %>
-            </div>
-            <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
-              <a href="<%= pagePath('print-resume', language) %>" class="btn btn-outline-light me-5" target="_blank" rel="noopener"><%= text.printResume %></a>
-              <a href="https://youtu.be/aeawOYjh1BQ" class="btn-play">
-                <span></span>
-              </a>
-              <h5 class="font-weight-normal text-white m-0 ms-4 d-none d-sm-block"><%= text.playVideo %></h5>
-            </div>
+        </a>
+        <a class="landing-card landing-card-link" href="<%= pagePath('print-resume', language) %>">
+          <img class="landing-image" src="img/landing-resume.svg" alt="">
+          <div class="landing-card-content">
+            <h2><%= text.resume %></h2>
+            <p><%= text.resumeDescription %></p>
+            <span class="landing-action"><%= text.openResume %> <span aria-hidden="true">&rarr;</span></span>
           </div>
-        </div>
-      </div>
-    </div>
-    <!-- Header End -->
-
-    <!-- About Start -->
-    <% if (summary.length || personalInfo.length) { %>
-    <div class="container-fluid py-5" id="about">
-      <div class="container">
-        <div class="position-relative d-flex align-items-center justify-content-center">
-          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.about %></h2>
-          <h2 class="position-absolute text-uppercase text-primary"><%= text.aboutMe %></h2>
-        </div>
-        <div class="row align-items-center">
-          <div class="col-lg-5 pb-4 pb-lg-0">
-            <img
-              class="img-fluid rounded w-100"
-              src="img/about.jpg"
-              alt=""
-            >
+        </a>
+        <% for (let tile = 1; tile <= 2; tile++) { %>
+        <article class="landing-card">
+          <img class="landing-image" src="img/landing-placeholder-<%= tile %>.svg" alt="">
+          <div class="landing-card-content">
+            <h2><%= text.placeholder %> <%= tile %></h2>
+            <p><%= text.placeholderDescription %></p>
           </div>
-          <div class="col-lg-7">
-            <% if (summary.length) { %>
-            <h3 class="mb-4"><%= summary[0].title %></h3>
-            <p><%= summary[0].description %></p>
-            <% } %>
-            <% if (personalInfo.length) { %>
-            <div class="row mb-3">
-              <% personalInfo.forEach(item => { %>
-              <div class="col-sm-6 py-2">
-                <h6><%= text.personalFields[item.type] || item.type.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase()) %>:
-                  <% if (item.type === 'email') { %>
-                  <a href="mailto:<%= item.value %>" class="text-secondary"><%= item.value %></a>
-                  <% } else if (item.type === 'website' || item.type === 'linkedin') { %>
-                  <a href="<%= item.value %>" class="text-secondary"><%= item.value %></a>
-                  <% } else if (item.type === 'birthday') { %>
-                  <span class="text-secondary"><%= formatDate(item.value) %></span>
-                  <% } else { %>
-                  <span class="text-secondary"><%= item.value %></span>
-                  <% } %>
-                </h6>
-              </div>
-              <% }) %>
-            </div>
-            <% } %>
-          </div>
-        </div>
-      </div>
-    </div>
-    <% } %>
-    <!-- About End -->
-
-    <!-- Qualification Start -->
-    <% if (education.length || experience.length || certifications.length || training.length) { %>
-    <div class="container-fluid py-5" id="qualification">
-      <div class="container">
-        <div class="position-relative d-flex align-items-center justify-content-center">
-          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.quality %></h2>
-          <h2 class="position-absolute text-uppercase text-primary"><%= text.educationExperience %></h2>
-        </div>
-        <div class="row align-items-center">
-          <% if (education.length) { %>
-          <%- include('templates/education.ejs') %>
-          <% } %>
-          <% if (experience.length) { %>
-          <%- include('templates/experience.ejs') %>
-          <% } %>
-        </div>
-        <% if (certifications.length) { %>
-        <div class="row align-items-center mt-4">
-          <%- include('templates/certifications.ejs') %>
-        </div>
-        <% } %>
-        <% if (training.length) { %>
-        <div class="row align-items-center mt-4">
-          <%- include('templates/training.ejs') %>
-        </div>
+        </article>
         <% } %>
       </div>
-    </div>
-    <% } %>
-    <!-- Qualification End -->
-
-    <!-- Skill Start -->
-    <% if (skills.length) { %>
-    <div class="container-fluid py-5" id="skill">
-      <div class="container">
-        <div class="position-relative d-flex align-items-center justify-content-center">
-          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.skills %></h2>
-          <h2 class="position-absolute text-uppercase text-primary"><%= text.mySkills %></h2>
-        </div>
-        <%- include('templates/skills.ejs') %>
-      </div>
-    </div>
-    <% } %>
-    <!-- Skill End -->
-
-    <!-- Portfolio Start -->
-    <% if (projects.length) { %>
-    <div class="container-fluid pt-5 pb-3" id="portfolio">
-      <div class="container">
-        <div class="position-relative d-flex align-items-center justify-content-center">
-          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.gallery %></h2>
-          <h2 class="position-absolute text-uppercase text-primary"><%= text.myProjects %></h2>
-        </div>
-        <div class="row portfolio-container">
-          <%- include('templates/projects.ejs') %>
-        </div>
-      </div>
-    </div>
-    <% } %>
-    <!-- Portfolio End -->
-
-    <!-- Recommendations Start -->
-    <% if (recommendations.length) { %>
-    <div class="container-fluid py-5" id="recommendations">
-      <div class="container">
-        <div class="position-relative d-flex align-items-center justify-content-center">
-          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.recommendations %></h2>
-          <h2 class="position-absolute text-uppercase text-primary"><%= text.peopleSay %></h2>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="owl-carousel recommendation-carousel">
-              <%- include('templates/recommendations.ejs') %>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <% } %>
-    <!-- Recommendations End -->
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-primary text-white mt-5 py-5 px-sm-3 px-md-5">
-      <div class="container text-center">
-        <div class="d-flex justify-content-center mb-4">
-          <a class="btn btn-light btn-social me-2" href="https://github.com/alex5272372">
-            <i class="fab fa-github"></i>
-          </a>
-          <a class="btn btn-light btn-social me-2" href="https://www.linkedin.com/in/oleksii-nikolaienko-563255101/">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a class="btn btn-light btn-social" href="https://www.facebook.com/alex5272372/">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-    <!-- Footer End -->
-
-    <!-- Scroll to Bottom -->
-    <i class="fa fa-2x fa-angle-down text-white scroll-to-bottom"></i>
-
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-outline-dark px-0 back-to-top">
-      <i class="fa fa-angle-double-up"></i>
-    </a>
-
+    </main>
   </body>
 </html>

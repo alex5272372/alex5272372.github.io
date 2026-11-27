@@ -18,9 +18,9 @@ export default {
     hot: true
   },
   plugins: Object.keys(locales).flatMap(language =>
-    ['index', 'print-resume'].map(page => new HtmlWebpackPlugin({
+    ['index', 'portfolio', 'print-resume'].map(page => new HtmlWebpackPlugin({
       filename: pagePath(page, language),
-      template: `./src/${page}.ejs?language=${language}&dataset=${page === 'index' ? 'portfolio' : 'print-resume'}`
+      template: `./src/${page === 'index' ? 'index' : `templates/${page}`}.ejs?language=${language}&dataset=${page === 'print-resume' ? 'print-resume' : 'portfolio'}`
     }))
   ),
   module: {
@@ -62,7 +62,7 @@ export default {
         }
       },
       {
-        test: /\.(png|jpg)$/i,
+        test: /\.(png|jpg|svg)$/i,
         type: 'asset/resource',
         generator: { filename: 'img/[name]-[hash][ext]' }
       },

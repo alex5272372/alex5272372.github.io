@@ -55,7 +55,7 @@ test('certification numbers are displayed with translated titles when present', 
   for (const language of Object.keys(locales)) {
     const data = templateData(language)
     const records = certifications.map(item => ({ ...item, title: item.title[language] }))
-    const html = await ejs.renderFile(path.resolve('src', 'templates', 'certifications.ejs'), {
+    const html = await ejs.renderFile(path.resolve('src', 'templates', 'portfolio.ejs'), {
       ...data,
       certifications: records
     })
@@ -69,22 +69,53 @@ test('certification numbers are displayed with translated titles when present', 
   }
 })
 
+test('selected training records render with optional institution and dates', async () => {
+  const data = templateData('en')
+  const html = await ejs.renderFile(path.resolve('src', 'templates', 'portfolio.ejs'), {
+    ...data,
+    training: [
+      { title: 'Training without institution', startDate: '2020-01-01', description: 'First course' },
+      { title: 'Training with institution', institution: 'Training provider', startDate: '2021-01-01', endDate: '2022-01-01', description: 'Second course' }
+    ]
+  })
+  assert.ok(html.includes('Training without institution'))
+  assert.ok(html.includes('Training with institution'))
+  assert.ok(html.includes('Training provider'))
+  assert.ok(html.includes('January 2021 - January 2022'))
+})
+
 test('each localized page links to the same page in all languages', async () => {
   for (const language of Object.keys(locales)) {
-    for (const page of ['index', 'print-resume']) {
-      const data = templateData(language, page === 'index' ? 'portfolio' : 'print-resume')
-      const html = await ejs.renderFile(path.resolve('src', `${page}.ejs`), data)
+    for (const page of ['index', 'portfolio', 'print-resume']) {
+      const data = templateData(language, page === 'print-resume' ? 'print-resume' : 'portfolio')
+      const template = page === 'index'
+        ? path.resolve('src', 'index.ejs')
+        : path.resolve('src', 'templates', `${page}.ejs`)
+      const html = await ejs.renderFile(template, data)
       assert.match(html, new RegExp(`<html lang="${locales[language].htmlLang}">`))
       assert.ok(html.includes('class="language-flag"'))
-      assert.ok(html.includes(data.text.printResume))
+      assert.ok(!html.includes('undefined'))
       for (const code of Object.keys(locales)) {
         assert.ok(html.includes(`href="${pagePath(page, code)}"`), `${page} ${language}: ${code}`)
       }
       if (page === 'index') {
+        assert.equal((html.match(/class="landing-card(?: landing-card-link)?"/g) || []).length, 4)
+        assert.equal((html.match(/class="landing-image"/g) || []).length, 4)
+        assert.ok(html.includes(`href="${pagePath('portfolio', language)}"`))
+        assert.ok(html.includes(`href="${pagePath('print-resume', language)}"`))
+        assert.ok(html.includes(data.text.placeholderDescription))
+        assert.doesNotMatch(html, /carousel|data-bs-slide/)
+        assert.equal((html.match(/<article class="landing-card">/g) || []).length, 2)
+      }
+      if (page === 'portfolio') {
         assert.doesNotMatch(html, /<nav\b/)
         assert.ok(html.includes(`href="${pagePath('print-resume', language)}"`))
         assert.ok(html.includes(data.experience[0].responsibilities[0]))
         assert.ok(html.includes(data.specializations.map(item => item.title).join(', ')))
+        assert.ok(html.includes('src="../img/profile.png"'))
+      }
+      if (page === 'print-resume') {
+        assert.ok(html.includes('src="../img/profile.png"'))
       }
     }
   }

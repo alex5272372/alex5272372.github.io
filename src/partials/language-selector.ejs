@@ -1,4 +1,4 @@
-<details class="language-switcher<%= page === 'index' ? ' language-switcher-site' : '' %>">
+<details class="language-switcher<%= page !== 'print-resume' ? ' language-switcher-site' : '' %>">
   <summary aria-label="<%= text.language %>: <%= locales[language].name %>">
     <%- include('flag.ejs', { code: language }) %>
     <span><%= language.toUpperCase() %></span>

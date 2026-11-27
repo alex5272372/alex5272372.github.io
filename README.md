@@ -1,6 +1,6 @@
 # Portfolio
 
-A personal portfolio and resume website built with EJS templates, Sass, and Webpack. The site includes a printable resume at `print-resume.html`.
+A personal portfolio and resume website built with EJS templates, Sass, and Webpack. A tile-based landing page links to the portfolio and printable resume.
 
 ## Requirements
 
@@ -26,9 +26,9 @@ Create a production build:
 npm run build
 ```
 
-Webpack writes the static site to `dist/`, including the portfolio, printable resumes, and bundled assets. Deploy the contents of `dist/` to a static web host.
+Webpack writes the static site to `dist/`, including the landing page, portfolio, printable resumes, and bundled assets. Deploy the contents of `dist/` to a static web host.
 
-The English pages use `index.html` and `print-resume.html`. Russian, Ukrainian, and Bulgarian pages use the `-ru`, `-ua`, and `-bg` suffixes (for example, `index-ua.html`). The language selector links to the corresponding page in each language.
+The English pages use `index.html`, `portfolio.html`, and `print-resume.html`. Russian, Ukrainian, and Bulgarian pages use the `-ru`, `-ua`, and `-bg` suffixes (for example, `portfolio-ua.html`). The language selector links to the corresponding page in each language. The landing page includes two placeholder tiles for future pages.
 
 ## Updating portfolio content
 
@@ -57,7 +57,7 @@ Available content files:
 | `summary.json` | Profile summary |
 | `training.json` | Training |
 
-The EJS page templates are in `src/`, with reusable section templates in `src/templates/`. Styles are in `src/scss/`, and images and other visual assets are in `src/img/`.
+The landing page template is `src/index.ejs`; the portfolio and resume templates are in `src/templates/`, with shared partials in `src/partials/`. Styles are in `src/scss/`, and images and other visual assets are in `src/img/`.
 
 After updating content or styles, run `npm run build` to generate the updated site.
 

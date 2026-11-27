@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="<%= locales[language].htmlLang %>">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= text.portfolio %></title>
+  </head>
+
+  <body>
+
+    <%- include('../partials/language-selector.ejs', { page: 'portfolio' }) %>
+
+    <!-- Header Start -->
+    <div
+      class="container-fluid bg-primary d-flex align-items-center mb-5 py-5"
+      id="home"
+      style="min-height: 100vh;"
+    >
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 px-5 ps-lg-0 pb-5 pb-lg-0">
+            <img
+              class="img-fluid w-100 rounded-circle shadow-sm"
+              src="../img/profile.png"
+              alt=""
+            >
+          </div>
+          <div class="col-lg-7 text-center text-lg-start">
+            <h3 class="text-white font-weight-normal mb-3"><%= text.intro %></h3>
+            <h2 class="display-3 text-uppercase text-primary mb-2" style="-webkit-text-stroke: 2px #ffffff;">
+              <%= personalInfo.find(item => item.type === 'firstName').value %>
+              <%= personalInfo.find(item => item.type === 'lastName').value %>
+            </h2>
+            <h2 class="typed-text-output d-inline font-weight-lighter text-white"></h2>
+            <div class="typed-text d-none">
+              <%= specializations.map(specialization => specialization.title).join(', ') %>
+            </div>
+            <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
+              <a href="<%= pagePath('print-resume', language) %>" class="btn btn-outline-light me-5" target="_blank" rel="noopener"><%= text.printResume %></a>
+              <a href="https://youtu.be/aeawOYjh1BQ" class="btn-play">
+                <span></span>
+              </a>
+              <h5 class="font-weight-normal text-white m-0 ms-4 d-none d-sm-block"><%= text.playVideo %></h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- About Start -->
+    <% if (summary.length || personalInfo.length) { %>
+    <div class="container-fluid py-5" id="about">
+      <div class="container">
+        <div class="position-relative d-flex align-items-center justify-content-center">
+          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.about %></h2>
+          <h2 class="position-absolute text-uppercase text-primary"><%= text.aboutMe %></h2>
+        </div>
+        <div class="row align-items-center">
+          <div class="col-lg-5 pb-4 pb-lg-0">
+            <img
+              class="img-fluid rounded w-100"
+              src="../img/about.jpg"
+              alt=""
+            >
+          </div>
+          <div class="col-lg-7">
+            <% if (summary.length) { %>
+            <h3 class="mb-4"><%= summary[0].title %></h3>
+            <p><%= summary[0].description %></p>
+            <% } %>
+            <% if (personalInfo.length) { %>
+            <div class="row mb-3">
+              <% personalInfo.forEach(item => { %>
+              <div class="col-sm-6 py-2">
+                <h6><%= text.personalFields[item.type] || item.type.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase()) %>:
+                  <% if (item.type === 'email') { %>
+                  <a href="mailto:<%= item.value %>" class="text-secondary"><%= item.value %></a>
+                  <% } else if (item.type === 'website' || item.type === 'linkedin') { %>
+                  <a href="<%= item.value %>" class="text-secondary"><%= item.value %></a>
+                  <% } else if (item.type === 'birthday') { %>
+                  <span class="text-secondary"><%= formatDate(item.value) %></span>
+                  <% } else { %>
+                  <span class="text-secondary"><%= item.value %></span>
+                  <% } %>
+                </h6>
+              </div>
+              <% }) %>
+            </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% } %>
+    <!-- About End -->
+
+    <!-- Qualification Start -->
+    <% if (education.length || experience.length || certifications.length || training.length) { %>
+    <div class="container-fluid py-5" id="qualification">
+      <div class="container">
+        <div class="position-relative d-flex align-items-center justify-content-center">
+          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.quality %></h2>
+          <h2 class="position-absolute text-uppercase text-primary"><%= text.educationExperience %></h2>
+        </div>
+        <div class="row align-items-center">
+          <% if (education.length) { %>
+          <div class="col-lg-6">
+            <h3 class="mb-4"><%= text.myEducation %></h3>
+            <div class="border-start border-primary pt-2 ps-4 ms-2">
+              <% education.forEach(item => { %>
+              <div class="position-relative mb-4">
+                <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
+                <h5 class="font-weight-bold mb-1"><%= item.title %></h5>
+                <p class="mb-2">
+                  <strong><%= item.institution %></strong>
+                  <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
+                </p>
+                <p><%= item.description %></p>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+          <% } %>
+          <% if (experience.length) { %>
+          <div class="col-lg-6">
+            <h3 class="mb-4"><%= text.myExperience %></h3>
+            <div class="border-start border-primary pt-2 ps-4 ms-2">
+              <% experience.forEach(item => { %>
+              <div class="position-relative mb-4">
+                <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
+                <h5 class="font-weight-bold mb-1"><%= item.title %></h5>
+                <p class="mb-2">
+                  <strong>
+                    <% if (item.url) { %>
+                    <a href="<%= item.url %>"><%= item.company %></a>
+                    <% } else { %>
+                    <%= item.company %>
+                    <% } %>
+                  </strong>
+                  <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } else if (item.ongoing) { %> - <%= text.present %><% } %></small><% } %>
+                </p>
+                <% if (item.responsibilities.length) { %>
+                <ul>
+                  <% item.responsibilities.forEach(responsibility => { %>
+                  <li><%= responsibility %></li>
+                  <% }) %>
+                </ul>
+                <% } %>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+          <% } %>
+        </div>
+        <% if (certifications.length) { %>
+        <div class="row align-items-center mt-4">
+          <div class="col-lg-6">
+            <h3 class="mb-4"><%= text.certifications %></h3>
+            <div class="border-start border-primary pt-2 ps-4 ms-2">
+              <% certifications.forEach(item => { %>
+              <div class="position-relative mb-4">
+                <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
+                <h5 class="font-weight-bold mb-1"><%= item.title %><% if (item.certificateNumber) { %> (<%= text.certificate %> <%= item.certificateNumber %>)<% } %></h5>
+                <p class="mb-2">
+                  <strong><%= item.institution %></strong>
+                  <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
+                </p>
+                <% if (item.url) { %>
+                <p><a href="<%= item.url %>"><%= text.viewCertificate %></a></p>
+                <% } %>
+                <% if (item.description) { %>
+                <p><%= item.description %></p>
+                <% } %>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+        <% } %>
+        <% if (training.length) { %>
+        <div class="row align-items-center mt-4">
+          <div class="col-lg-6">
+            <h3 class="mb-4"><%= text.training %></h3>
+            <div class="border-start border-primary pt-2 ps-4 ms-2">
+              <% training.forEach(item => { %>
+              <div class="position-relative mb-4">
+                <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
+                <h5 class="font-weight-bold mb-1"><%= item.title %></h5>
+                <% if (item.institution || item.startDate || item.endDate) { %>
+                <p class="mb-2">
+                  <% if (item.institution) { %><strong><%= item.institution %></strong><% } %>
+                  <% if (item.startDate || item.endDate) { %><% if (item.institution) { %>| <% } %><small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
+                </p>
+                <% } %>
+                <% if (item.description) { %>
+                <p><%= item.description %></p>
+                <% } %>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+    <!-- Qualification End -->
+
+    <!-- Skill Start -->
+    <% if (skills.length) { %>
+    <div class="container-fluid py-5" id="skill">
+      <div class="container">
+        <div class="position-relative d-flex align-items-center justify-content-center">
+          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.skills %></h2>
+          <h2 class="position-absolute text-uppercase text-primary"><%= text.mySkills %></h2>
+        </div>
+        <div class="row align-items-center">
+          <%
+            const mid = Math.ceil(skills.length / 2);
+            const leftColumn = skills.slice(0, mid);
+            const rightColumn = skills.slice(mid);
+          %>
+          <div class="col-md-6">
+            <% leftColumn.forEach(skill => { %>
+            <div class="skill mb-4">
+              <% if (skill.level != null) { %>
+              <div class="d-flex justify-content-between">
+                <h6 class="font-weight-bold"><%= skill.name %></h6>
+                <h6 class="font-weight-bold"><%= skill.level %>%</h6>
+              </div>
+              <div class="progress">
+                <div
+                  class="progress-bar bg-<%= skill.color %>"
+                  role="progressbar"
+                  aria-valuenow="<%= skill.level %>"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+              <% } else { %>
+              <h6 class="font-weight-bold"><%= skill.name %></h6>
+              <% } %>
+            </div>
+            <% }) %>
+          </div>
+          <div class="col-md-6">
+            <% rightColumn.forEach(skill => { %>
+            <div class="skill mb-4">
+              <% if (skill.level != null) { %>
+              <div class="d-flex justify-content-between">
+                <h6 class="font-weight-bold"><%= skill.name %></h6>
+                <h6 class="font-weight-bold"><%= skill.level %>%</h6>
+              </div>
+              <div class="progress">
+                <div
+                  class="progress-bar bg-<%= skill.color %>"
+                  role="progressbar"
+                  aria-valuenow="<%= skill.level %>"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+              <% } else { %>
+              <h6 class="font-weight-bold"><%= skill.name %></h6>
+              <% } %>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% } %>
+    <!-- Skill End -->
+
+    <!-- Portfolio Start -->
+    <% if (projects.length) { %>
+    <div class="container-fluid pt-5 pb-3" id="portfolio">
+      <div class="container">
+        <div class="position-relative d-flex align-items-center justify-content-center">
+          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.gallery %></h2>
+          <h2 class="position-absolute text-uppercase text-primary"><%= text.myProjects %></h2>
+        </div>
+        <div class="row portfolio-container">
+          <% projects.forEach(project => { %>
+          <div class="col-lg-4 col-md-6 mb-4 portfolio-item <%= project.category %>">
+            <div class="position-relative overflow-hidden mb-2">
+              <img
+                class="img-fluid border rounded w-100"
+                src="<%= project.image.startsWith('img/') ? '../' + project.image : project.image %>"
+                alt=""
+              >
+              <div class="portfolio-btn bg-primary d-flex align-items-stretch">
+                <a
+                  href="<%= project.url %>"
+                  data-lightbox="portfolio"
+                  aria-label="<%= text.viewProject %>: <%= project.name %>"
+                  class="flex-grow-1 d-flex align-items-center justify-content-center text-decoration-none"
+                >
+                  <i class="fa fa-plus text-white" style="font-size: 60px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <% } %>
+    <!-- Portfolio End -->
+
+    <!-- Recommendations Start -->
+    <% if (recommendations.length) { %>
+    <div class="container-fluid py-5" id="recommendations">
+      <div class="container">
+        <div class="position-relative d-flex align-items-center justify-content-center">
+          <h2 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;"><%= text.recommendations %></h2>
+          <h2 class="position-absolute text-uppercase text-primary"><%= text.peopleSay %></h2>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="owl-carousel recommendation-carousel">
+              <% recommendations.forEach(recommendation => { %>
+              <div class="text-center">
+                <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
+                <h4 class="font-weight-light mb-4"><%= recommendation.quote %></h4>
+                <img
+                  class="img-fluid rounded-circle mx-auto mb-3"
+                  src="<%= recommendation.image.startsWith('img/') ? '../' + recommendation.image : recommendation.image %>"
+                  alt="<%= recommendation.name %>"
+                  style="width: 80px; height: 80px;"
+                >
+                <h5 class="font-weight-bold m-0"><%= recommendation.name %></h5>
+                <span><%= recommendation.profession %></span>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% } %>
+    <!-- Recommendations End -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-primary text-white mt-5 py-5 px-sm-3 px-md-5">
+      <div class="container text-center">
+        <div class="d-flex justify-content-center mb-4">
+          <a class="btn btn-light btn-social me-2" href="https://github.com/alex5272372">
+            <i class="fab fa-github"></i>
+          </a>
+          <a class="btn btn-light btn-social me-2" href="https://www.linkedin.com/in/oleksii-nikolaienko-563255101/">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a class="btn btn-light btn-social" href="https://www.facebook.com/alex5272372/">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Scroll to Bottom -->
+    <i class="fa fa-2x fa-angle-down text-white scroll-to-bottom"></i>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-outline-dark px-0 back-to-top">
+      <i class="fa fa-angle-double-up"></i>
+    </a>
+
+  </body>
+</html>

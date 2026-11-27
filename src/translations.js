@@ -18,6 +18,11 @@ export const messages = {
     experience: 'Experience', education: 'Education', resume: 'Resume',
     resumeActions: 'Resume actions', printableResumeFor: 'Printable resume for',
     viewProject: 'View project',
+    pagesEyebrow: 'Welcome', pagesTitle: 'Explore my pages',
+    pagesDescription: 'Choose a page to learn more about my work and experience.',
+    portfolioDescription: 'Explore my projects, skills, and experience.', openPortfolio: 'View portfolio',
+    resumeDescription: 'View a print-friendly overview of my experience.', openResume: 'View resume',
+    placeholder: 'Placeholder', placeholderDescription: 'This tile is reserved for a future page.',
     personalFields: { firstName: 'First Name', lastName: 'Last Name', name: 'Name', address: 'Address', birthday: 'Birthday', degree: 'Degree', email: 'Email', employmentOptions: 'Employment Options', experience: 'Experience', phone: 'Phone', salaryExpectation: 'Salary Expectation', website: 'Website', linkedin: 'LinkedIn' }
   },
   ru: {
@@ -32,6 +37,11 @@ export const messages = {
     experience: 'Опыт', education: 'Образование', resume: 'Резюме',
     resumeActions: 'Действия с резюме', printableResumeFor: 'Резюме для печати:',
     viewProject: 'Посмотреть проект',
+    pagesEyebrow: 'Добро пожаловать', pagesTitle: 'Мои страницы',
+    pagesDescription: 'Выберите страницу, чтобы узнать больше о моей работе и опыте.',
+    portfolioDescription: 'Мои проекты, навыки и опыт.', openPortfolio: 'Открыть портфолио',
+    resumeDescription: 'Версия резюме для просмотра и печати.', openResume: 'Открыть резюме',
+    placeholder: 'Заглушка', placeholderDescription: 'Эта плитка предназначена для будущей страницы.',
     personalFields: { firstName: 'Имя', lastName: 'Фамилия', name: 'Имя', address: 'Адрес', birthday: 'Дата рождения', degree: 'Образование', email: 'Эл. почта', employmentOptions: 'Формат работы', experience: 'Опыт', phone: 'Телефон', salaryExpectation: 'Ожидания по зарплате', website: 'Веб-сайт', linkedin: 'LinkedIn' }
   },
   ua: {
@@ -46,6 +56,11 @@ export const messages = {
     experience: 'Досвід', education: 'Освіта', resume: 'Резюме',
     resumeActions: 'Дії з резюме', printableResumeFor: 'Резюме для друку:',
     viewProject: 'Переглянути проєкт',
+    pagesEyebrow: 'Вітаю', pagesTitle: 'Мої сторінки',
+    pagesDescription: 'Оберіть сторінку, щоб дізнатися більше про мою роботу та досвід.',
+    portfolioDescription: 'Мої проєкти, навички та досвід.', openPortfolio: 'Відкрити портфоліо',
+    resumeDescription: 'Версія резюме для перегляду та друку.', openResume: 'Відкрити резюме',
+    placeholder: 'Заглушка', placeholderDescription: 'Цю плитку призначено для майбутньої сторінки.',
     personalFields: { firstName: "Ім'я", lastName: 'Прізвище', name: "Ім'я", address: 'Адреса', birthday: 'Дата народження', degree: 'Освіта', email: 'Ел. пошта', employmentOptions: 'Формат роботи', experience: 'Досвід', phone: 'Телефон', salaryExpectation: 'Очікування щодо зарплати', website: 'Вебсайт', linkedin: 'LinkedIn' }
   },
   bg: {
@@ -60,6 +75,11 @@ export const messages = {
     experience: 'Опит', education: 'Образование', resume: 'Автобиография',
     resumeActions: 'Действия с автобиографията', printableResumeFor: 'Автобиография за печат:',
     viewProject: 'Вижте проекта',
+    pagesEyebrow: 'Добре дошли', pagesTitle: 'Моите страници',
+    pagesDescription: 'Изберете страница, за да научите повече за работата и опита ми.',
+    portfolioDescription: 'Моите проекти, умения и опит.', openPortfolio: 'Вижте портфолиото',
+    resumeDescription: 'Автобиография за преглед и печат.', openResume: 'Вижте автобиографията',
+    placeholder: 'Временно съдържание', placeholderDescription: 'Тази плочка е запазена за бъдеща страница.',
     personalFields: { firstName: 'Име', lastName: 'Фамилия', name: 'Име', address: 'Адрес', birthday: 'Дата на раждане', degree: 'Образование', email: 'Имейл', employmentOptions: 'Начин на работа', experience: 'Опит', phone: 'Телефон', salaryExpectation: 'Очаквано заплащане', website: 'Уебсайт', linkedin: 'LinkedIn' }
   }
 }
