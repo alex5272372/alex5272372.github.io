@@ -1,0 +1,16 @@
+<details class="language-switcher<%= page === 'index' ? ' language-switcher-site' : '' %>">
+  <summary aria-label="<%= text.language %>: <%= locales[language].name %>">
+    <%- include('flag.ejs', { code: language }) %>
+    <span><%= language.toUpperCase() %></span>
+  </summary>
+  <ul>
+    <% Object.entries(locales).forEach(([code, locale]) => { %>
+    <li>
+      <a href="<%= pagePath(page, code) %>" hreflang="<%= locale.htmlLang %>"<% if (code === language) { %> aria-current="page"<% } %>>
+        <%- include('flag.ejs', { code }) %>
+        <span><%= code.toUpperCase() %> <%= locale.name %></span>
+      </a>
+    </li>
+    <% }) %>
+  </ul>
+</details>

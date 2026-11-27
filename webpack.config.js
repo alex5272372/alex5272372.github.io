@@ -3,6 +3,7 @@ import autoprefixer from 'autoprefixer'
 import ejs from 'ejs'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import templateData from './src/templateData.js'
+import { locales, pagePath } from './src/translations.js'
 
 export default {
   mode: 'development',
@@ -16,13 +17,12 @@ export default {
     port: 8080,
     hot: true
   },
-  plugins: [
-    new HtmlWebpackPlugin({ template: './src/index.ejs' }),
-    new HtmlWebpackPlugin({
-      filename: 'print-resume.html',
-      template: './src/print-resume.ejs'
-    })
-  ],
+  plugins: Object.keys(locales).flatMap(language =>
+    ['index', 'print-resume'].map(page => new HtmlWebpackPlugin({
+      filename: pagePath(page, language),
+      template: `./src/${page}.ejs?language=${language}`
+    }))
+  ),
   module: {
     rules: [
       {
@@ -52,7 +52,9 @@ export default {
         test: /\.(ejs|html)$/i,
         loader: 'html-loader',
         options: {
-          preprocessor: (content, loaderContext) => ejs.render(content, templateData, {
+          preprocessor: (content, loaderContext) => ejs.render(content, templateData(
+            new URLSearchParams(loaderContext.resourceQuery.slice(1)).get('language')
+          ), {
             filename: loaderContext.resourcePath
           }),
           sources: { list: ['...'] }

@@ -4,18 +4,19 @@ const nameParts = fullName.trim().split(/\s+/)
 const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(item.type))
 %>
 <!doctype html>
-<html lang="en">
+<html lang="<%= locales[language].htmlLang %>">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Printable resume for <%= fullName %>">
-    <title><%= fullName %> | Resume</title>
+    <meta name="description" content="<%= text.printableResumeFor %> <%= fullName %>">
+    <title><%= fullName %> | <%= text.resume %></title>
   </head>
   <body class="print-resume-page">
-    <div class="print-toolbar" role="toolbar" aria-label="Resume actions">
+    <div class="print-toolbar" role="toolbar" aria-label="<%= text.resumeActions %>">
+      <%- include('templates/language-selector.ejs', { page: 'print-resume' }) %>
       <button class="print-button" type="button" onclick="window.print()">
         <i class="fas fa-print" aria-hidden="true"></i>
-        Print Resume
+        <%= text.printResume %>
       </button>
     </div>
     <main class="resume-sheet">
@@ -45,7 +46,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
 
       <% if (summary.length) { %>
       <section class="resume-section">
-        <h2 class="resume-section-title">Profile</h2>
+        <h2 class="resume-section-title"><%= text.profile %></h2>
         <div class="resume-section-content resume-profile">
           <p><%= summary[0].description %></p>
         </div>
@@ -54,7 +55,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
 
       <% if (experience.length) { %>
       <section class="resume-section resume-experience">
-        <h2 class="resume-section-title">Experience</h2>
+        <h2 class="resume-section-title"><%= text.experience %></h2>
         <div class="resume-section-content">
           <% experience.forEach(item => { %>
           <article class="resume-experience-item">
@@ -66,7 +67,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
               <%= item.company %>
               <% } %>
               <span class="resume-dates">
-                <%= item.startDate.slice(0, 4) %> - <%= item.ongoing ? 'Present' : item.endDate.slice(0, 4) %>
+                <%= item.startDate.slice(0, 4) %> - <%= item.ongoing ? text.present : item.endDate.slice(0, 4) %>
               </span>
             </p>
             <% if (item.responsibilities.length) { %>
@@ -84,7 +85,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
 
       <% if (skills.length) { %>
       <section class="resume-section">
-        <h2 class="resume-section-title">Skills</h2>
+        <h2 class="resume-section-title"><%= text.skills %></h2>
         <div class="resume-section-content">
           <ul class="resume-skill-list">
             <% skills.forEach(skill => { %>
@@ -97,7 +98,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
 
       <% if (education.length) { %>
       <section class="resume-section">
-        <h2 class="resume-section-title">Education</h2>
+        <h2 class="resume-section-title"><%= text.education %></h2>
         <div class="resume-section-content">
           <% education.forEach(item => { %>
           <article class="resume-education-item">

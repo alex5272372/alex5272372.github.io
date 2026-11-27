@@ -10,43 +10,52 @@ import languages from './data/languages.json' with { type: 'json' }
 import training from './data/training.json' with { type: 'json' }
 import interests from './data/interests.json' with { type: 'json' }
 import positions from './data/positions.json' with { type: 'json' }
+import { locales, messages, pagePath } from './translations.js'
 
 const appState = 'main'
-const localizeEnglish = value => {
-  if (Array.isArray(value)) return value.map(localizeEnglish)
+const localize = (value, language) => {
+  if (Array.isArray(value)) return value.map(item => localize(item, language))
   if (value && typeof value === 'object') {
-    if (Object.hasOwn(value, 'en')) return value.en
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localizeEnglish(item)]))
+    if (Object.hasOwn(value, 'en')) {
+      if (!Object.hasOwn(value, language)) throw new Error(`Missing ${language} translation`)
+      return value[language]
+    }
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localize(item, language)]))
   }
   return value
 }
-const filterByState = items => items.filter(item => item.state === appState).map(localizeEnglish)
-const filterAndSortByStartDate = items =>
-  filterByState(items).sort((a, b) => b.startDate.localeCompare(a.startDate))
-const formatDate = value => {
-  if (!value) return ''
 
-  const [year, month, day] = value.split('-').map(Number)
-  const options = day === 1
-    ? { month: 'long', year: 'numeric', timeZone: 'UTC' }
-    : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
+export default function templateData(language = 'en') {
+  if (!Object.hasOwn(locales, language)) throw new Error(`Unsupported language: ${language}`)
 
-  return new Intl.DateTimeFormat('en-US', options)
-    .format(new Date(Date.UTC(year, month - 1, day)))
-}
+  const filterByState = items => items.filter(item => item.state === appState).map(item => localize(item, language))
+  const filterAndSortByStartDate = items =>
+    filterByState(items).sort((a, b) => b.startDate.localeCompare(a.startDate))
+  const formatDate = value => {
+    if (!value) return ''
 
-export default {
-  formatDate,
-  projects: filterByState(projects),
-  education: filterAndSortByStartDate(education),
-  experience: filterAndSortByStartDate(experience),
-  skills: filterByState(skills),
-  recommendations: filterByState(recommendations),
-  summary: filterByState(summary),
-  personalInfo: filterByState(personalInfo),
-  certifications: filterByState(certifications),
-  languages: filterByState(languages),
-  training: filterByState(training),
-  interests: filterByState(interests),
-  positions: filterByState(positions)
+    const [year, month, day] = value.split('-').map(Number)
+    const options = day === 1
+      ? { month: 'long', year: 'numeric', timeZone: 'UTC' }
+      : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
+
+    return new Intl.DateTimeFormat(locales[language].dateLocale, options)
+      .format(new Date(Date.UTC(year, month - 1, day)))
+  }
+
+  return {
+    language, locales, text: messages[language], pagePath, formatDate,
+    projects: filterByState(projects),
+    education: filterAndSortByStartDate(education),
+    experience: filterAndSortByStartDate(experience),
+    skills: filterByState(skills),
+    recommendations: filterByState(recommendations),
+    summary: filterByState(summary),
+    personalInfo: filterByState(personalInfo),
+    certifications: filterByState(certifications),
+    languages: filterByState(languages),
+    training: filterByState(training),
+    interests: filterByState(interests),
+    positions: filterByState(positions)
+  }
 }

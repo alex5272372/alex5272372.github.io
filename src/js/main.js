@@ -1,7 +1,5 @@
 import '../scss/styles.scss'
 import '../scss/print-resume.scss'
-import Collapse from 'bootstrap/js/dist/collapse.js'
-import ScrollSpy from 'bootstrap/js/dist/scrollspy.js'
 
 const initTypedText = () => {
   const output = document.querySelector('.typed-text-output')
@@ -43,9 +41,6 @@ const initTypedText = () => {
 }
 
 const main = () => {
-  const navbar = document.querySelector('.navbar')
-  const navbarToggler = document.querySelector('.navbar-toggler')
-  const collapseElement = document.querySelector('#navbarCollapse')
   const scrollToBottom = document.querySelector('.scroll-to-bottom')
   const backToTop = document.querySelector('.back-to-top')
   const progressBars = document.querySelectorAll('.progress .progress-bar')
@@ -55,7 +50,6 @@ const main = () => {
 
     if (scrollToBottom) scrollToBottom.style.display = isScrolled ? 'none' : ''
     if (backToTop) backToTop.style.display = isScrolled ? 'block' : 'none'
-    if (navbar) navbar.style.display = isScrolled ? 'flex' : 'none'
 
     if (window.scrollY > 2000) {
       progressBars.forEach(progressBar => {
@@ -66,26 +60,6 @@ const main = () => {
 
   window.addEventListener('scroll', updateScrollState, { passive: true })
   updateScrollState()
-
-  new ScrollSpy(document.body, { target: '.navbar', offset: 51 })
-
-  document.querySelectorAll('.navbar-nav a').forEach(link => {
-    link.addEventListener('click', event => {
-      const target = document.querySelector(link.getAttribute('href'))
-      if (!target) return
-
-      event.preventDefault()
-      window.scrollTo({
-        top: target.getBoundingClientRect().top + window.scrollY - 45,
-        behavior: 'smooth'
-      })
-
-      if (collapseElement?.classList.contains('show')) {
-        Collapse.getOrCreateInstance(collapseElement).hide()
-        navbarToggler?.focus()
-      }
-    })
-  })
 
   backToTop?.addEventListener('click', event => {
     event.preventDefault()

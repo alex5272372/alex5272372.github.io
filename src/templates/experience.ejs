@@ -1,5 +1,5 @@
 <div class="col-lg-6">
-  <h3 class="mb-4">My Expericence</h3>
+  <h3 class="mb-4"><%= text.myExperience %></h3>
   <div class="border-start border-primary pt-2 ps-4 ms-2">
     <% experience.forEach(item => { %>
     <div class="position-relative mb-4">
@@ -13,7 +13,7 @@
           <%= item.company %>
           <% } %>
         </strong>
-        <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } else if (item.ongoing) { %> - Present<% } %></small><% } %>
+        <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } else if (item.ongoing) { %> - <%= text.present %><% } %></small><% } %>
       </p>
       <% if (item.responsibilities.length) { %>
       <ul>
