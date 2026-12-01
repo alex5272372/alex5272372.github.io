@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": { "en": "E-bikes", "ru": "Электровелосипеды", "ua": "Електровелосипеди", "bg": "Електрически велосипеди" },
+    "name": { "en": "E-bikes", "ru": "Электровелосипеды", "ua": "Електровелосипеди", "bg": "Електрически велосипеди" },
     "description": {
       "en": "I enjoy exploring on an e-bike and discovering new routes. It combines outdoor activity with the freedom to travel farther.",
       "ru": "Мне нравится путешествовать на электровелосипеде и открывать новые маршруты. Это сочетает активный отдых на природе со свободой преодолевать большие расстояния.",
@@ -11,7 +11,7 @@
   },
   {
     "id": 2,
-    "title": { "en": "Hiking", "ru": "Пешие походы", "ua": "Піші походи", "bg": "Пешеходен туризъм" },
+    "name": { "en": "Hiking", "ru": "Пешие походы", "ua": "Піші походи", "bg": "Пешеходен туризъм" },
     "description": {
       "en": "I enjoy spending time outdoors and exploring trails on foot. Hiking is a great way to discover new places and enjoy nature.",
       "ru": "Мне нравится проводить время на природе и исследовать пешие маршруты. Походы — отличный способ открывать новые места и наслаждаться природой.",

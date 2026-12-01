@@ -34,7 +34,7 @@
             </h2>
             <h2 class="typed-text-output d-inline font-weight-lighter text-white"></h2>
             <div class="typed-text d-none">
-              <%= specializations.map(specialization => specialization.title).join(', ') %>
+              <%= specializations.map(specialization => specialization.name).join(', ') %>
             </div>
             <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
               <a href="<%= pagePath('print-resume', language) %>" class="btn btn-outline-light me-5" target="_blank" rel="noopener"><%= text.printResume %></a>
@@ -67,7 +67,7 @@
           </div>
           <div class="col-lg-7">
             <% if (summary.length) { %>
-            <h3 class="mb-4"><%= summary[0].title %></h3>
+            <h3 class="mb-4"><%= summary[0].name %></h3>
             <p><%= summary[0].description %></p>
             <% } %>
             <% if (personalInfo.length) { %>
@@ -112,9 +112,9 @@
               <% education.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.title %></h5>
+                <h5 class="font-weight-bold mb-1"><%= item.name %></h5>
                 <p class="mb-2">
-                  <strong><%= item.institution %></strong>
+                  <strong><%= item.organization.name %></strong>
                   <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
                 </p>
                 <p><%= item.description %></p>
@@ -130,13 +130,13 @@
               <% experience.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.title %></h5>
+                <h5 class="font-weight-bold mb-1"><%= item.name %></h5>
                 <p class="mb-2">
                   <strong>
-                    <% if (item.url) { %>
-                    <a href="<%= item.url %>"><%= item.company %></a>
+                    <% if (item.organization.url) { %>
+                    <a href="<%= item.organization.url %>"><%= item.organization.name %></a>
                     <% } else { %>
-                    <%= item.company %>
+                    <%= item.organization.name %>
                     <% } %>
                   </strong>
                   <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } else if (item.ongoing) { %> - <%= text.present %><% } %></small><% } %>
@@ -162,9 +162,9 @@
               <% certifications.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.title %><% if (item.certificateNumber) { %> (<%= text.certificate %> <%= item.certificateNumber %>)<% } %></h5>
+                <h5 class="font-weight-bold mb-1"><%= item.name %><% if (item.certificateNumber) { %> (<%= text.certificate %> <%= item.certificateNumber %>)<% } %></h5>
                 <p class="mb-2">
-                  <strong><%= item.institution %></strong>
+                  <strong><%= item.organization.name %></strong>
                   <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
                 </p>
                 <% if (item.url) { %>
@@ -187,11 +187,11 @@
               <% training.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.title %></h5>
-                <% if (item.institution || item.startDate || item.endDate) { %>
+                <h5 class="font-weight-bold mb-1"><%= item.name %></h5>
+                <% if (item.organization || item.startDate || item.endDate) { %>
                 <p class="mb-2">
-                  <% if (item.institution) { %><strong><%= item.institution %></strong><% } %>
-                  <% if (item.startDate || item.endDate) { %><% if (item.institution) { %>| <% } %><small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
+                  <% if (item.organization) { %><strong><%= item.organization.name %></strong><% } %>
+                  <% if (item.startDate || item.endDate) { %><% if (item.organization) { %>| <% } %><small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
                 </p>
                 <% } %>
                 <% if (item.description) { %>

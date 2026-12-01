@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": {
+    "name": {
       "en": "Full Stack Developer",
       "ru": "Full Stack разработчик",
       "ua": "Full Stack розробник",
@@ -10,7 +10,7 @@
   },
   {
     "id": 2,
-    "title": {
+    "name": {
       "en": "Web Developer",
       "ru": "Веб-разработчик",
       "ua": "Веброзробник",
@@ -19,7 +19,7 @@
   },
   {
     "id": 3,
-    "title": {
+    "name": {
       "en": "Front End Developer",
       "ru": "Frontend-разработчик",
       "ua": "Frontend-розробник",
@@ -28,7 +28,7 @@
   },
   {
     "id": 4,
-    "title": {
+    "name": {
       "en": "Back End Developer",
       "ru": "Backend-разработчик",
       "ua": "Backend-розробник",
@@ -37,7 +37,7 @@
   },
   {
     "id": 5,
-    "title": {
+    "name": {
       "en": "Apps Developer",
       "ru": "Разработчик приложений",
       "ua": "Розробник застосунків",

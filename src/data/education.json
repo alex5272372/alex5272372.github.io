@@ -1,18 +1,13 @@
 [
   {
     "id": 1,
-    "title": {
+    "name": {
       "en": "Bachelor in Computer Production",
       "ru": "Бакалавр компьютерного производства",
       "ua": "Бакалавр комп'ютерного виробництва",
       "bg": "Бакалавър по компютърно производство"
     },
-    "institution": {
-      "en": "Nizhyn Agrotechnical Institute",
-      "ru": "Нежинский агротехнический институт",
-      "ua": "Ніжинський агротехнічний інститут",
-      "bg": "Нежински агротехнически институт"
-    },
+    "organization": 3,
     "startDate": "1994-09-01",
     "endDate": "1998-06-30",
     "description": {
@@ -24,18 +19,13 @@
   },
   {
     "id": 2,
-    "title": {
+    "name": {
       "en": "Military Service",
       "ru": "Военная служба",
       "ua": "Військова служба",
       "bg": "Военна служба"
     },
-    "institution": {
-      "en": "Main Directorate of the National Guard of Ukraine",
-      "ru": "Главное управление Национальной гвардии Украины",
-      "ua": "Головне управління Національної гвардії України",
-      "bg": "Главно управление на Националната гвардия на Украйна"
-    },
+    "organization": 4,
     "startDate": "1998-12-07",
     "endDate": "2000-04-30",
     "description": {
@@ -47,18 +37,13 @@
   },
   {
     "id": 3,
-    "title": {
+    "name": {
       "en": "Master in Applied Mathematic",
       "ru": "Магистр прикладной математики",
       "ua": "Магістр прикладної математики",
       "bg": "Магистър по приложна математика"
     },
-    "institution": {
-      "en": "Igor Sikorsky Kyiv Polytechnic Institute",
-      "ru": "Киевский политехнический институт имени Игоря Сикорского",
-      "ua": "Київський політехнічний інститут імені Ігоря Сікорського",
-      "bg": "Киевски политехнически институт „Игор Сикорски“"
-    },
+    "organization": 5,
     "startDate": "2000-09-01",
     "endDate": "2006-06-30",
     "description": {
@@ -70,13 +55,13 @@
   },
   {
     "id": 4,
-    "title": {
+    "name": {
       "en": "Full Stack Developer",
       "ru": "Full Stack разработчик",
       "ua": "Full Stack розробник",
       "bg": "Full Stack разработчик"
     },
-    "institution": "DAN.IT Education",
+    "organization": 2,
     "startDate": "2018-01-01",
     "endDate": "2020-01-01",
     "description": {

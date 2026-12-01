@@ -1,55 +1,55 @@
 [
   {
     "id": 1,
-    "title": {
+    "name": {
       "en": "1C:Professional - Platform 8.2",
       "ru": "1С:Профессионал - Платформа 8.2",
       "ua": "1С:Професіонал - Платформа 8.2",
       "bg": "1С:Професионалист - Платформа 8.2"
     },
     "certificateNumber": "PP880042171",
-    "institution": "1C",
+    "organization": 1,
     "startDate": "2010-05-15",
     "endDate": "2010-05-15",
     "description": ""
   },
   {
     "id": 2,
-    "title": {
+    "name": {
       "en": "1C:Specialist - Platform 8.2",
       "ru": "1С:Специалист - Платформа 8.2",
       "ua": "1С:Спеціаліст - Платформа 8.2",
       "bg": "1С:Специалист - Платформа 8.2"
     },
     "certificateNumber": "CS081588",
-    "institution": "1C",
+    "organization": 1,
     "startDate": "2010-10-23",
     "endDate": "2010-10-23",
     "description": ""
   },
   {
     "id": 3,
-    "title": {
+    "name": {
       "en": "1C:Professional - Accounting for Ukraine",
       "ru": "1С:Профессионал - Бухгалтерия для Украины",
       "ua": "1С:Професіонал - Бухгалтерія для України",
       "bg": "1С:Професионалист - Счетоводство за Украйна"
     },
     "certificateNumber": "PBU80002638",
-    "institution": "1C",
+    "organization": 1,
     "startDate": "2011-01-13",
     "endDate": "2011-01-13",
     "description": ""
   },
   {
     "id": 4,
-    "title": {
+    "name": {
       "en": "Full Stack Developer",
       "ru": "Full Stack разработчик",
       "ua": "Full Stack розробник",
       "bg": "Full Stack разработчик"
     },
-    "institution": "DAN.IT Education",
+    "organization": 2,
     "startDate": "2018-01-01",
     "endDate": "2020-01-01",
     "url": "https://dan-it.com.ua/certificates/full-stack/nikolaenko-oleksii/",

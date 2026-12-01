@@ -1,7 +1,7 @@
 [
 	{
 		"id": 1,
-		"title": { "en": "Lead 1C Programmer", "ru": "Ведущий программист 1С", "ua": "Провідний програміст 1С", "bg": "Водещ програмист 1С" },
+		"name": { "en": "Lead 1C Programmer", "ru": "Ведущий программист 1С", "ua": "Провідний програміст 1С", "bg": "Водещ програмист 1С" },
 		"description": {
 			"en": "Seeking professional growth and the opportunity to strengthen programming knowledge, skills, and practices.",
 			"ru": "Стремлюсь к профессиональному росту и возможности укрепить знания, навыки и практический опыт программирования.",
@@ -11,7 +11,7 @@
 	},
 	{
 		"id": 2,
-		"title": { "en": "Full Stack JavaScript Developer", "ru": "Full Stack JavaScript разработчик", "ua": "Full Stack JavaScript розробник", "bg": "Full Stack JavaScript разработчик" },
+		"name": { "en": "Full Stack JavaScript Developer", "ru": "Full Stack JavaScript разработчик", "ua": "Full Stack JavaScript розробник", "bg": "Full Stack JavaScript разработчик" },
 		"description": {
 			"en": "Seeking a Full Stack Developer position on a team of professionals. Interested in expanding web and software development experience, increasing knowledge, and solving a variety of challenges.",
 			"ru": "Ищу позицию Full Stack разработчика в команде профессионалов. Заинтересован в расширении опыта веб-разработки и разработки программного обеспечения, углублении знаний и решении разнообразных задач.",
@@ -21,7 +21,7 @@
 	},
 	{
 		"id": 3,
-		"title": { "en": "Software Development Engineer", "ru": "Инженер по разработке программного обеспечения", "ua": "Інженер з розробки програмного забезпечення", "bg": "Инженер по софтуерна разработка" },
+		"name": { "en": "Software Development Engineer", "ru": "Инженер по разработке программного обеспечения", "ua": "Інженер з розробки програмного забезпечення", "bg": "Инженер по софтуерна разработка" },
 		"description": {
 			"en": "Result-driven Software Development Engineer with over 10 years of experience delivering high-quality solutions across payroll and HR, e-commerce, and enterprise systems. Skilled in TypeScript, C#, Node.js, React.js, cloud services, database optimization, and integrations. Collaborative problem-solver focused on performance and scalability.",
 			"ru": "Ориентированный на результат инженер по разработке программного обеспечения с более чем 10-летним опытом создания качественных решений для расчета заработной платы и управления персоналом, электронной коммерции и корпоративных систем. Владею TypeScript, C#, Node.js, React.js, облачными сервисами, оптимизацией баз данных и интеграциями. Решаю задачи в команде с акцентом на производительность и масштабируемость.",
@@ -31,7 +31,7 @@
 	},
 	{
 		"id": 4,
-		"title": { "en": "Full Stack Developer & Web Developer", "ru": "Full Stack и веб-разработчик", "ua": "Full Stack і веброзробник", "bg": "Full Stack и уеб разработчик" },
+		"name": { "en": "Full Stack Developer & Web Developer", "ru": "Full Stack и веб-разработчик", "ua": "Full Stack і веброзробник", "bg": "Full Stack и уеб разработчик" },
 		"description": {
 			"en": "To succeed in an environment of growth and excellence and earn a job that provides me job Satisfaction and self-development and helps me achieve personal as well as organization goals. I want to work in an environment, which provides more avenues in the fields of software engineering. I want to obtain a position of responsibility that utilizes my skills and experience and am keen to work in an environment where I can enrich my knowledge. My goal is to become associated with a company where I can utilize my skills and gain further experience while enhancing the company's productivity and reputation.",
 			"ru": "Стремлюсь к успеху в среде роста и совершенствования и к работе, которая приносит удовлетворение, способствует саморазвитию и помогает достигать личных и организационных целей. Хочу работать в среде, открывающей больше возможностей в области разработки программного обеспечения. Стремлюсь занять ответственную должность, на которой смогу применить свои навыки и опыт, и работать там, где смогу обогащать знания. Моя цель — присоединиться к компании, где я смогу применять навыки и приобретать опыт, повышая ее продуктивность и репутацию.",
@@ -41,7 +41,7 @@
 	},
 	{
 		"id": 5,
-		"title": { "en": "Full Stack Developer", "ru": "Full Stack разработчик", "ua": "Full Stack розробник", "bg": "Full Stack разработчик" },
+		"name": { "en": "Full Stack Developer", "ru": "Full Stack разработчик", "ua": "Full Stack розробник", "bg": "Full Stack разработчик" },
 		"description": {
 			"en": "Ever since I was a little kid, software development has been my passion. For 30 years, I discover something new every day. As a result, I got something more than just skills. It is the ability to quickly learn new technologies. I`m looking for position of Web Developer to become part of a team of professionals and positive people. I want to increase my knowledge and enhance experience in web development. In the future, I want to expand the experience in the field of software development, solution of various challenges.",
 			"ru": "С самого детства разработка программного обеспечения была моей страстью. На протяжении 30 лет я каждый день открываю что-то новое. В результате я приобрел нечто большее, чем просто навыки: способность быстро осваивать новые технологии. Ищу позицию веб-разработчика, чтобы стать частью команды профессионалов и позитивных людей. Хочу углубить знания и расширить опыт веб-разработки. В будущем хочу расширить опыт разработки программного обеспечения и решения разнообразных задач.",

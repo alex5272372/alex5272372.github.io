@@ -1,0 +1,231 @@
+[
+  {
+    "id": 1,
+    "name": {
+      "en": "1C Company",
+      "ru": "Компания 1С",
+      "ua": "Компанія 1С",
+      "bg": "1C Компания"
+    },
+    "url": "https://1c.ru"
+  },
+  {
+    "id": 2,
+    "name": {
+      "en": "DAN.IT Education",
+      "ru": "DAN.IT Образование",
+      "ua": "DAN.IT Освіта",
+      "bg": "DAN.IT Образование"
+    },
+    "url": "https://dan-it.com.ua"
+  },
+  {
+    "id": 3,
+    "name": {
+      "en": "Nizhyn Agrotechnical Institute",
+      "ru": "Нежинский агротехнический институт",
+      "ua": "Ніжинський агротехнічний інститут",
+      "bg": "Нежински агротехнически институт"
+    }
+  },
+  {
+    "id": 4,
+    "name": {
+      "en": "Main Directorate of the National Guard of Ukraine",
+      "ru": "Главное управление Национальной гвардии Украины",
+      "ua": "Головне управління Національної гвардії України",
+      "bg": "Главно управление на Националната гвардия на Украйна"
+    }
+  },
+  {
+    "id": 5,
+    "name": {
+      "en": "Igor Sikorsky Kyiv Polytechnic Institute",
+      "ru": "Киевский политехнический институт имени Игоря Сикорского",
+      "ua": "Київський політехнічний інститут імені Ігоря Сікорського",
+      "bg": "Киевски политехнически институт „Игор Сикорски“"
+    }
+  },
+  {
+    "id": 6,
+    "name": {
+      "en": "Bobrovytsia Professional College",
+      "ru": "Бобровицкий профессиональный колледж",
+      "ua": "Бобровицький фаховий коледж",
+      "bg": "Бобровицки професионален колеж"
+    },
+    "url": "https://bfkm.nubip.edu.ua/"
+  },
+  {
+    "id": 7,
+    "name": "Ukrposhta",
+    "url": "https://www.ukrposhta.ua/"
+  },
+  {
+    "id": 8,
+    "name": {
+      "en": "Naftogaz of Ukraine",
+      "ru": "Нафтогаз Украины",
+      "ua": "Нафтогаз України",
+      "bg": "Нафтогаз на Украйна"
+    },
+    "url": "https://gas.ua/"
+  },
+  {
+    "id": 9,
+    "name": "Ukrtelecom",
+    "url": "https://ukrtelecom.ua/"
+  },
+  {
+    "id": 10,
+    "name": {
+      "en": "Viaduk-Telecom CJSC",
+      "ru": "ЗАО «Виадук-Телеком»",
+      "ua": "ЗАТ «Віадук-Телеком»",
+      "bg": "ЗАД „Виадук-Телеком“"
+    },
+    "url": "http://www.viaduk.net/"
+  },
+  {
+    "id": 11,
+    "name": {
+      "en": "Yumis LLC (Soyuzagrokomplekt)",
+      "ru": "ООО «Юмис» (Союзагрокомплект)",
+      "ua": "ТОВ «Юміс» (Союзагрокомплект)",
+      "bg": "ООД „Юмис“ (Союзагрокомплект)"
+    },
+    "url": "http://www.souzagrocomplect.ru/"
+  },
+  {
+    "id": 12,
+    "name": {
+      "en": "Ukrprominvest Corporation",
+      "ru": "Корпорация «Укрпроминвест»",
+      "ua": "Корпорація «Укрпромінвест»",
+      "bg": "Корпорация „Укрпроминвест“"
+    },
+    "url": "http://www.upi.com.ua/"
+  },
+  {
+    "id": 13,
+    "name": {
+      "en": "Tulchinmyaso LLC",
+      "ru": "ООО «Тульчинмясо»",
+      "ua": "ТОВ «Тульчинм'ясо»",
+      "bg": "ООД „Тулчинмясо“"
+    }
+  },
+  {
+    "id": 14,
+    "name": "UGMK",
+    "url": "http://ugmk.ua"
+  },
+  {
+    "id": 15,
+    "name": {
+      "en": "Freelance",
+      "ru": "Фриланс",
+      "ua": "Фриланс",
+      "bg": "Свободна практика"
+    }
+  },
+  {
+    "id": 16,
+    "name": {
+      "en": "Compenta LLC",
+      "ru": "ООО «Компента»",
+      "ua": "ТОВ «Компента»",
+      "bg": "ООД „Компента“"
+    },
+    "url": "https://www.compenta.com.ua/"
+  },
+  {
+    "id": 17,
+    "name": {
+      "en": "Mobilochka LLC",
+      "ru": "ООО «Мобилочка»",
+      "ua": "ТОВ «Мобілочка»",
+      "bg": "ООД „Мобилочка“"
+    },
+    "url": "https://mo.ua/"
+  },
+  {
+    "id": 18,
+    "name": {
+      "en": "Agromars Complex LLC",
+      "ru": "ООО «Комплекс Агромарс»",
+      "ua": "ТОВ «Комплекс Агромарс»",
+      "bg": "ООД „Комплекс Агромарс“"
+    },
+    "url": "https://agromars.com.ua/"
+  },
+  {
+    "id": 19,
+    "name": {
+      "en": "Alcohol Traditions LLC",
+      "ru": "ООО «Алкогольные традиции»",
+      "ua": "ТОВ «Алкогольні традиції»",
+      "bg": "ООД „Алкохолни традиции“"
+    },
+    "url": "https://bayadera.ua/"
+  },
+  {
+    "id": 20,
+    "name": {
+      "en": "Imperial Group of Companies",
+      "ru": "Группа компаний «Империал»",
+      "ua": "Група компаній «Імперіал»",
+      "bg": "Група компании „Империал“"
+    },
+    "url": "https://imperial.ua/"
+  },
+  {
+    "id": 21,
+    "name": "Socar Energy Ukraine",
+    "url": "https://www.socar.ua/"
+  },
+  {
+    "id": 22,
+    "name": "Triumph Media Group",
+    "url": "https://planetakino.ua/"
+  },
+  {
+    "id": 23,
+    "name": "Epicentr K",
+    "url": "https://epicentrk.ua/"
+  },
+  {
+    "id": 24,
+    "name": "Astound Commerce",
+    "url": "https://astounddigital.com/"
+  },
+  {
+    "id": 25,
+    "name": "Intecracy Group",
+    "url": "https://intecracy.com/"
+  },
+  {
+    "id": 26,
+    "name": "Svitla Systems",
+    "url": "https://svitla.com/"
+  },
+  {
+    "id": 27,
+    "name": "Vialto Partners",
+    "url": "https://vialtopartners.com/"
+  },
+  {
+    "id": 28,
+    "name": "Trinetix",
+    "url": "https://trinetix.com/"
+  },
+  {
+    "id": 29,
+    "name": {
+      "en": "Perspektiva - XXI Century Specialized Training Center",
+      "ru": "Специализированный учебный центр «Перспектива - XXI век»",
+      "ua": "Спеціалізований навчальний центр «Перспектива - XXI століття»",
+      "bg": "Специализиран учебен център „Перспектива - XXI век“"
+    }
+  }
+]

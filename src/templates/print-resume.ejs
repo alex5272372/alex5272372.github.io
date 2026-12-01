@@ -28,7 +28,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
             <strong><%= nameParts.slice(1).join(' ') %></strong>
           </h1>
           <% if (summary.length) { %>
-          <p class="resume-target"><%= summary[0].title %></p>
+          <p class="resume-target"><%= summary[0].name %></p>
           <% } %>
         </div>
         <address class="resume-contact">
@@ -59,12 +59,12 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
         <div class="resume-section-content">
           <% experience.forEach(item => { %>
           <article class="resume-experience-item">
-            <h3><%= item.title %></h3>
+            <h3><%= item.name %></h3>
             <p class="resume-employer">
-              <% if (item.url) { %>
-              <a href="<%= item.url %>"><%= item.company %></a>
+              <% if (item.organization.url) { %>
+              <a href="<%= item.organization.url %>"><%= item.organization.name %></a>
               <% } else { %>
-              <%= item.company %>
+              <%= item.organization.name %>
               <% } %>
               <span class="resume-dates">
                 <%= item.startDate.slice(0, 4) %> - <%= item.ongoing ? text.present : item.endDate.slice(0, 4) %>
@@ -102,9 +102,9 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
         <div class="resume-section-content">
           <% education.forEach(item => { %>
           <article class="resume-education-item">
-            <h3><%= item.title %></h3>
+            <h3><%= item.name %></h3>
             <p>
-              <strong><%= item.institution %></strong>
+              <strong><%= item.organization.name %></strong>
               <% if (item.startDate || item.endDate) { %>
               <span class="resume-dates"><%= item.startDate.slice(0, 4) %> - <%= item.endDate.slice(0, 4) %></span>
               <% } %>
