@@ -32,29 +32,32 @@ The English pages use `index.html`, `portfolio.html`, and `print-resume.html`. R
 
 ## Updating portfolio content
 
-Content is stored in JSON files in `src/data/`. The files `src/datasets/portfolio.json` and `src/datasets/print-resume.json` select records independently for the portfolio and printable resume. Each dataset section contains an array of IDs corresponding to records in the matching data file; the array order determines display order. Language records use their `code` as the identifier.
+Content is stored in JSON files in `src/data/`. The files `src/datasets/portfolio.json` and `src/datasets/print-resume.json` select records independently for the portfolio and printable resume. Each dataset section contains an array of IDs corresponding to records in the matching data file; dataset section names are plural where applicable, while data file names are singular. The array order determines display order. Language records use their `code` as the identifier.
 
 To show or hide a record, add or remove its identifier in the relevant dataset. Records not selected by a dataset remain in the data files. Each identifier must be unique within its data file and dataset section; missing or duplicate references fail the build.
 
 Translatable data fields use objects with `en`, `ru`, `ua`, and `bg` keys. Language-independent values such as dates, URLs, and technology names remain shared. Interface labels are translated in `src/translations.js`. Ukrainian uses `ua` as the data key and `uk` as the HTML language tag.
 
-Education, experience, certification, and training records reference an organization by its `organization` ID in `organizations.json`; the organization name is displayed in the selected language. Training may omit the organization if unknown. Experience entries link to the organization's URL when provided. Organization records are shared reference data, not a dataset section. Invalid organization references or duplicate organization IDs fail the build. Certifications can also include an optional `certificateNumber`, which is displayed with the `name`.
+Education, experience, certification, and training records reference an organization by `organizationId` in `organization.json`; the organization name is displayed in the selected language. Training may omit the organization if unknown. Experience entries link to the organization's URL when provided. Organization records are shared reference data, not a dataset section. Invalid organization references or duplicate organization IDs fail the build. Education, certifications, and training reference their names by `qualificationId` in `qualification.json`; certifications can also include an optional `certificateNumber`. Qualification references are resolved independently of the qualifications selected for the animated text; invalid references or duplicate qualification IDs fail the build.
+
+Experience and recommendation records reference positions by `positionId` in `position.json`. Position records are shared reference data, not a dataset section; invalid references or duplicate position IDs fail the build.
 
 Available content files:
 
 | File | Content |
 | --- | --- |
-| `certifications.json` | Certifications |
+| `certification.json` | Certifications |
 | `personalInfo.json` | Personal and contact details |
 | `education.json` | Education |
 | `experience.json` | Work experience |
-| `interests.json` | Interests |
-| `languages.json` | Languages |
-| `organizations.json` | Education and training organizations, employers, and certification issuers |
-| `specializations.json` | Animated specialization titles |
-| `projects.json` | Portfolio projects |
-| `recommendations.json` | Recommendations |
-| `skills.json` | Skills |
+| `interest.json` | Interests |
+| `language.json` | Languages |
+| `organization.json` | Education and training organizations, employers, and certification issuers |
+| `position.json` | Shared work positions |
+| `qualification.json` | Shared qualification names and animated text |
+| `project.json` | Portfolio projects |
+| `recommendation.json` | Recommendations |
+| `skill.json` | Skills |
 | `summary.json` | Profile summary |
 | `training.json` | Training |
 

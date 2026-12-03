@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "qualificationId": 6,
+    "certificateNumber": "PP880042171",
+    "organizationId": 1,
+    "startDate": "2010-05-15",
+    "endDate": "2010-05-15",
+    "description": ""
+  },
+  {
+    "id": 2,
+    "qualificationId": 7,
+    "certificateNumber": "CS081588",
+    "organizationId": 1,
+    "startDate": "2010-10-23",
+    "endDate": "2010-10-23",
+    "description": ""
+  },
+  {
+    "id": 3,
+    "qualificationId": 8,
+    "certificateNumber": "PBU80002638",
+    "organizationId": 1,
+    "startDate": "2011-01-13",
+    "endDate": "2011-01-13",
+    "description": ""
+  },
+  {
+    "id": 4,
+    "qualificationId": 1,
+    "organizationId": 2,
+    "startDate": "2018-01-01",
+    "endDate": "2020-01-01",
+    "url": "https://dan-it.com.ua/certificates/full-stack/nikolaenko-oleksii/",
+    "description": ""
+  }
+]

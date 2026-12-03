@@ -17,7 +17,7 @@ Resume records live in `src/data/*.json`. Follow the existing fields and object 
 
 1. Read the relevant JSON files and inspect the supplied material before editing. Reuse existing records where the user clearly asks to update them; otherwise, add new records without deleting or silently replacing existing facts.
 2. Map only explicitly supported facts into the existing data fields. Do not invent dates, outcomes, metrics, technologies, titles, or wording that changes the claim. Ask a concise follow-up only when a necessary fact cannot be represented accurately.
-3. Give every new record `"state": "draft"`, including skill records nested in the grouped arrays in `skills.json`. Keep existing state assignments unchanged during intake.
+3. Give every new record `"state": "draft"`, including skill records nested in the grouped arrays in `skill.json`. Keep existing state assignments unchanged during intake.
 4. If supplied content does not fit the current JSON schema or page sections, explain the gap and make the smallest necessary schema/template change rather than omitting relevant facts without notice.
 5. Summarize which files and records were added, and identify any unresolved facts.
 

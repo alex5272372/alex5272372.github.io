@@ -40,11 +40,6 @@
     "value": "alex5272372@gmail.com"
   },
   {
-    "id": 14,
-    "type": "employmentOptions",
-    "value": { "en": "Full-time", "ru": "Полная занятость", "ua": "Повна зайнятість", "bg": "Пълно работно време" }
-  },
-  {
     "id": 9,
     "type": "employmentOptions",
     "value": { "en": "Remote work, Office", "ru": "Удаленная работа, офис", "ua": "Віддалена робота, офіс", "bg": "Дистанционна работа, офис" }
@@ -68,5 +63,10 @@
     "id": 13,
     "type": "salaryExpectation",
     "value": { "en": "Monthly; UAH 37,900", "ru": "Ежемесячно; 37 900 грн", "ua": "Щомісяця; 37 900 грн", "bg": "Месечно; 37 900 UAH" }
+  },
+  {
+    "id": 14,
+    "type": "employmentOptions",
+    "value": { "en": "Full-time", "ru": "Полная занятость", "ua": "Повна зайнятість", "bg": "Пълно работно време" }
   }
 ]

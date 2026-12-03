@@ -34,7 +34,7 @@
             </h2>
             <h2 class="typed-text-output d-inline font-weight-lighter text-white"></h2>
             <div class="typed-text d-none">
-              <%= specializations.map(specialization => specialization.name).join(', ') %>
+              <%= qualifications.map(qualification => qualification.name).join(', ') %>
             </div>
             <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
               <a href="<%= pagePath('print-resume', language) %>" class="btn btn-outline-light me-5" target="_blank" rel="noopener"><%= text.printResume %></a>
@@ -112,7 +112,7 @@
               <% education.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.name %></h5>
+                <h5 class="font-weight-bold mb-1"><%= item.qualification.name %></h5>
                 <p class="mb-2">
                   <strong><%= item.organization.name %></strong>
                   <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
@@ -130,7 +130,7 @@
               <% experience.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.name %></h5>
+                <h5 class="font-weight-bold mb-1"><%= item.position.name %></h5>
                 <p class="mb-2">
                   <strong>
                     <% if (item.organization.url) { %>
@@ -162,7 +162,7 @@
               <% certifications.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.name %><% if (item.certificateNumber) { %> (<%= text.certificate %> <%= item.certificateNumber %>)<% } %></h5>
+                <h5 class="font-weight-bold mb-1"><%= item.qualification.name %><% if (item.certificateNumber) { %> (<%= text.certificate %> <%= item.certificateNumber %>)<% } %></h5>
                 <p class="mb-2">
                   <strong><%= item.organization.name %></strong>
                   <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></small><% } %>
@@ -187,7 +187,7 @@
               <% training.forEach(item => { %>
               <div class="position-relative mb-4">
                 <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
-                <h5 class="font-weight-bold mb-1"><%= item.name %></h5>
+                <h5 class="font-weight-bold mb-1"><%= item.qualification.name %></h5>
                 <% if (item.organization || item.startDate || item.endDate) { %>
                 <p class="mb-2">
                   <% if (item.organization) { %><strong><%= item.organization.name %></strong><% } %>
@@ -225,16 +225,17 @@
           <div class="col-md-6">
             <% leftColumn.forEach(skill => { %>
             <div class="skill mb-4">
-              <% if (skill.level != null) { %>
+              <% if (skill.percent != null) { %>
               <div class="d-flex justify-content-between">
                 <h6 class="font-weight-bold"><%= skill.name %></h6>
-                <h6 class="font-weight-bold"><%= skill.level %>%</h6>
+                <h6 class="font-weight-bold"><%= skill.percent %>%</h6>
               </div>
               <div class="progress">
                 <div
-                  class="progress-bar bg-<%= skill.color %>"
+                  class="progress-bar"
+                  style="background-color: hsl(<%= skill.percent * 1.2 %>, 70%, 35%);"
                   role="progressbar"
-                  aria-valuenow="<%= skill.level %>"
+                  aria-valuenow="<%= skill.percent %>"
                   aria-valuemin="0"
                   aria-valuemax="100"
                 ></div>
@@ -248,16 +249,17 @@
           <div class="col-md-6">
             <% rightColumn.forEach(skill => { %>
             <div class="skill mb-4">
-              <% if (skill.level != null) { %>
+              <% if (skill.percent != null) { %>
               <div class="d-flex justify-content-between">
                 <h6 class="font-weight-bold"><%= skill.name %></h6>
-                <h6 class="font-weight-bold"><%= skill.level %>%</h6>
+                <h6 class="font-weight-bold"><%= skill.percent %>%</h6>
               </div>
               <div class="progress">
                 <div
-                  class="progress-bar bg-<%= skill.color %>"
+                  class="progress-bar"
+                  style="background-color: hsl(<%= skill.percent * 1.2 %>, 70%, 35%);"
                   role="progressbar"
-                  aria-valuenow="<%= skill.level %>"
+                  aria-valuenow="<%= skill.percent %>"
                   aria-valuemin="0"
                   aria-valuemax="100"
                 ></div>
@@ -284,7 +286,7 @@
         </div>
         <div class="row portfolio-container">
           <% projects.forEach(project => { %>
-          <div class="col-lg-4 col-md-6 mb-4 portfolio-item <%= project.category %>">
+          <div class="col-lg-4 col-md-6 mb-4 portfolio-item" style="order: <%= project.id %>">
             <div class="position-relative overflow-hidden mb-2">
               <img
                 class="img-fluid border rounded w-100"
@@ -324,7 +326,7 @@
               <% recommendations.forEach(recommendation => { %>
               <div class="text-center">
                 <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
-                <h4 class="font-weight-light mb-4"><%= recommendation.quote %></h4>
+                <h4 class="font-weight-light mb-4"><%= recommendation.description %></h4>
                 <img
                   class="img-fluid rounded-circle mx-auto mb-3"
                   src="<%= recommendation.image.startsWith('img/') ? '../' + recommendation.image : recommendation.image %>"
@@ -332,7 +334,7 @@
                   style="width: 80px; height: 80px;"
                 >
                 <h5 class="font-weight-bold m-0"><%= recommendation.name %></h5>
-                <span><%= recommendation.profession %></span>
+                <span><%= recommendation.position.name %></span>
               </div>
               <% }) %>
             </div>

@@ -1,13 +1,8 @@
 [
   {
     "id": 1,
-    "name": {
-      "en": "Bachelor in Computer Production",
-      "ru": "Бакалавр компьютерного производства",
-      "ua": "Бакалавр комп'ютерного виробництва",
-      "bg": "Бакалавър по компютърно производство"
-    },
-    "organization": 3,
+    "qualificationId": 9,
+    "organizationId": 3,
     "startDate": "1994-09-01",
     "endDate": "1998-06-30",
     "description": {
@@ -19,13 +14,8 @@
   },
   {
     "id": 2,
-    "name": {
-      "en": "Military Service",
-      "ru": "Военная служба",
-      "ua": "Військова служба",
-      "bg": "Военна служба"
-    },
-    "organization": 4,
+    "qualificationId": 10,
+    "organizationId": 4,
     "startDate": "1998-12-07",
     "endDate": "2000-04-30",
     "description": {
@@ -37,13 +27,8 @@
   },
   {
     "id": 3,
-    "name": {
-      "en": "Master in Applied Mathematic",
-      "ru": "Магистр прикладной математики",
-      "ua": "Магістр прикладної математики",
-      "bg": "Магистър по приложна математика"
-    },
-    "organization": 5,
+    "qualificationId": 11,
+    "organizationId": 5,
     "startDate": "2000-09-01",
     "endDate": "2006-06-30",
     "description": {
@@ -55,13 +40,8 @@
   },
   {
     "id": 4,
-    "name": {
-      "en": "Full Stack Developer",
-      "ru": "Full Stack разработчик",
-      "ua": "Full Stack розробник",
-      "bg": "Full Stack разработчик"
-    },
-    "organization": 2,
+    "qualificationId": 1,
+    "organizationId": 2,
     "startDate": "2018-01-01",
     "endDate": "2020-01-01",
     "description": {

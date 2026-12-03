@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "name": { "en": "Cost Calculation Algorithms in RAUZ Mode", "ru": "Алгоритмы расчета себестоимости в режиме РАУЗ", "ua": "Алгоритми розрахунку собівартості в режимі РАУЗ", "bg": "Алгоритми за изчисляване на себестойността в режим РАУЗ" },
+    "qualificationId": 12,
     "startDate": "2014-04-01",
     "description": {
       "en": "Training on cost calculation algorithms in RAUZ mode in 1C:Enterprise 8: Manufacturing Enterprise Management for Ukraine.",
@@ -12,7 +12,7 @@
   },
   {
     "id": 2,
-    "name": { "en": "SAP Courses", "ru": "Курсы SAP", "ua": "Курси SAP", "bg": "Курсове по SAP" },
+    "qualificationId": 13,
     "startDate": "2008-06-01",
     "endDate": "2008-09-01",
     "description": {
@@ -24,8 +24,8 @@
   },
   {
     "id": 3,
-    "name": { "en": "Accountant", "ru": "Бухгалтер", "ua": "Бухгалтер", "bg": "Счетоводител" },
-    "organization": 29,
+    "qualificationId": 14,
+    "organizationId": 29,
     "startDate": "2005-12-01",
     "endDate": "2006-02-01",
     "description": {

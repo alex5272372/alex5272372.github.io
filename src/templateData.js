@@ -1,23 +1,24 @@
-import projects from './data/projects.json' with { type: 'json' }
+import projects from './data/project.json' with { type: 'json' }
 import education from './data/education.json' with { type: 'json' }
 import experience from './data/experience.json' with { type: 'json' }
-import skills from './data/skills.json' with { type: 'json' }
-import recommendations from './data/recommendations.json' with { type: 'json' }
+import skills from './data/skill.json' with { type: 'json' }
+import recommendations from './data/recommendation.json' with { type: 'json' }
 import summary from './data/summary.json' with { type: 'json' }
 import personalInfo from './data/personalInfo.json' with { type: 'json' }
-import certifications from './data/certifications.json' with { type: 'json' }
-import organizations from './data/organizations.json' with { type: 'json' }
-import languages from './data/languages.json' with { type: 'json' }
+import certifications from './data/certification.json' with { type: 'json' }
+import organizations from './data/organization.json' with { type: 'json' }
+import positions from './data/position.json' with { type: 'json' }
+import languages from './data/language.json' with { type: 'json' }
 import training from './data/training.json' with { type: 'json' }
-import interests from './data/interests.json' with { type: 'json' }
-import specializations from './data/specializations.json' with { type: 'json' }
+import interests from './data/interest.json' with { type: 'json' }
+import qualifications from './data/qualification.json' with { type: 'json' }
 import portfolio from './datasets/portfolio.json' with { type: 'json' }
 import printResume from './datasets/print-resume.json' with { type: 'json' }
 import { locales, messages, pagePath } from './translations.js'
 
 const collections = {
   projects, education, experience, skills, recommendations, summary, personalInfo,
-  certifications, languages, training, interests, specializations
+  certifications, languages, training, interests, qualifications
 }
 const datasets = { portfolio, 'print-resume': printResume }
 
@@ -48,21 +49,22 @@ export function resolveDataset(dataset, sources) {
   }))
 }
 
-export function resolveOrganizations(records, organizationRecords, section) {
-  const organizationsById = new Map()
-  for (const organization of organizationRecords) {
-    if (organization.id === undefined || organizationsById.has(organization.id)) {
-      throw new Error(`Missing or duplicate identifier in organizations: ${organization.id}`)
+export function resolveReferences(records, referenceRecords, referenceName, section, optional = false) {
+  const referencesById = new Map()
+  for (const reference of referenceRecords) {
+    if (reference.id === undefined || referencesById.has(reference.id)) {
+      throw new Error(`Missing or duplicate identifier in ${referenceName}: ${reference.id}`)
     }
-    organizationsById.set(organization.id, organization)
+    referencesById.set(reference.id, reference)
   }
 
+  const idField = `${referenceName}Id`
   return records.map(record => {
-    if (section === 'training' && !Object.hasOwn(record, 'organization')) return record
-    if (!organizationsById.has(record.organization)) {
-      throw new Error(`Unknown organization identifier in ${section} ${record.id}: ${record.organization}`)
+    if (optional && !Object.hasOwn(record, idField)) return record
+    if (!referencesById.has(record[idField])) {
+      throw new Error(`Unknown ${referenceName} identifier in ${section} ${record.id}: ${record[idField]}`)
     }
-    return { ...record, organization: organizationsById.get(record.organization) }
+    return { ...record, [referenceName]: referencesById.get(record[idField]) }
   })
 }
 
@@ -84,10 +86,23 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
 
   const selected = resolveDataset(datasets[datasetName], {
     ...collections,
-    education: resolveOrganizations(education, organizations, 'education'),
-    experience: resolveOrganizations(experience, organizations, 'experience'),
-    certifications: resolveOrganizations(certifications, organizations, 'certification'),
-    training: resolveOrganizations(training, organizations, 'training')
+    education: resolveReferences(
+      resolveReferences(education, organizations, 'organization', 'education'),
+      qualifications, 'qualification', 'education'
+    ),
+    experience: resolveReferences(
+      resolveReferences(experience, organizations, 'organization', 'experience'),
+      positions, 'position', 'experience'
+    ),
+    recommendations: resolveReferences(recommendations, positions, 'position', 'recommendation'),
+    certifications: resolveReferences(
+      resolveReferences(certifications, organizations, 'organization', 'certification'),
+      qualifications, 'qualification', 'certification'
+    ),
+    training: resolveReferences(
+      resolveReferences(training, organizations, 'organization', 'training', true),
+      qualifications, 'qualification', 'training'
+    )
   })
   const formatDate = value => {
     if (!value) return ''

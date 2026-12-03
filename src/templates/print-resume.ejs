@@ -59,7 +59,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
         <div class="resume-section-content">
           <% experience.forEach(item => { %>
           <article class="resume-experience-item">
-            <h3><%= item.name %></h3>
+            <h3><%= item.position.name %></h3>
             <p class="resume-employer">
               <% if (item.organization.url) { %>
               <a href="<%= item.organization.url %>"><%= item.organization.name %></a>
@@ -102,7 +102,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
         <div class="resume-section-content">
           <% education.forEach(item => { %>
           <article class="resume-education-item">
-            <h3><%= item.name %></h3>
+            <h3><%= item.qualification.name %></h3>
             <p>
               <strong><%= item.organization.name %></strong>
               <% if (item.startDate || item.endDate) { %>
