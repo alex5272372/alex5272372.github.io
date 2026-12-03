@@ -70,10 +70,10 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
                 <%= item.startDate.slice(0, 4) %> - <%= item.ongoing ? text.present : item.endDate.slice(0, 4) %>
               </span>
             </p>
-            <% if (item.responsibilities.length) { %>
+            <% if (item.responsibility.length) { %>
             <ul>
-              <% item.responsibilities.forEach(responsibility => { %>
-              <li><%= responsibility %></li>
+              <% item.responsibility.forEach(responsibility => { %>
+              <li><%= responsibility.name %></li>
               <% }) %>
             </ul>
             <% } %>

@@ -30,9 +30,11 @@ Webpack writes the static site to `dist/`, including the landing page, portfolio
 
 The English pages use `index.html`, `portfolio.html`, and `print-resume.html`. Russian, Ukrainian, and Bulgarian pages use the `-ru`, `-ua`, and `-bg` suffixes (for example, `portfolio-ua.html`). The language selector links to the corresponding page in each language. The landing page includes two placeholder tiles for future pages.
 
+The portfolio and resume tiles use static English-page thumbnails in `src/img/landing-portfolio.jpg` and `src/img/landing-resume.jpg`. Refresh them when the page previews change; the resume thumbnail omits contact details.
+
 ## Updating portfolio content
 
-Content is stored in JSON files in `src/data/`. The files `src/datasets/portfolio.json` and `src/datasets/print-resume.json` select records independently for the portfolio and printable resume. Each dataset section contains an array of IDs corresponding to records in the matching data file; dataset section names are plural where applicable, while data file names are singular. The array order determines display order. Language records use their `code` as the identifier.
+Content is stored in JSON files in `src/data/`. The files `src/datasets/portfolio.json` and `src/datasets/print-resume.json` select records independently for the portfolio and printable resume. Each dataset section is named after its matching data file and contains an array of record IDs. The array order determines display order. Language records use their `code` as the identifier.
 
 To show or hide a record, add or remove its identifier in the relevant dataset. Records not selected by a dataset remain in the data files. Each identifier must be unique within its data file and dataset section; missing or duplicate references fail the build.
 
@@ -41,6 +43,8 @@ Translatable data fields use objects with `en`, `ru`, `ua`, and `bg` keys. Langu
 Education, experience, certification, and training records reference an organization by `organizationId` in `organization.json`; the organization name is displayed in the selected language. Training may omit the organization if unknown. Experience entries link to the organization's URL when provided. Organization records are shared reference data, not a dataset section. Invalid organization references or duplicate organization IDs fail the build. Education, certifications, and training reference their names by `qualificationId` in `qualification.json`; certifications can also include an optional `certificateNumber`. Qualification references are resolved independently of the qualifications selected for the animated text; invalid references or duplicate qualification IDs fail the build.
 
 Experience and recommendation records reference positions by `positionId` in `position.json`. Position records are shared reference data, not a dataset section; invalid references or duplicate position IDs fail the build.
+
+Experience records reference ordered responsibilities by the `responsibilityId` array in `responsibility.json`, and technologies by the `technologyId` array in `technology.json`. Both dictionaries are shared reference data, not dataset sections; invalid references or duplicate IDs fail the build.
 
 Available content files:
 
@@ -57,8 +61,10 @@ Available content files:
 | `qualification.json` | Shared qualification names and animated text |
 | `project.json` | Portfolio projects |
 | `recommendation.json` | Recommendations |
+| `responsibility.json` | Shared work responsibilities |
 | `skill.json` | Skills |
 | `summary.json` | Profile summary |
+| `technology.json` | Shared work technologies |
 | `training.json` | Training |
 
 The landing page template is `src/index.ejs`; the portfolio and resume templates are in `src/templates/`, with shared partials in `src/partials/`. Styles are in `src/scss/`, and images and other visual assets are in `src/img/`.

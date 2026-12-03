@@ -141,10 +141,10 @@
                   </strong>
                   <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } else if (item.ongoing) { %> - <%= text.present %><% } %></small><% } %>
                 </p>
-                <% if (item.responsibilities.length) { %>
+                <% if (item.responsibility.length) { %>
                 <ul>
-                  <% item.responsibilities.forEach(responsibility => { %>
-                  <li><%= responsibility %></li>
+                  <% item.responsibility.forEach(responsibility => { %>
+                  <li><%= responsibility.name %></li>
                   <% }) %>
                 </ul>
                 <% } %>

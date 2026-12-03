@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "name": {"en":"Basic computer skills","ru":"Базовые компьютерные навыки","ua":"Базові комп'ютерні навички","bg":"Основни компютърни умения"}
+  },
+  {
+    "id": 2,
+    "name": "Lotus Notes"
+  },
+  {
+    "id": 3,
+    "name": "LotusScript"
+  },
+  {
+    "id": 4,
+    "name": "1C:Enterprise 7.7"
+  },
+  {
+    "id": 5,
+    "name": "1C:Enterprise 8.1"
+  },
+  {
+    "id": 6,
+    "name": "SAP R/3"
+  },
+  {
+    "id": 7,
+    "name": {"en":"SAP Human Resources","ru":"SAP Управление персоналом","ua":"SAP Управління персоналом","bg":"SAP Човешки ресурси"}
+  },
+  {
+    "id": 8,
+    "name": "1C:Enterprise"
+  },
+  {
+    "id": 9,
+    "name": "Microsoft SQL Server"
+  },
+  {
+    "id": 10,
+    "name": "TXT"
+  },
+  {
+    "id": 11,
+    "name": "XML"
+  },
+  {
+    "id": 12,
+    "name": "DBF"
+  },
+  {
+    "id": 13,
+    "name": "OLE"
+  },
+  {
+    "id": 14,
+    "name": {"en":"Payroll and HR Management (ZUP)","ru":"Зарплата и управление персоналом (ЗУП)","ua":"Зарплата і управління персоналом (ЗУП)","bg":"Заплати и управление на персонала (ЗУП)"}
+  },
+  {
+    "id": 15,
+    "name": {"en":"Data Conversion","ru":"Конвертация данных","ua":"Конвертація даних","bg":"Конвертиране на данни"}
+  },
+  {
+    "id": 16,
+    "name": {"en":"IFRS module","ru":"Модуль МСФО","ua":"Модуль МСФЗ","bg":"Модул за МСФО"}
+  },
+  {
+    "id": 17,
+    "name": {"en":"Manufacturing Enterprise Management (UPP)","ru":"Управление производственным предприятием (УПП)","ua":"Управління виробничим підприємством (УВП)","bg":"Управление на производствено предприятие (УПП)"}
+  },
+  {
+    "id": 18,
+    "name": {"en":"1C:Document Management","ru":"1С:Документооборот","ua":"1С:Документообіг","bg":"1С:Документооборот"}
+  },
+  {
+    "id": 19,
+    "name": "Service Desk"
+  },
+  {
+    "id": 20,
+    "name": "CRM"
+  },
+  {
+    "id": 21,
+    "name": "Jira"
+  },
+  {
+    "id": 22,
+    "name": {"en":"1C HTTP services","ru":"HTTP-сервисы 1С","ua":"HTTP-сервіси 1С","bg":"HTTP услуги на 1С"}
+  },
+  {
+    "id": 23,
+    "name": "C#"
+  },
+  {
+    "id": 24,
+    "name": "RabbitMQ"
+  },
+  {
+    "id": 25,
+    "name": "Salesforce"
+  },
+  {
+    "id": 26,
+    "name": "JavaScript"
+  },
+  {
+    "id": 27,
+    "name": "TypeScript"
+  },
+  {
+    "id": 28,
+    "name": "Node.js"
+  },
+  {
+    "id": 29,
+    "name": "React.js"
+  },
+  {
+    "id": 30,
+    "name": "HTML"
+  },
+  {
+    "id": 31,
+    "name": "CSS"
+  },
+  {
+    "id": 32,
+    "name": "Git"
+  },
+  {
+    "id": 33,
+    "name": "Vue.js"
+  },
+  {
+    "id": 34,
+    "name": "Ext.js"
+  },
+  {
+    "id": 35,
+    "name": {"en":"Unity-like system","ru":"Система, подобная Unity","ua":"Система, подібна до Unity","bg":"Система, подобна на Unity"}
+  },
+  {
+    "id": 36,
+    "name": "Express"
+  },
+  {
+    "id": 37,
+    "name": "Redux"
+  },
+  {
+    "id": 38,
+    "name": "AWS (EC2, RDS, Amplify)"
+  },
+  {
+    "id": 39,
+    "name": "PostgreSQL"
+  },
+  {
+    "id": 40,
+    "name": "Linux"
+  },
+  {
+    "id": 41,
+    "name": ".NET"
+  },
+  {
+    "id": 42,
+    "name": "SQL"
+  }
+]

@@ -1,14 +1,14 @@
 {
-  "projects": [],
+  "project": [],
   "education": [4, 3, 2, 1],
   "experience": [23, 22, 21, 20],
-  "skills": [59, 48, 72, 62, 80, 89],
-  "recommendations": [],
+  "skill": [59, 48, 72, 62, 80, 89],
+  "recommendation": [],
   "summary": [4],
   "personalInfo": [8, 11, 12],
-  "certifications": [],
-  "languages": [],
+  "certification": [],
+  "language": [],
   "training": [],
-  "interests": [],
-  "qualifications": []
+  "interest": [],
+  "qualification": []
 }

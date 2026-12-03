@@ -8,6 +8,8 @@ import personalInfo from './data/personalInfo.json' with { type: 'json' }
 import certifications from './data/certification.json' with { type: 'json' }
 import organizations from './data/organization.json' with { type: 'json' }
 import positions from './data/position.json' with { type: 'json' }
+import responsibilities from './data/responsibility.json' with { type: 'json' }
+import technologies from './data/technology.json' with { type: 'json' }
 import languages from './data/language.json' with { type: 'json' }
 import training from './data/training.json' with { type: 'json' }
 import interests from './data/interest.json' with { type: 'json' }
@@ -17,8 +19,9 @@ import printResume from './datasets/print-resume.json' with { type: 'json' }
 import { locales, messages, pagePath } from './translations.js'
 
 const collections = {
-  projects, education, experience, skills, recommendations, summary, personalInfo,
-  certifications, languages, training, interests, qualifications
+  project: projects, education, experience, skill: skills, recommendation: recommendations,
+  summary, personalInfo, certification: certifications, language: languages, training,
+  interest: interests, qualification: qualifications
 }
 const datasets = { portfolio, 'print-resume': printResume }
 
@@ -33,7 +36,7 @@ export function resolveDataset(dataset, sources) {
 
     const recordsById = new Map()
     for (const record of records) {
-      const id = section === 'languages' ? record.code : record.id
+      const id = section === 'language' ? record.code : record.id
       if (id === undefined || recordsById.has(id)) throw new Error(`Missing or duplicate identifier in ${section}: ${id}`)
       recordsById.set(id, record)
     }
@@ -49,7 +52,7 @@ export function resolveDataset(dataset, sources) {
   }))
 }
 
-export function resolveReferences(records, referenceRecords, referenceName, section, optional = false) {
+export function resolveReferences(records, referenceRecords, referenceName, section, { optional = false, multiple = false } = {}) {
   const referencesById = new Map()
   for (const reference of referenceRecords) {
     if (reference.id === undefined || referencesById.has(reference.id)) {
@@ -61,10 +64,17 @@ export function resolveReferences(records, referenceRecords, referenceName, sect
   const idField = `${referenceName}Id`
   return records.map(record => {
     if (optional && !Object.hasOwn(record, idField)) return record
-    if (!referencesById.has(record[idField])) {
-      throw new Error(`Unknown ${referenceName} identifier in ${section} ${record.id}: ${record[idField]}`)
+    const ids = multiple ? record[idField] : [record[idField]]
+    if (!Array.isArray(ids)) {
+      throw new Error(`Expected ${idField} array in ${section} ${record.id}`)
     }
-    return { ...record, [referenceName]: referencesById.get(record[idField]) }
+    const resolved = ids.map(id => {
+      if (!referencesById.has(id)) {
+        throw new Error(`Unknown ${referenceName} identifier in ${section} ${record.id}: ${id}`)
+      }
+      return referencesById.get(id)
+    })
+    return { ...record, [referenceName]: multiple ? resolved : resolved[0] }
   })
 }
 
@@ -91,16 +101,22 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
       qualifications, 'qualification', 'education'
     ),
     experience: resolveReferences(
-      resolveReferences(experience, organizations, 'organization', 'experience'),
-      positions, 'position', 'experience'
+      resolveReferences(
+        resolveReferences(
+          resolveReferences(experience, organizations, 'organization', 'experience'),
+          positions, 'position', 'experience'
+        ),
+        responsibilities, 'responsibility', 'experience', { multiple: true }
+      ),
+      technologies, 'technology', 'experience', { multiple: true }
     ),
-    recommendations: resolveReferences(recommendations, positions, 'position', 'recommendation'),
-    certifications: resolveReferences(
+    recommendation: resolveReferences(recommendations, positions, 'position', 'recommendation'),
+    certification: resolveReferences(
       resolveReferences(certifications, organizations, 'organization', 'certification'),
       qualifications, 'qualification', 'certification'
     ),
     training: resolveReferences(
-      resolveReferences(training, organizations, 'organization', 'training', true),
+      resolveReferences(training, organizations, 'organization', 'training', { optional: true }),
       qualifications, 'qualification', 'training'
     )
   })
@@ -116,8 +132,15 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
       .format(new Date(Date.UTC(year, month - 1, day)))
   }
 
+  const {
+    project, skill, recommendation, certification, language: selectedLanguages,
+    interest, qualification, ...remaining
+  } = localize(selected, language)
+
   return {
     language, locales, text: messages[language], pagePath, formatDate,
-    ...localize(selected, language)
+    ...remaining, projects: project, skills: skill, recommendations: recommendation,
+    certifications: certification, languages: selectedLanguages, interests: interest,
+    qualifications: qualification
   }
 }

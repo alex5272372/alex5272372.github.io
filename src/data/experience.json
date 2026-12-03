@@ -5,13 +5,8 @@
     "organizationId": 6,
     "startDate": "2000-05-16",
     "endDate": "2001-07-30",
-    "responsibilities": [
-      { "en": "Computer lab maintenance", "ru": "Обслуживание компьютерного класса", "ua": "Обслуговування комп'ютерного класу", "bg": "Поддръжка на компютърната лаборатория" },
-      { "en": "Conducting laboratory sessions", "ru": "Проведение лабораторных занятий", "ua": "Проведення лабораторних занять", "bg": "Провеждане на лабораторни занятия" }
-    ],
-    "technologies": [
-      { "en": "Basic computer skills", "ru": "Базовые компьютерные навыки", "ua": "Базові комп'ютерні навички", "bg": "Основни компютърни умения" }
-    ]
+    "responsibilityId": [1, 2],
+    "technologyId": [1]
   },
   {
     "id": 2,
@@ -19,12 +14,8 @@
     "organizationId": 7,
     "startDate": "2001-07-31",
     "endDate": "2001-09-13",
-    "responsibilities": [
-      { "en": "Development of a logistics system", "ru": "Разработка логистической системы", "ua": "Розробка логістичної системи", "bg": "Разработка на логистична система" }
-    ],
-    "technologies": [
-      { "en": "Basic computer skills", "ru": "Базовые компьютерные навыки", "ua": "Базові комп'ютерні навички", "bg": "Основни компютърни умения" }
-    ]
+    "responsibilityId": [3],
+    "technologyId": [1]
   },
   {
     "id": 3,
@@ -32,12 +23,8 @@
     "organizationId": 8,
     "startDate": "2001-09-14",
     "endDate": "2002-09-20",
-    "responsibilities": [
-      { "en": "Developed software solutions", "ru": "Разрабатывал программные решения", "ua": "Розробляв програмні рішення", "bg": "Разработвах софтуерни решения" }
-    ],
-    "technologies": [
-      { "en": "Basic computer skills", "ru": "Базовые компьютерные навыки", "ua": "Базові комп'ютерні навички", "bg": "Основни компютърни умения" }
-    ]
+    "responsibilityId": [4],
+    "technologyId": [1]
   },
   {
     "id": 4,
@@ -45,12 +32,8 @@
     "organizationId": 9,
     "startDate": "2002-10-01",
     "endDate": "2004-06-30",
-    "responsibilities": [
-      { "en": "Installation and configuration of computer networks", "ru": "Установка и настройка компьютерных сетей", "ua": "Встановлення та налаштування комп'ютерних мереж", "bg": "Инсталиране и конфигуриране на компютърни мрежи" }
-    ],
-    "technologies": [
-      { "en": "Basic computer skills", "ru": "Базовые компьютерные навыки", "ua": "Базові комп'ютерні навички", "bg": "Основни компютърни умения" }
-    ]
+    "responsibilityId": [5],
+    "technologyId": [1]
   },
   {
     "id": 5,
@@ -58,15 +41,8 @@
     "organizationId": 10,
     "startDate": "2004-07-01",
     "endDate": "2005-06-08",
-    "responsibilities": [
-      { "en": "Analyzed technical specifications.", "ru": "Анализировал технические задания.", "ua": "Аналізував технічні завдання.", "bg": "Анализирах техническите задания." },
-      { "en": "Designed Lotus Notes database structures and data-processing algorithms", "ru": "Проектировал структуры баз данных Lotus Notes и алгоритмы обработки данных", "ua": "Проєктував структури баз даних Lotus Notes та алгоритми обробки даних", "bg": "Проектирах структури на бази данни Lotus Notes и алгоритми за обработка на данни" },
-      { "en": "Developed application modules in LotusScript", "ru": "Разрабатывал модули приложений на LotusScript", "ua": "Розробляв модулі застосунків на LotusScript", "bg": "Разработвах модули за приложения на LotusScript" }
-    ],
-    "technologies": [
-      "Lotus Notes",
-      "LotusScript"
-    ]
+    "responsibilityId": [6, 7, 8],
+    "technologyId": [2, 3]
   },
   {
     "id": 6,
@@ -74,14 +50,8 @@
     "organizationId": 11,
     "startDate": "2005-06-09",
     "endDate": "2006-11-30",
-    "responsibilities": [
-      { "en": "Supported users of 1C:Enterprise 7.7 and 8.1", "ru": "Поддерживал пользователей 1С:Предприятия 7.7 и 8.1", "ua": "Підтримував користувачів 1С:Підприємства 7.7 та 8.1", "bg": "Поддържах потребителите на 1С:Предприятие 7.7 и 8.1" },
-      { "en": "Developed and administered 1C solutions for versions 7.7 and 8.1", "ru": "Разрабатывал и администрировал решения 1С для версий 7.7 и 8.1", "ua": "Розробляв та адміністрував рішення 1С для версій 7.7 та 8.1", "bg": "Разработвах и администрирах решения на 1С за версии 7.7 и 8.1" }
-    ],
-    "technologies": [
-      "1C:Enterprise 7.7",
-      "1C:Enterprise 8.1"
-    ]
+    "responsibilityId": [9, 10],
+    "technologyId": [4, 5]
   },
   {
     "id": 7,
@@ -89,14 +59,8 @@
     "organizationId": 12,
     "startDate": "2006-12-01",
     "endDate": "2008-11-20",
-    "responsibilities": [
-      { "en": "Planned the enterprise implementation of SAP", "ru": "Планировал внедрение SAP на предприятии", "ua": "Планував впровадження SAP на підприємстві", "bg": "Планирах внедряването на SAP в предприятието" },
-      { "en": "Configured SAP R/3 core and Human Resources functions", "ru": "Настраивал базовые функции SAP R/3 и функции управления персоналом", "ua": "Налаштовував базові функції SAP R/3 та функції управління персоналом", "bg": "Конфигурирах основните функции на SAP R/3 и функциите за човешки ресурси" }
-    ],
-    "technologies": [
-      "SAP R/3",
-      { "en": "SAP Human Resources", "ru": "SAP Управление персоналом", "ua": "SAP Управління персоналом", "bg": "SAP Човешки ресурси" }
-    ]
+    "responsibilityId": [11, 12],
+    "technologyId": [6, 7]
   },
   {
     "id": 8,
@@ -104,15 +68,8 @@
     "organizationId": 13,
     "startDate": "2008-11-21",
     "endDate": "2009-05-20",
-    "responsibilities": [
-      { "en": "Identified enterprise-wide automation requirements", "ru": "Определял требования к автоматизации на уровне предприятия", "ua": "Визначав вимоги до автоматизації на рівні підприємства", "bg": "Определях изискванията за автоматизация на цялото предприятие" },
-      { "en": "Developed and administered 1C solutions and administered Microsoft SQL Server", "ru": "Разрабатывал и администрировал решения 1С и администрировал Microsoft SQL Server", "ua": "Розробляв та адміністрував рішення 1С і адміністрував Microsoft SQL Server", "bg": "Разработвах и администрирах решения на 1С и администрирах Microsoft SQL Server" },
-      { "en": "Trained staff to use 1C", "ru": "Обучал сотрудников работе с 1С", "ua": "Навчав співробітників роботі з 1С", "bg": "Обучавах служителите да работят с 1С" }
-    ],
-    "technologies": [
-      "1C:Enterprise",
-      "Microsoft SQL Server"
-    ]
+    "responsibilityId": [13, 14, 15],
+    "technologyId": [8, 9]
   },
   {
     "id": 9,
@@ -120,18 +77,8 @@
     "organizationId": 14,
     "startDate": "2009-05-21",
     "endDate": "2010-01-22",
-    "responsibilities": [
-      { "en": "Managed data exchange across a distributed information database", "ru": "Управлял обменом данными в распределенной информационной базе", "ua": "Керував обміном даними в розподіленій інформаційній базі", "bg": "Управлявах обмена на данни в разпределена информационна база" },
-      { "en": "Transferred data in TXT, XML, and DBF formats using OLE", "ru": "Передавал данные в форматах TXT, XML и DBF с использованием OLE", "ua": "Передавав дані у форматах TXT, XML та DBF за допомогою OLE", "bg": "Прехвърлях данни във формати TXT, XML и DBF чрез OLE" },
-      { "en": "Integrated cash registers with 1C", "ru": "Интегрировал кассовые аппараты с 1С", "ua": "Інтегрував касові апарати з 1С", "bg": "Интегрирах касови апарати с 1С" }
-    ],
-    "technologies": [
-      "1C:Enterprise",
-      "TXT",
-      "XML",
-      "DBF",
-      "OLE"
-    ]
+    "responsibilityId": [16, 17, 18],
+    "technologyId": [8, 10, 11, 12, 13]
   },
   {
     "id": 10,
@@ -139,16 +86,8 @@
     "organizationId": 15,
     "startDate": "2010-01-23",
     "endDate": "2010-03-14",
-    "responsibilities": [
-      { "en": "Implemented accounting systems for organizations with 10 to 2,000 employees", "ru": "Внедрял системы учета в организациях от 10 до 2000 сотрудников", "ua": "Впроваджував системи обліку в організаціях від 10 до 2000 співробітників", "bg": "Внедрявах счетоводни системи за организации с от 10 до 2000 служители" },
-      { "en": "Configured fiscal equipment and database integrations", "ru": "Настраивал фискальное оборудование и интеграции баз данных", "ua": "Налаштовував фіскальне обладнання та інтеграції баз даних", "bg": "Конфигурирах фискално оборудване и интеграции на бази данни" },
-      { "en": "Implemented report uploads and data exchange with government services", "ru": "Внедрял загрузку отчетов и обмен данными с государственными службами", "ua": "Впроваджував завантаження звітів та обмін даними з державними службами", "bg": "Внедрявах качване на отчети и обмен на данни с държавни служби" },
-      { "en": "Reengineered legacy systems to improve performance and reliability", "ru": "Перерабатывал устаревшие системы для повышения производительности и надежности", "ua": "Переробляв застарілі системи для підвищення продуктивності та надійності", "bg": "Преработвах наследени системи за подобряване на производителността и надеждността" },
-      { "en": "Audited systems, identified frameworks, and updated them", "ru": "Проводил аудит систем, выявлял используемые фреймворки и обновлял их", "ua": "Проводив аудит систем, виявляв використані фреймворки та оновлював їх", "bg": "Одитирах системи, установявах използваните рамки и ги актуализирах" }
-    ],
-    "technologies": [
-      "1C:Enterprise"
-    ]
+    "responsibilityId": [19, 20, 21, 22, 23],
+    "technologyId": [8]
   },
   {
     "id": 11,
@@ -156,15 +95,8 @@
     "organizationId": 16,
     "startDate": "2010-03-15",
     "endDate": "2011-07-06",
-    "responsibilities": [
-      { "en": "Prepared technical specifications", "ru": "Готовил технические задания", "ua": "Готував технічні завдання", "bg": "Подготвях технически задания" },
-      { "en": "Assigned and scheduled work for department staff", "ru": "Распределял и планировал работу сотрудников отдела", "ua": "Розподіляв і планував роботу співробітників відділу", "bg": "Разпределях и планирах работата на служителите в отдела" },
-      { "en": "Monitored the quality of completed tasks", "ru": "Контролировал качество выполненных задач", "ua": "Контролював якість виконаних завдань", "bg": "Контролирах качеството на изпълнените задачи" },
-      { "en": "Trained programmers in development standards and methods", "ru": "Обучал программистов стандартам и методам разработки", "ua": "Навчав програмістів стандартів і методів розробки", "bg": "Обучавах програмистите на стандарти и методи за разработка" }
-    ],
-    "technologies": [
-      "1C:Enterprise"
-    ]
+    "responsibilityId": [24, 25, 26, 27],
+    "technologyId": [8]
   },
   {
     "id": 12,
@@ -172,14 +104,8 @@
     "organizationId": 17,
     "startDate": "2011-07-15",
     "endDate": "2011-11-15",
-    "responsibilities": [
-      { "en": "Managed a Payroll and HR Management (ZUP) project", "ru": "Руководил проектом «Зарплата и управление персоналом» (ЗУП)", "ua": "Керував проєктом «Зарплата і управління персоналом» (ЗУП)", "bg": "Управлявах проект за заплати и управление на персонала (ЗУП)" },
-      { "en": "Coordinated data exchange between configurations", "ru": "Координировал обмен данными между конфигурациями", "ua": "Координував обмін даними між конфігураціями", "bg": "Координирах обмена на данни между конфигурации" }
-    ],
-    "technologies": [
-      "1C:Enterprise",
-      { "en": "Payroll and HR Management (ZUP)", "ru": "Зарплата и управление персоналом (ЗУП)", "ua": "Зарплата і управління персоналом (ЗУП)", "bg": "Заплати и управление на персонала (ЗУП)" }
-    ]
+    "responsibilityId": [28, 29],
+    "technologyId": [8, 14]
   },
   {
     "id": 13,
@@ -187,10 +113,8 @@
     "organizationId": 18,
     "startDate": "2011-11-16",
     "endDate": "2012-02-10",
-    "responsibilities": [
-      { "en": "Maintained 24/7 operation of a production information database", "ru": "Обеспечивал круглосуточную работу производственной информационной базы", "ua": "Забезпечував цілодобову роботу виробничої інформаційної бази", "bg": "Поддържах денонощната работа на производствена информационна база" }
-    ],
-    "technologies": []
+    "responsibilityId": [30],
+    "technologyId": []
   },
   {
     "id": 14,
@@ -198,16 +122,8 @@
     "organizationId": 19,
     "startDate": "2012-03-13",
     "endDate": "2012-09-07",
-    "responsibilities": [
-      { "en": "Implemented and supported the Complex Automation of Alcohol Products Trade configuration at the Moscow branch", "ru": "Внедрял и поддерживал конфигурацию комплексной автоматизации торговли алкогольной продукцией в московском филиале", "ua": "Впроваджував і підтримував конфігурацію комплексної автоматизації торгівлі алкогольною продукцією в московській філії", "bg": "Внедрявах и поддържах конфигурация за комплексна автоматизация на търговията с алкохолни продукти в московския клон" },
-      { "en": "Migrated data from version 7.7 using Data Conversion", "ru": "Переносил данные из версии 7.7 с помощью Конвертации данных", "ua": "Переносив дані з версії 7.7 за допомогою Конвертації даних", "bg": "Мигрирах данни от версия 7.7 чрез Конвертиране на данни" },
-      { "en": "Configured the IFRS module", "ru": "Настраивал модуль МСФО", "ua": "Налаштовував модуль МСФЗ", "bg": "Конфигурирах модула за МСФО" }
-    ],
-    "technologies": [
-      "1C:Enterprise 7.7",
-      { "en": "Data Conversion", "ru": "Конвертация данных", "ua": "Конвертація даних", "bg": "Конвертиране на данни" },
-      { "en": "IFRS module", "ru": "Модуль МСФО", "ua": "Модуль МСФЗ", "bg": "Модул за МСФО" }
-    ]
+    "responsibilityId": [31, 32, 33],
+    "technologyId": [4, 15, 16]
   },
   {
     "id": 15,
@@ -215,17 +131,8 @@
     "organizationId": 20,
     "startDate": "2012-10-01",
     "endDate": "2015-07-16",
-    "responsibilities": [
-      { "en": "Implemented and customized a unified configuration based on Manufacturing Enterprise Management (UPP)", "ru": "Внедрял и дорабатывал единую конфигурацию на базе «Управления производственным предприятием» (УПП)", "ua": "Впроваджував і доопрацьовував єдину конфігурацію на базі «Управління виробничим підприємством» (УВП)", "bg": "Внедрявах и адаптирах единна конфигурация на базата на Управление на производствено предприятие (УПП)" },
-      { "en": "Deployed and supported a distributed information system", "ru": "Развертывал и поддерживал распределенную информационную систему", "ua": "Розгортав і підтримував розподілену інформаційну систему", "bg": "Внедрявах и поддържах разпределена информационна система" },
-      { "en": "Implemented 1C:Document Management", "ru": "Внедрял 1С:Документооборот", "ua": "Впроваджував 1С:Документообіг", "bg": "Внедрявах 1С:Документооборот" },
-      { "en": "Developed the Import, Transport Logistics, and Transport Management subsystems", "ru": "Разрабатывал подсистемы импорта, транспортной логистики и управления транспортом", "ua": "Розробляв підсистеми імпорту, транспортної логістики та управління транспортом", "bg": "Разработвах подсистемите за импорт, транспортна логистика и управление на транспорта" }
-    ],
-    "technologies": [
-      "1C:Enterprise",
-      { "en": "Manufacturing Enterprise Management (UPP)", "ru": "Управление производственным предприятием (УПП)", "ua": "Управління виробничим підприємством (УВП)", "bg": "Управление на производствено предприятие (УПП)" },
-      { "en": "1C:Document Management", "ru": "1С:Документооборот", "ua": "1С:Документообіг", "bg": "1С:Документооборот" }
-    ]
+    "responsibilityId": [34, 35, 36, 37],
+    "technologyId": [8, 17, 18]
   },
   {
     "id": 16,
@@ -233,16 +140,8 @@
     "organizationId": 21,
     "startDate": "2015-09-01",
     "endDate": "2016-08-01",
-    "responsibilities": [
-      { "en": "Managed a Payroll and HR Management (ZUP) project", "ru": "Руководил проектом «Зарплата и управление персоналом» (ЗУП)", "ua": "Керував проєктом «Зарплата і управління персоналом» (ЗУП)", "bg": "Управлявах проект за заплати и управление на персонала (ЗУП)" },
-      { "en": "Coordinated work through Service Desk", "ru": "Координировал работу через Service Desk", "ua": "Координував роботу через Service Desk", "bg": "Координирах работата чрез Service Desk" },
-      { "en": "Designed a distributed information system and configured data exchange", "ru": "Проектировал распределенную информационную систему и настраивал обмен данными", "ua": "Проєктував розподілену інформаційну систему та налаштовував обмін даними", "bg": "Проектирах разпределена информационна система и конфигурирах обмена на данни" }
-    ],
-    "technologies": [
-      "1C:Enterprise",
-      { "en": "Payroll and HR Management (ZUP)", "ru": "Зарплата и управление персоналом (ЗУП)", "ua": "Зарплата і управління персоналом (ЗУП)", "bg": "Заплати и управление на персонала (ЗУП)" },
-      "Service Desk"
-    ]
+    "responsibilityId": [28, 38, 39],
+    "technologyId": [8, 14, 19]
   },
   {
     "id": 17,
@@ -250,15 +149,8 @@
     "organizationId": 22,
     "startDate": "2016-08-11",
     "endDate": "2017-05-31",
-    "responsibilities": [
-      { "en": "Managed a CRM project and tracked work in Jira", "ru": "Руководил CRM-проектом и отслеживал работу в Jira", "ua": "Керував CRM-проєктом і відстежував роботу в Jira", "bg": "Управлявах CRM проект и проследявах работата в Jira" },
-      { "en": "Configured data exchange using 1C HTTP services", "ru": "Настраивал обмен данными с помощью HTTP-сервисов 1С", "ua": "Налаштовував обмін даними за допомогою HTTP-сервісів 1С", "bg": "Конфигурирах обмен на данни чрез HTTP услугите на 1С" }
-    ],
-    "technologies": [
-      "CRM",
-      "Jira",
-      { "en": "1C HTTP services", "ru": "HTTP-сервисы 1С", "ua": "HTTP-сервіси 1С", "bg": "HTTP услуги на 1С" }
-    ]
+    "responsibilityId": [40, 41],
+    "technologyId": [20, 21, 22]
   },
   {
     "id": 18,
@@ -266,17 +158,8 @@
     "organizationId": 23,
     "startDate": "2017-06-02",
     "endDate": "2019-07-29",
-    "responsibilities": [
-      { "en": "Developed C# components to exchange JSON messages through RabbitMQ", "ru": "Разрабатывал компоненты C# для обмена JSON-сообщениями через RabbitMQ", "ua": "Розробляв компоненти C# для обміну JSON-повідомленнями через RabbitMQ", "bg": "Разработвах C# компоненти за обмен на JSON съобщения чрез RabbitMQ" },
-      { "en": "Integrated the website with 1C through RabbitMQ", "ru": "Интегрировал веб-сайт с 1С через RabbitMQ", "ua": "Інтегрував вебсайт із 1С через RabbitMQ", "bg": "Интегрирах уебсайта с 1С чрез RabbitMQ" },
-      { "en": "Implemented warehouse balance and targeted-storage accounting, increasing efficiency by 50%", "ru": "Внедрил учет складских остатков и адресного хранения, повысив эффективность на 50%", "ua": "Впровадив облік складських залишків та адресного зберігання, підвищивши ефективність на 50%", "bg": "Внедрих отчитане на складови наличности и адресно съхранение, повишавайки ефективността с 50%" },
-      { "en": "Optimized delivery routes and vehicle loading", "ru": "Оптимизировал маршруты доставки и загрузку транспорта", "ua": "Оптимізував маршрути доставки та завантаження транспорту", "bg": "Оптимизирах маршрутите за доставка и натоварването на превозните средства" }
-    ],
-    "technologies": [
-      "C#",
-      "RabbitMQ",
-      "1C:Enterprise"
-    ]
+    "responsibilityId": [42, 43, 44, 45],
+    "technologyId": [23, 24, 8]
   },
   {
     "id": 19,
@@ -284,22 +167,8 @@
     "organizationId": 24,
     "startDate": "2019-08-01",
     "endDate": "2020-02-01",
-    "responsibilities": [
-      { "en": "Developed solutions for the Salesforce Commerce platform", "ru": "Разрабатывал решения для платформы Salesforce Commerce", "ua": "Розробляв рішення для платформи Salesforce Commerce", "bg": "Разработвах решения за платформата Salesforce Commerce" },
-      { "en": "Integrated payment systems", "ru": "Интегрировал платежные системы", "ua": "Інтегрував платіжні системи", "bg": "Интегрирах платежни системи" },
-      { "en": "Collaborated with UX/UI designers and backend developers", "ru": "Сотрудничал с UX/UI-дизайнерами и backend-разработчиками", "ua": "Співпрацював з UX/UI-дизайнерами та backend-розробниками", "bg": "Сътрудничех с UX/UI дизайнери и backend разработчици" },
-      { "en": "Updated frontend models to reflect changes in product architecture", "ru": "Обновлял frontend-модели с учетом изменений архитектуры продукта", "ua": "Оновлював frontend-моделі з урахуванням змін архітектури продукту", "bg": "Актуализирах frontend моделите според промените в архитектурата на продукта" }
-    ],
-    "technologies": [
-      "Salesforce",
-      "JavaScript",
-      "TypeScript",
-      "Node.js",
-      "React.js",
-      "HTML",
-      "CSS",
-      "Git"
-    ]
+    "responsibilityId": [46, 47, 48, 49],
+    "technologyId": [25, 26, 27, 28, 29, 30, 31, 32]
   },
   {
     "id": 20,
@@ -307,21 +176,8 @@
     "organizationId": 25,
     "startDate": "2020-02-02",
     "endDate": "2020-10-01",
-    "responsibilities": [
-      { "en": "Built Vue.js and Ext JS components for UnityBase systems", "ru": "Разрабатывал компоненты Vue.js и Ext JS для систем UnityBase", "ua": "Розробляв компоненти Vue.js та Ext JS для систем UnityBase", "bg": "Разработвах Vue.js и Ext JS компоненти за системи UnityBase" },
-      { "en": "Tracked work in Jira", "ru": "Отслеживал работу в Jira", "ua": "Відстежував роботу в Jira", "bg": "Проследявах работата в Jira" },
-      { "en": "Developed a mechanism for designing and visualizing business processes", "ru": "Разработал механизм проектирования и визуализации бизнес-процессов", "ua": "Розробив механізм проєктування та візуалізації бізнес-процесів", "bg": "Разработих механизъм за проектиране и визуализация на бизнес процеси" },
-      { "en": "Formalized and implemented enterprise processes, increasing business efficiency by 20%", "ru": "Формализовал и внедрил процессы предприятия, повысив эффективность бизнеса на 20%", "ua": "Формалізував і впровадив процеси підприємства, підвищивши ефективність бізнесу на 20%", "bg": "Формализирах и внедрих процеси в предприятието, повишавайки ефективността на бизнеса с 20%" },
-      { "en": "Supported the transition to electronic document management, reducing paper use by 70%", "ru": "Поддержал переход на электронный документооборот, сократив использование бумаги на 70%", "ua": "Підтримав перехід на електронний документообіг, скоротивши використання паперу на 70%", "bg": "Подпомогнах преминаването към електронен документооборот, намалявайки употребата на хартия със 70%" },
-      { "en": "Optimized queue-based resource management", "ru": "Оптимизировал управление ресурсами на основе очередей", "ua": "Оптимізував управління ресурсами на основі черг", "bg": "Оптимизирах управлението на ресурси, базирано на опашки" }
-    ],
-    "technologies": [
-      "JavaScript",
-      "Vue.js",
-      "Ext.js",
-      "Node.js",
-      { "en": "Unity-like system", "ru": "Система, подобная Unity", "ua": "Система, подібна до Unity", "bg": "Система, подобна на Unity" }
-    ]
+    "responsibilityId": [50, 51, 52, 53, 54, 55],
+    "technologyId": [26, 33, 34, 28, 35]
   },
   {
     "id": 21,
@@ -329,27 +185,8 @@
     "organizationId": 26,
     "startDate": "2020-10-02",
     "endDate": "2022-12-31",
-    "responsibilities": [
-      { "en": "Developed the Hireterra backend using Node.js, Express, and PostgreSQL", "ru": "Разрабатывал backend Hireterra с использованием Node.js, Express и PostgreSQL", "ua": "Розробляв backend Hireterra з використанням Node.js, Express і PostgreSQL", "bg": "Разработвах backend частта на Hireterra с Node.js, Express и PostgreSQL" },
-      { "en": "Contributed to the React and Redux frontend", "ru": "Участвовал в разработке frontend на React и Redux", "ua": "Брав участь у розробці frontend на React і Redux", "bg": "Участвах в разработката на frontend с React и Redux" },
-      { "en": "Managed AWS services", "ru": "Управлял сервисами AWS", "ua": "Керував сервісами AWS", "bg": "Управлявах услуги на AWS" },
-      { "en": "Integrated Stripe payments", "ru": "Интегрировал платежи Stripe", "ua": "Інтегрував платежі Stripe", "bg": "Интегрирах плащания чрез Stripe" },
-      { "en": "Implemented real-time features with WebSockets", "ru": "Реализовал функции реального времени с помощью WebSockets", "ua": "Реалізував функції реального часу за допомогою WebSockets", "bg": "Реализирах функционалности в реално време с WebSockets" },
-      { "en": "Evaluated AWS services to identify performance improvements", "ru": "Оценивал сервисы AWS для выявления возможностей повышения производительности", "ua": "Оцінював сервіси AWS для виявлення можливостей підвищення продуктивності", "bg": "Оценявах услугите на AWS, за да установя възможности за подобряване на производителността" }
-    ],
-    "technologies": [
-      "TypeScript",
-      "JavaScript",
-      "Node.js",
-      "Express",
-      "React.js",
-      "Redux",
-      "AWS (EC2, RDS, Amplify)",
-      "PostgreSQL",
-      "Linux",
-      "HTML",
-      "CSS"
-    ]
+    "responsibilityId": [56, 57, 58, 59, 60, 61],
+    "technologyId": [27, 26, 28, 36, 29, 37, 38, 39, 40, 30, 31]
   },
   {
     "id": 22,
@@ -357,24 +194,8 @@
     "organizationId": 27,
     "startDate": "2023-01-01",
     "endDate": "2024-06-10",
-    "responsibilities": [
-      { "en": "Maintain a payroll and HR project", "ru": "Поддерживаю проект по расчету заработной платы и управлению персоналом", "ua": "Підтримую проєкт з розрахунку заробітної плати та управління персоналом", "bg": "Поддържам проект за заплати и човешки ресурси" },
-      { "en": "Develop bots on .NET", "ru": "Разрабатываю ботов на .NET", "ua": "Розробляю ботів на .NET", "bg": "Разработвам ботове с .NET" },
-      { "en": "Align code and architecture with new application versions", "ru": "Привожу код и архитектуру в соответствие с новыми версиями приложения", "ua": "Приводжу код та архітектуру у відповідність до нових версій застосунку", "bg": "Привеждам кода и архитектурата в съответствие с новите версии на приложението" },
-      { "en": "Resolve complex payroll cases", "ru": "Решаю сложные задачи расчета заработной платы", "ua": "Розв'язую складні задачі розрахунку заробітної плати", "bg": "Решавам сложни случаи при изчисляване на заплати" },
-      { "en": "Optimize database queries, increasing application speed by 30%", "ru": "Оптимизирую запросы к базе данных, повышая скорость приложения на 30%", "ua": "Оптимізую запити до бази даних, підвищуючи швидкість застосунку на 30%", "bg": "Оптимизирам заявки към базата данни, увеличавайки скоростта на приложението с 30%" },
-      { "en": "Deliver back-office features for the tax department", "ru": "Разрабатываю функции внутренней системы для налогового отдела", "ua": "Розробляю функції внутрішньої системи для податкового відділу", "bg": "Разработвам back-office функционалности за данъчния отдел" }
-    ],
-    "technologies": [
-      "C#",
-      ".NET",
-      "TypeScript",
-      "JavaScript",
-      "React.js",
-      "Node.js",
-      "Microsoft SQL Server",
-      "SQL"
-    ]
+    "responsibilityId": [62, 63, 64, 65, 66, 67],
+    "technologyId": [23, 41, 27, 26, 29, 28, 9, 42]
   },
   {
     "id": 23,
@@ -382,11 +203,7 @@
     "organizationId": 28,
     "startDate": "2024-06-11",
     "ongoing": true,
-    "responsibilities": [
-      { "en": "Develop applications on .NET", "ru": "Разрабатываю приложения на .NET", "ua": "Розробляю застосунки на .NET", "bg": "Разработвам приложения с .NET" }
-    ],
-    "technologies": [
-      ".NET"
-    ]
+    "responsibilityId": [68],
+    "technologyId": [41]
   }
 ]
