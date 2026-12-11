@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" fill="#efeff8"/>
+  <circle cx="86" cy="379" r="120" fill="#dfdff1"/>
+  <circle cx="710" cy="82" r="105" fill="#e3e1f4"/>
+  <rect x="128" y="66" width="544" height="346" rx="24" fill="#44416f" opacity=".15"/>
+  <rect x="114" y="52" width="544" height="346" rx="24" fill="#fff"/>
+  <path d="M138 52h496a24 24 0 0 1 24 24v46H114V76a24 24 0 0 1 24-24z" fill="#514d83"/>
+  <g fill="#d1cfea">
+    <circle cx="148" cy="87" r="6"/>
+    <circle cx="169" cy="87" r="6"/>
+    <circle cx="190" cy="87" r="6"/>
+  </g>
+  <rect x="220" y="79" width="120" height="16" rx="8" fill="#d1cfea"/>
+  <rect x="145" y="145" width="166" height="225" rx="15" fill="#f5f4fb"/>
+  <g fill="#fff">
+    <rect x="163" y="164" width="130" height="39" rx="10"/>
+    <rect x="163" y="213" width="130" height="39" rx="10"/>
+    <rect x="163" y="262" width="130" height="39" rx="10"/>
+  </g>
+  <g fill="#7772ae">
+    <circle cx="181" cy="183" r="7"/>
+    <circle cx="181" cy="232" r="7"/>
+    <circle cx="181" cy="281" r="7"/>
+  </g>
+  <g fill="#c7c5dc">
+    <rect x="197" y="177" width="75" height="11" rx="5"/>
+    <rect x="197" y="226" width="59" height="11" rx="5"/>
+    <rect x="197" y="275" width="86" height="11" rx="5"/>
+  </g>
+  <rect x="332" y="145" width="294" height="225" rx="15" fill="#fbfbfd" stroke="#e6e5f0" stroke-width="2"/>
+  <rect x="354" y="164" width="250" height="51" rx="12" fill="#e9f5f1"/>
+  <circle cx="379" cy="189" r="10" fill="#0b9a7e"/>
+  <rect x="401" y="181" width="115" height="15" rx="7" fill="#75ad9b"/>
+  <path d="M479 216v37m0 0h-72v18m72-18h72v18" fill="none" stroke="#8ab7a8" stroke-width="4"/>
+  <rect x="352" y="272" width="112" height="57" rx="12" fill="#fff" stroke="#deddec" stroke-width="2"/>
+  <rect x="493" y="272" width="112" height="57" rx="12" fill="#fff" stroke="#deddec" stroke-width="2"/>
+  <path d="M370 291h70m-70 16h48m93-16h70m-70 16h48" stroke="#aaa7cd" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="692" cy="320" r="34" fill="#fff"/>
+  <path d="M681 320h22m-11-11v22" stroke="#7772ae" stroke-width="5" stroke-linecap="round"/>
+</svg>

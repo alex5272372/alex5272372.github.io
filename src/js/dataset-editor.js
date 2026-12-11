@@ -1,23 +1,18 @@
 import { datasetSectionDefinitions, validateDataset } from './dataset-editor-model.js'
 
-const createButton = (text, action, className = 'dataset-editor-action') => {
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = className
-  button.dataset.action = action
-  button.textContent = text
-  return button
+const cloneTemplate = id => {
+  const template = document.querySelector(`#${id}`)
+  if (!template) throw new Error(`The ${id} template is missing.`)
+  return template.content.firstElementChild.cloneNode(true)
 }
 
-const createSelect = (options, value, label) => {
-  const select = document.createElement('select')
-  select.className = 'dataset-editor-select'
+const fillSelect = (select, options, value, label) => {
   select.setAttribute('aria-label', label)
 
   const placeholder = document.createElement('option')
   placeholder.value = ''
   placeholder.textContent = 'Select...'
-  select.append(placeholder)
+  select.replaceChildren(placeholder)
 
   for (const optionValue of options) {
     const option = document.createElement('option')
@@ -26,20 +21,20 @@ const createSelect = (options, value, label) => {
     select.append(option)
   }
   select.value = value === undefined || value === null ? '' : String(value)
+}
+
+const createSelect = (options, value, label) => {
+  const select = document.createElement('select')
+  select.className = 'dataset-editor-select'
+  fillSelect(select, options, value, label)
   return select
 }
 
 const createActionGroup = row => {
-  const actions = document.createElement('div')
-  actions.className = 'dataset-editor-actions'
-  const moveUp = createButton('Up', 'move-up')
-  moveUp.setAttribute('aria-label', 'Move item up')
-  const moveDown = createButton('Down', 'move-down')
-  moveDown.setAttribute('aria-label', 'Move item down')
-  const remove = createButton('Remove', 'remove-item')
-  remove.setAttribute('aria-label', 'Remove item')
-  actions.append(moveUp, moveDown, remove)
-  row.append(actions)
+  const template = document.querySelector('#data-list-row-template')
+  const actions = template?.content.querySelector('.dataset-editor-actions')
+  if (!actions) throw new Error('The data-list-row template has no actions.')
+  row.append(actions.cloneNode(true))
 }
 
 const makeRow = (kind, className = 'dataset-editor-item-row') => {
@@ -50,9 +45,8 @@ const makeRow = (kind, className = 'dataset-editor-item-row') => {
 }
 
 const createIdRow = (options, value, label) => {
-  const row = makeRow('id')
-  row.append(createSelect(options, value, label))
-  createActionGroup(row)
+  const row = cloneTemplate('data-list-row-template')
+  fillSelect(row.querySelector('select'), options, value, label)
   return row
 }
 
@@ -65,17 +59,17 @@ const createReferenceList = (key, title, options, selectedValues) => {
   heading.textContent = title
   wrapper.append(heading)
 
-  const list = document.createElement('div')
-  list.className = 'dataset-editor-items'
+  const listWrapper = cloneTemplate('data-list-template')
+  const list = listWrapper.querySelector('[data-list]')
   list.dataset.list = 'references'
   for (const value of selectedValues ?? []) {
     list.append(createIdRow(options, value, `${title} ID`))
   }
-  wrapper.append(list)
-
-  const addButton = createButton(`Add ${title.toLowerCase()}`, 'add-reference')
+  const addButton = listWrapper.querySelector('[data-list-add]')
+  addButton.dataset.action = 'add-reference'
   addButton.dataset.referenceKey = key
-  wrapper.append(addButton)
+  addButton.textContent = `Add ${title.toLowerCase()}`
+  wrapper.append(listWrapper)
   return wrapper
 }
 
@@ -176,32 +170,29 @@ const renderDataset = (container, dataset) => {
   container.replaceChildren()
 
   for (const [name, definition] of Object.entries(datasetSectionDefinitions)) {
-    const section = document.createElement('fieldset')
-    section.className = 'dataset-editor-section'
+    const section = cloneTemplate('data-section-template')
     section.dataset.section = name
-
-    const legend = document.createElement('legend')
-    legend.textContent = definition.label
-    section.append(legend)
-
-    const list = document.createElement('div')
-    list.className = 'dataset-editor-items'
+    section.querySelector('[data-section-label]').textContent = definition.label
+    const listWrapper = cloneTemplate('data-list-template')
+    const list = listWrapper.querySelector('[data-list]')
     list.dataset.list = definition.kind
-    section.append(list)
+    const addButton = listWrapper.querySelector('[data-list-add]')
+    addButton.dataset.action = 'add-item'
 
     if (definition.kind === 'ids') {
       for (const value of dataset[name]) {
         list.append(createIdRow(definition.options, value, `${definition.label} ID`))
       }
-      section.append(createButton(`Add ${definition.label.toLowerCase()} item`, 'add-item'))
+      addButton.textContent = `Add ${definition.label.toLowerCase()} item`
     } else if (definition.kind === 'experience') {
       for (const value of dataset[name]) list.append(createExperienceRow(value))
-      section.append(createButton('Add experience', 'add-item'))
+      addButton.textContent = 'Add experience'
     } else {
       for (const value of dataset[name]) list.append(createLanguageRow(value))
-      section.append(createButton('Add language', 'add-item'))
+      addButton.textContent = 'Add language'
     }
 
+    section.querySelector('[data-section-list]').append(listWrapper)
     updateOrderButtons(list)
     section.querySelectorAll('[data-list="references"]').forEach(updateOrderButtons)
     container.append(section)

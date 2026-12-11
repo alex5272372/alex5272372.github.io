@@ -1,0 +1,19 @@
+<template id="data-list-template">
+  <div class="dataset-editor-list">
+    <div class="dataset-editor-items" data-list></div>
+    <button class="dataset-editor-action" type="button" data-list-add></button>
+  </div>
+</template>
+
+<template id="data-list-row-template">
+  <div class="dataset-editor-item-row" data-row-type="id">
+    <select class="dataset-editor-select"></select>
+    <div class="dataset-editor-actions">
+      <div class="dataset-editor-reorder-actions">
+        <button class="dataset-editor-action" type="button" data-action="move-up" aria-label="Move item up"><i class="fa fa-angle-up" aria-hidden="true"></i></button>
+        <button class="dataset-editor-action" type="button" data-action="move-down" aria-label="Move item down"><i class="fa fa-angle-down" aria-hidden="true"></i></button>
+      </div>
+      <button class="dataset-editor-action data-editor-remove-record" type="button" data-action="remove-item" aria-label="Remove item"><i class="fa fa-trash" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</template>

@@ -12,11 +12,8 @@
     padding: 1rem;
 }
 
-.dataset-editor-section legend {
-    float: none;
-    width: auto;
-    margin: 0;
-    padding: 0 .35rem;
+.dataset-editor-section summary {
+    cursor: pointer;
     color: #343a40;
     font-weight: 700;
 }
@@ -46,8 +43,20 @@
 
 .dataset-editor-actions {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: .25rem;
+}
+
+.dataset-editor-reorder-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.dataset-editor-page .dataset-editor-reorder-actions .dataset-editor-action {
+    height: 1rem;
+    min-height: 1rem;
+    padding: 0 .4rem;
+    line-height: 1;
 }
 
 .dataset-editor-page .dataset-editor-action {
@@ -78,11 +87,11 @@
     font-size: 1rem;
 }
 
-.dataset-editor-reference-list > .dataset-editor-action {
+.dataset-editor-reference-list .dataset-editor-list > .dataset-editor-action {
     margin-top: .5rem;
 }
 
-.dataset-editor-section > .dataset-editor-action {
+.dataset-editor-list > .dataset-editor-action {
     margin-top: .75rem;
 }
 

@@ -74,6 +74,8 @@ test('each localized page links to the same page in all languages', async () => 
         assert.equal((html.match(/class="landing-image"/g) || []).length, 4)
         assert.ok(html.includes('src="img/landing-portfolio.jpg"'))
         assert.ok(html.includes('src="img/landing-resume.jpg"'))
+        assert.ok(html.includes('src="img/landing-data-editor.svg"'))
+        assert.ok(html.includes('src="img/landing-dataset-editor.svg"'))
         assert.ok(html.includes(`href="${pagePath('portfolio', language)}"`))
         assert.ok(html.includes(`href="${pagePath('print-resume', language)}"`))
         assert.doesNotMatch(html, /carousel|data-bs-slide/)
