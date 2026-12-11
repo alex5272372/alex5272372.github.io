@@ -131,12 +131,14 @@
     {
       "name": "id",
       "label": "ID",
-      "type": "number"
+      "type": "number",
+      "width": 6
     },
     {
       "name": "name",
       "label": "Name",
-      "type": "json"
+      "type": "json",
+      "width": 16
     }
   ]
 }

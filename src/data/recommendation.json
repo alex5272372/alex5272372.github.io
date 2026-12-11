@@ -41,27 +41,33 @@
     {
       "name": "id",
       "label": "ID",
-      "type": "number"
+      "type": "number",
+      "width": 6
     },
     {
       "name": "description",
       "label": "Description",
-      "type": "json"
+      "type": "json",
+      "width": 16
     },
     {
       "name": "image",
       "label": "Image",
-      "type": "text"
+      "type": "text",
+      "width": 12
     },
     {
       "name": "name",
       "label": "Name",
-      "type": "text"
+      "type": "text",
+      "width": 12
     },
     {
       "name": "positionId",
       "label": "Position ID",
-      "type": "number"
+      "type": "reference",
+      "reference": "position",
+      "width": 16
     }
   ]
 }

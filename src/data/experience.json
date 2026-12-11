@@ -166,32 +166,40 @@
     {
       "name": "id",
       "label": "ID",
-      "type": "number"
+      "type": "number",
+      "width": 6
     },
     {
       "name": "positionId",
       "label": "Position ID",
-      "type": "number"
+      "type": "reference",
+      "reference": "position",
+      "width": 16
     },
     {
       "name": "organizationId",
       "label": "Organization ID",
-      "type": "number"
+      "type": "reference",
+      "reference": "organization",
+      "width": 16
     },
     {
       "name": "startDate",
       "label": "Start Date",
-      "type": "date"
+      "type": "date",
+      "width": 10
     },
     {
       "name": "endDate",
       "label": "End Date",
-      "type": "date"
+      "type": "date",
+      "width": 10
     },
     {
       "name": "ongoing",
       "label": "Ongoing",
-      "type": "boolean"
+      "type": "boolean",
+      "width": 8
     }
   ]
 }

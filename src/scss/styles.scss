@@ -188,7 +188,8 @@
 
 .data-editor-page button:focus-visible,
 .data-editor-page input:focus-visible,
-.data-editor-page textarea:focus-visible {
+.data-editor-page textarea:focus-visible,
+.data-editor-page select:focus-visible {
     outline: 3px solid rgba(8, 124, 106, .35);
     outline-offset: 2px;
 }
@@ -199,7 +200,8 @@
 }
 
 .data-editor-page input,
-.data-editor-page textarea {
+.data-editor-page textarea,
+.data-editor-page select {
     min-width: 0;
     padding: .5rem;
     border: 1px solid #b9cbc5;
@@ -278,6 +280,13 @@
 
 .data-editor-cell {
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.data-editor-cell[data-dirty="true"] {
+    background-color: #fff3cd;
+    border-color: #d39e00;
 }
 
 textarea.data-editor-cell {

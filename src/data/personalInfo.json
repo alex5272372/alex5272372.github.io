@@ -125,17 +125,20 @@
     {
       "name": "id",
       "label": "ID",
-      "type": "number"
+      "type": "number",
+      "width": 6
     },
     {
       "name": "type",
       "label": "Type",
-      "type": "text"
+      "type": "text",
+      "width": 12
     },
     {
       "name": "value",
       "label": "Value",
-      "type": "json"
+      "type": "json",
+      "width": 16
     }
   ]
 }

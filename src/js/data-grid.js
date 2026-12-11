@@ -1,4 +1,10 @@
-const supportedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json'])
+import {
+  configureReferenceDropdown,
+  readReferenceDropdown,
+  validateReferenceField
+} from './reference-dropdown.js'
+
+const supportedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json', 'reference'])
 
 const blankValue = value => {
   if (typeof value === 'string') return ''
@@ -17,11 +23,13 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
   let records = []
   let fields = []
   let fieldTemplates = new Map()
+  let nextId = 1
 
   const clear = () => {
     records = []
     fields = []
     fieldTemplates = new Map()
+    nextId = 1
     grid.tHead.replaceChildren()
     grid.tBodies[0].replaceChildren()
     gridWrap.hidden = true
@@ -30,7 +38,9 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
 
   const editorFor = (value, present, recordIndex, field) => {
     const type = field.type
-    const editor = document.createElement(type === 'json' ? 'textarea' : type === 'boolean' ? 'select' : 'input')
+    const editor = document.createElement(
+      type === 'json' ? 'textarea' : type === 'boolean' || type === 'reference' ? 'select' : 'input'
+    )
 
     if (type === 'text' || type === 'date' || type === 'number') {
       editor.type = type === 'number' ? 'number' : type === 'date' ? 'date' : 'text'
@@ -42,14 +52,19 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
         option.textContent = optionValue
         editor.append(option)
       }
+    } else if (type === 'reference') {
+      configureReferenceDropdown(editor, field)
     }
 
     editor.className = 'data-editor-cell'
     editor.dataset.field = field.name
     editor.dataset.type = type
     editor.dataset.present = String(present)
+    editor.style.width = `${field.width}rem`
+    if (type === 'reference') editor.dataset.reference = field.reference
+    if (field.name === 'id') editor.readOnly = true
     editor.setAttribute('aria-label', `Record ${recordIndex + 1}, ${field.label}`)
-    editor.value = present
+    editor.value = present && value !== null
       ? type === 'json' ? JSON.stringify(value, null, 2) : String(value)
       : type === 'boolean' ? 'false' : ''
 
@@ -74,6 +89,10 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
 
       if (editor.dataset.type === 'text' || editor.dataset.type === 'date') {
         entries.push([field, value])
+        continue
+      }
+      if (editor.dataset.type === 'reference') {
+        entries.push([field, readReferenceDropdown(editor, recordIndex, field)])
         continue
       }
       if (editor.dataset.type === 'number') {
@@ -115,10 +134,6 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     body.replaceChildren()
 
     const headerRow = document.createElement('tr')
-    const recordHeader = document.createElement('th')
-    recordHeader.scope = 'col'
-    recordHeader.textContent = 'Record'
-    headerRow.append(recordHeader)
 
     for (const field of fields) {
       const header = document.createElement('th')
@@ -137,10 +152,6 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
 
     records.forEach((record, recordIndex) => {
       const row = document.createElement('tr')
-      const rowHeader = document.createElement('th')
-      rowHeader.scope = 'row'
-      rowHeader.textContent = String(recordIndex + 1)
-      row.append(rowHeader)
 
       for (const field of fields) {
         const cell = document.createElement('td')
@@ -186,8 +197,12 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       if (!field || typeof field !== 'object' ||
         typeof field.name !== 'string' || !field.name ||
         typeof field.label !== 'string' || !field.label ||
+        !Number.isFinite(field.width) || field.width <= 0 ||
         !supportedFieldTypes.has(field.type)) {
         throw new Error('Each field must have a name, label, and supported type.')
+      }
+      if (field.type === 'reference') {
+        validateReferenceField(field)
       }
       if (fieldNames.has(field.name)) throw new Error(`Duplicate grid field: ${field.name}`)
       fieldNames.add(field.name)
@@ -201,6 +216,8 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
 
     records = loaded.data
     fields = loaded.fields
+    nextId = records.reduce((next, record) =>
+      Number.isSafeInteger(record.id) ? Math.max(next, record.id + 1) : next, 1)
     fieldTemplates = new Map()
     for (const field of fields) {
       for (const record of records) {
@@ -218,20 +235,37 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     return { data: records, fields }
   }
 
+  const markSaved = () => {
+    Array.from(grid.tBodies[0].rows).forEach((row, recordIndex) => {
+      for (const editor of row.querySelectorAll('[data-field]')) {
+        editor.dataset.present = String(Object.hasOwn(records[recordIndex], editor.dataset.field))
+        editor.removeAttribute('data-dirty')
+      }
+    })
+  }
+
   addRecordButton.addEventListener('click', () => {
     if (!syncGrid()) return
-    records.push(Object.fromEntries(fields.map(field => {
+    const idField = fields.find(field => field.name === 'id')
+    if (idField && !Number.isSafeInteger(nextId)) {
+      setStatus('Cannot add a record because the next ID exceeds the safe integer range.', true)
+      return
+    }
+
+    const record = Object.fromEntries(fields.map(field => {
       if (fieldTemplates.has(field.name)) {
         return [field.name, blankValue(fieldTemplates.get(field.name))]
       }
       if (field.type === 'number' || field.type === 'json') return [field.name, null]
       if (field.type === 'boolean') return [field.name, false]
       return [field.name, '']
-    })))
+    }))
+    if (idField) record.id = nextId++
+    records.push(record)
     onChange()
     render()
     setStatus('Added a record. Save to keep this change.')
   })
 
-  return { clear, load, read }
+  return { clear, load, read, markSaved }
 }

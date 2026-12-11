@@ -1,0 +1,55 @@
+import organizations from '../data/organization.json' with { type: 'json' }
+import positions from '../data/position.json' with { type: 'json' }
+import qualifications from '../data/qualification.json' with { type: 'json' }
+
+const referenceData = {
+  organization: organizations.data,
+  position: positions.data,
+  qualification: qualifications.data
+}
+
+const referenceRecordsFor = referenceName => {
+  if (!Object.hasOwn(referenceData, referenceName)) {
+    throw new Error(`No reference data configured for: ${referenceName}`)
+  }
+  return referenceData[referenceName]
+}
+
+const referenceLabel = record => {
+  const name = typeof record.name === 'string'
+    ? record.name
+    : record.name?.en ?? Object.values(record.name ?? {}).find(value => typeof value === 'string') ?? ''
+  return `${name} (${record.id})`
+}
+
+export const validateReferenceField = field => {
+  if (typeof field.reference !== 'string' || !field.reference) {
+    throw new Error(`Reference field ${field.name} must specify a reference source.`)
+  }
+  referenceRecordsFor(field.reference)
+}
+
+export const configureReferenceDropdown = (dropdown, field) => {
+  dropdown.dataset.reference = field.reference
+
+  const placeholder = document.createElement('option')
+  placeholder.value = ''
+  placeholder.textContent = 'Select...'
+  dropdown.append(placeholder)
+
+  for (const record of referenceRecordsFor(field.reference)) {
+    const option = document.createElement('option')
+    option.value = String(record.id)
+    option.textContent = referenceLabel(record)
+    dropdown.append(option)
+  }
+}
+
+export const readReferenceDropdown = (dropdown, recordIndex, fieldName) => {
+  const reference = referenceRecordsFor(dropdown.dataset.reference)
+    .find(record => String(record.id) === dropdown.value)
+  if (!reference) {
+    throw new Error(`Record ${recordIndex + 1}, ${fieldName}: select a valid reference.`)
+  }
+  return reference.id
+}

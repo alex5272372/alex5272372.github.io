@@ -41,42 +41,52 @@
     {
       "name": "id",
       "label": "ID",
-      "type": "number"
+      "type": "number",
+      "width": 6
     },
     {
       "name": "qualificationId",
       "label": "Qualification ID",
-      "type": "number"
+      "type": "reference",
+      "reference": "qualification",
+      "width": 16
     },
     {
       "name": "certificateNumber",
       "label": "Certificate Number",
-      "type": "text"
+      "type": "text",
+      "width": 12
     },
     {
       "name": "organizationId",
       "label": "Organization ID",
-      "type": "number"
+      "type": "reference",
+      "reference": "organization",
+      "width": 16
     },
     {
       "name": "startDate",
       "label": "Start Date",
-      "type": "date"
+      "type": "date",
+      "width": 10
     },
     {
       "name": "endDate",
       "label": "End Date",
-      "type": "date"
+      "type": "date",
+      "width": 10
     },
     {
       "name": "description",
       "label": "Description",
-      "type": "text"
+      "type": "text",
+      "width": 12
     },
     {
       "name": "url",
       "label": "URL",
-      "type": "text"
+      "type": "text",
+      "width": 12
     }
   ]
 }

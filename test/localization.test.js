@@ -94,7 +94,8 @@ test('dataset references are validated and preserve their order', () => {
 
 test('dataset sections match data file names', async () => {
   const dataFiles = new Set((await readdir(new URL('../src/data/', import.meta.url))).filter(name => name.endsWith('.json')))
-  const allowedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json'])
+  const allowedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json', 'reference'])
+  const widthsByType = { text: 12, date: 10, number: 8, boolean: 8, json: 16, reference: 16 }
   for (const file of dataFiles) {
     const { data, fields } = JSON.parse(await readFile(new URL(file, new URL('../src/data/', import.meta.url))))
     assert.ok(Array.isArray(data), `${file} data must be an array`)
@@ -104,6 +105,12 @@ test('dataset sections match data file names', async () => {
       assert.equal(typeof field.name, 'string', `${file} field name`)
       assert.equal(typeof field.label, 'string', `${file} field label`)
       assert.ok(allowedFieldTypes.has(field.type), `${file} field type: ${field.type}`)
+      const expectedWidth = field.name === 'id' ? 6 : widthsByType[field.type]
+      assert.equal(field.width, expectedWidth, `${file} width for ${field.name}`)
+      if (field.type === 'reference') {
+        assert.equal(typeof field.reference, 'string', `${file} reference field source`)
+        assert.ok(dataFiles.has(`${field.reference}.json`), `${file} unknown reference source: ${field.reference}`)
+      }
       assert.ok(!fieldNames.has(field.name), `${file} duplicate field: ${field.name}`)
       fieldNames.add(field.name)
     }

@@ -41,22 +41,26 @@
     {
       "name": "id",
       "label": "ID",
-      "type": "number"
+      "type": "number",
+      "width": 6
     },
     {
       "name": "name",
       "label": "Name",
-      "type": "text"
+      "type": "text",
+      "width": 12
     },
     {
       "name": "image",
       "label": "Image",
-      "type": "text"
+      "type": "text",
+      "width": 12
     },
     {
       "name": "url",
       "label": "URL",
-      "type": "text"
+      "type": "text",
+      "width": 12
     }
   ]
 }

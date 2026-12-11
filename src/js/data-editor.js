@@ -106,6 +106,7 @@ const initDataEditor = () => {
           await writable.abort()
           throw error
         }
+        dataGrid.markSaved()
         isDirty = false
         setStatus(`Saved changes to ${selectedFile.name}.`)
         return
@@ -117,6 +118,7 @@ const initDataEditor = () => {
       download.download = selectedFile.name
       download.click()
       window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
+      dataGrid.markSaved()
       isDirty = false
       setStatus(`Downloaded ${selectedFile.name}. Replace the original file if needed.`)
     } catch (error) {
