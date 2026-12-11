@@ -4,9 +4,9 @@ import path from 'node:path'
 import test from 'node:test'
 import ejs from 'ejs'
 import templateData, { resolveReferences, resolveDataset } from '../src/templateData.js'
-import { locales, pagePath } from '../src/translations.js'
-import portfolioDataset from '../src/datasets/portfolio.json' with { type: 'json' }
-import printResumeDataset from '../src/datasets/print-resume.json' with { type: 'json' }
+import { langLevel, locales, pagePath } from '../src/translations.js'
+import portfolioDataset from '../src/dataset/portfolio.json' with { type: 'json' }
+import printResumeDataset from '../src/dataset/print-resume.json' with { type: 'json' }
 
 const originalExperience = JSON.parse(await readFile(new URL('../src/data/experience.json', import.meta.url)))
 const certifications = JSON.parse(await readFile(new URL('../src/data/certification.json', import.meta.url)))
@@ -18,24 +18,44 @@ const positions = JSON.parse(await readFile(new URL('../src/data/position.json',
 const responsibilities = JSON.parse(await readFile(new URL('../src/data/responsibility.json', import.meta.url)))
 const technologies = JSON.parse(await readFile(new URL('../src/data/technology.json', import.meta.url)))
 const recommendations = JSON.parse(await readFile(new URL('../src/data/recommendation.json', import.meta.url)))
-const portfolio = JSON.parse(await readFile(new URL('../src/datasets/portfolio.json', import.meta.url)))
-const printResume = JSON.parse(await readFile(new URL('../src/datasets/print-resume.json', import.meta.url)))
+const portfolio = JSON.parse(await readFile(new URL('../src/dataset/portfolio.json', import.meta.url)))
+const printResume = JSON.parse(await readFile(new URL('../src/dataset/print-resume.json', import.meta.url)))
 
 test('datasets select translated records independently and in identifier order', () => {
   for (const language of Object.keys(locales)) {
     for (const [name, dataset] of Object.entries({ portfolio, 'print-resume': printResume })) {
       const data = templateData(language, name)
-      const source = originalExperience.find(item => item.id === dataset.experience[0])
+      const source = originalExperience.find(item => item.id === dataset.experience[0].experienceId)
       const position = positions.find(item => item.id === source.positionId)
       assert.equal(data.experience[0].position.name, position.name[language])
       assert.equal(data.language, language)
-      assert.deepEqual(data.experience.map(item => item.id), dataset.experience)
+      assert.deepEqual(data.experience.map(item => item.id), dataset.experience.map(item => item.experienceId))
       assert.deepEqual(data.personalInfo.map(item => item.id), dataset.personalInfo)
-      assert.deepEqual(data.languages.map(item => item.code), dataset.language)
+      assert.deepEqual(data.languages.map(item => item.code), dataset.language.map(item => item.code))
+      assert.deepEqual(data.languages.map(item => item.name), dataset.language.map(item => locales[item.code].name))
+      assert.deepEqual(
+        data.languages.map(item => item.level),
+        dataset.language.map(item => langLevel[item.level])
+      )
     }
   }
   assert.throws(() => templateData('unknown'), /Unsupported language/)
   assert.throws(() => templateData('en', 'unknown'), /Unknown dataset/)
+})
+
+test('language levels include the CEFR details', () => {
+  assert.deepEqual(
+    Object.values(langLevel).map(({ name, approximateVocabularyWords, approximateStudyHours, description }) =>
+      [name, approximateVocabularyWords, approximateStudyHours, description]),
+    [
+      ['Beginner', 700, { min: 100, max: 100 }, 'Use simple phrases for basic needs'],
+      ['Pre-intermediate', 1500, { min: 180, max: 200 }, 'Use the language for everyday activities'],
+      ['Intermediate', 2500, { min: 350, max: 400 }, 'Have simple conversations about familiar topics'],
+      ['Upper-Intermediate', 4000, { min: 500, max: 600 }, 'Communicate confidently about many topics'],
+      ['Advanced', 8000, { min: 700, max: 800 }, 'Express yourself fluently in any situation'],
+      ['Mastery', 16000, { min: 1000, max: 1200 }, 'Speak with complete mastery']
+    ]
+  )
 })
 
 test('dataset references are validated and preserve their order', () => {
@@ -43,14 +63,27 @@ test('dataset references are validated and preserve their order', () => {
     experience: [{ id: 1 }, { id: 2 }],
     language: [{ code: 'en' }, { code: 'ua' }]
   }
-  const dataset = { experience: [2, 1], language: ['ua'] }
+  const dataset = {
+    experience: [
+      { experienceId: 2, responsibilityId: [2], technologyId: [3] },
+      { experienceId: 1, responsibilityId: [], technologyId: [] }
+    ],
+    language: [{ code: 'ua', level: 'fluent' }]
+  }
   assert.deepEqual(resolveDataset(dataset, sources), {
-    experience: [{ id: 2 }, { id: 1 }],
-    language: [{ code: 'ua' }]
+    experience: [
+      { id: 2, responsibilityId: [2], technologyId: [3] },
+      { id: 1, responsibilityId: [], technologyId: [] }
+    ],
+    language: [{ code: 'ua', level: 'fluent' }]
   })
-  assert.throws(() => resolveDataset({ ...dataset, experience: [3] }, sources), /Unknown identifier/)
-  assert.throws(() => resolveDataset({ ...dataset, experience: [1, 1] }, sources), /Duplicate identifier/)
-  assert.throws(() => resolveDataset({ experience: [1] }, sources), /Missing identifier array/)
+  assert.throws(() => resolveDataset({ ...dataset, experience: [{ experienceId: 3 }] }, sources), /Unknown identifier/)
+  assert.throws(() => resolveDataset({
+    ...dataset,
+    experience: [{ experienceId: 1 }, { experienceId: 1 }]
+  }, sources), /Duplicate identifier/)
+  assert.throws(() => resolveDataset({ ...dataset, experience: [1] }, sources), /Expected experience object/)
+  assert.throws(() => resolveDataset({ language: ['en'] }, sources), /Missing identifier array/)
   assert.throws(() => resolveDataset({ ...dataset, extra: [] }, sources), /Unknown dataset section/)
   assert.throws(() => resolveDataset({ ...dataset, languages: ['en'] }, sources), /Unknown dataset section: languages/)
   assert.throws(() => resolveDataset(dataset, { ...sources, experience: [{ id: 1 }, { id: 1 }] }), /duplicate identifier/)
@@ -60,8 +93,9 @@ test('dataset sections match data file names', async () => {
   const dataFiles = new Set((await readdir(new URL('../src/data/', import.meta.url))).filter(name => name.endsWith('.json')))
   for (const dataset of [portfolio, printResume]) {
     for (const section of Object.keys(dataset)) {
-      assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
+      if (section !== 'language') assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
     }
+    for (const item of dataset.language) assert.ok(Object.hasOwn(locales, item.code), `Unknown locale ${item.code}`)
   }
 })
 
@@ -139,6 +173,7 @@ test('references are resolved and validated', () => {
     assert.throws(() => resolveReferences([{ id: 8, organizationId: 99 }], organizations, 'organization', section),
       new RegExp(`Unknown organization identifier in ${section} 8: 99`))
   }
+  assert.ok(originalExperience.every(item => !Object.hasOwn(item, 'responsibilityId') && !Object.hasOwn(item, 'technologyId')))
   for (const [name, references] of [['organization', organizations], ['qualification', qualifications], ['position', positions]]) {
     assert.throws(() => resolveReferences([], [{ id: 1 }, { id: 1 }], name, 'test'), /duplicate identifier/)
     assert.throws(() => resolveReferences([], [{}], name, 'test'), /Missing or duplicate identifier/)
@@ -177,53 +212,45 @@ test('recommendation positions render in each language', async () => {
 })
 
 test('experience positions, organizations and optional links render in both pages in each language', async () => {
-  const datasets = [portfolioDataset, printResumeDataset]
-  const selectedIds = datasets.map(dataset => dataset.experience.slice())
-  for (const dataset of datasets) {
-    dataset.experience.splice(0, dataset.experience.length, ...originalExperience.map(item => item.id))
-  }
-  try {
-    for (const language of Object.keys(locales)) {
-      for (const page of ['portfolio', 'print-resume']) {
-        const data = templateData(language, page)
-        const html = await ejs.renderFile(path.resolve('src', 'templates', `${page}.ejs`), data)
-        assert.equal(data.experience.length, originalExperience.length)
-        for (const item of data.experience) {
-          const source = originalExperience.find(record => record.id === item.id)
-          const organization = organizations.find(record => record.id === source.organizationId)
-          const position = positions.find(record => record.id === source.positionId)
-          const expectedResponsibilities = source.responsibilityId.map(id => responsibilities.find(record => record.id === id).name[language])
-          assert.deepEqual(item.responsibility.map(record => record.name), expectedResponsibilities)
-          const expectedTechnologies = source.technologyId.map(id => {
-            const name = technologies.find(record => record.id === id).name
-            return typeof name === 'string' ? name : name[language]
-          })
-          assert.deepEqual(item.technology.map(record => record.name), expectedTechnologies)
-          for (const responsibility of expectedResponsibilities) {
-            assert.ok(html.includes(`<li>${ejs.escapeXML(responsibility)}</li>`), `${page} ${language}: ${responsibility}`)
-          }
-          assert.equal(item.position.name, position.name[language])
-          const heading = page === 'portfolio' ? 'h5 class="font-weight-bold mb-1"' : 'h3'
-          const closing = page === 'portfolio' ? 'h5' : 'h3'
-          assert.ok(html.includes(`<${heading}>${ejs.escapeXML(position.name[language])}</${closing}>`), `${page} ${language}: ${position.name[language]}`)
-          const name = typeof organization.name === 'string' ? organization.name : organization.name[language]
-          assert.equal(item.organization.name, name)
-          assert.equal(item.organization.url, organization.url)
-          const escapedName = ejs.escapeXML(name)
-          if (organization.url) {
-            assert.ok(html.includes(`<a href="${ejs.escapeXML(organization.url)}">${escapedName}</a>`), `${page} ${language}: ${name}`)
-          } else {
-            const escapedPattern = escapedName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-            assert.match(html, new RegExp(`\\n\\s+${escapedPattern}\\s*\\n`), `${page} ${language}: ${name}`)
-          }
+  for (const language of Object.keys(locales)) {
+    for (const page of ['portfolio', 'print-resume']) {
+      const data = templateData(language, page)
+      const html = await ejs.renderFile(path.resolve('src', 'templates', `${page}.ejs`), data)
+      const dataset = page === 'portfolio' ? portfolioDataset : printResumeDataset
+      assert.equal(data.experience.length, dataset.experience.length)
+      for (const item of data.experience) {
+        const source = originalExperience.find(record => record.id === item.id)
+        const datasetRecord = dataset.experience.find(record => record.experienceId === item.id)
+        const organization = organizations.find(record => record.id === source.organizationId)
+        const position = positions.find(record => record.id === source.positionId)
+        const expectedResponsibilities = datasetRecord.responsibilityId.map(id => responsibilities.find(record => record.id === id).name[language])
+        assert.deepEqual(item.responsibility.map(record => record.name), expectedResponsibilities)
+        const expectedTechnologies = datasetRecord.technologyId.map(id => {
+          const name = technologies.find(record => record.id === id).name
+          return typeof name === 'string' ? name : name[language]
+        })
+        assert.deepEqual(item.technology.map(record => record.name), expectedTechnologies)
+        for (const responsibility of expectedResponsibilities) {
+          assert.ok(html.includes(`<li>${ejs.escapeXML(responsibility)}</li>`), `${page} ${language}: ${responsibility}`)
+        }
+        assert.equal(item.position.name, position.name[language])
+        const heading = page === 'portfolio' ? 'h5 class="font-weight-bold mb-1"' : 'h3'
+        const closing = page === 'portfolio' ? 'h5' : 'h3'
+        assert.ok(html.includes(`<${heading}>${ejs.escapeXML(position.name[language])}</${closing}>`), `${page} ${language}: ${position.name[language]}`)
+        const name = typeof organization.name === 'string' ? organization.name : organization.name[language]
+        assert.equal(item.organization.name, name)
+        assert.equal(item.organization.url, organization.url)
+        const escapedName = ejs.escapeXML(name)
+        if (organization.url) {
+          assert.ok(html.includes(`<a href="${ejs.escapeXML(organization.url)}">${escapedName}</a>`), `${page} ${language}: ${name}`)
+        } else {
+          const escapedPattern = escapedName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+          assert.match(html, new RegExp(`\\n\\s+${escapedPattern}\\s*\\n`), `${page} ${language}: ${name}`)
         }
       }
     }
-  } finally {
-    datasets.forEach((dataset, index) => {
-      dataset.experience.splice(0, dataset.experience.length, ...selectedIds[index])
-    })
   }
+  assert.deepEqual(portfolioDataset.experience, printResumeDataset.experience)
 })
 
 test('education qualifications and organizations render in both pages in each language', async () => {

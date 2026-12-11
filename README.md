@@ -34,7 +34,7 @@ The portfolio and resume tiles use static English-page thumbnails in `src/img/la
 
 ## Updating portfolio content
 
-Content is stored in JSON files in `src/data/`. The files `src/datasets/portfolio.json` and `src/datasets/print-resume.json` select records independently for the portfolio and printable resume. Each dataset section is named after its matching data file and contains an array of record IDs. The array order determines display order. Language records use their `code` as the identifier.
+Content is stored in JSON files in `src/data/`. The files `src/dataset/portfolio.json` and `src/dataset/print-resume.json` select records independently for the portfolio and printable resume. Most dataset sections contain an array of record IDs; experience and language sections contain objects with their identifier and dataset-specific fields. The array order determines display order. Language names come from `src/translations.js`, and their levels are selected with `langLevel`.
 
 To show or hide a record, add or remove its identifier in the relevant dataset. Records not selected by a dataset remain in the data files. Each identifier must be unique within its data file and dataset section; missing or duplicate references fail the build.
 
@@ -55,7 +55,6 @@ Available content files:
 | `education.json` | Education |
 | `experience.json` | Work experience |
 | `interest.json` | Interests |
-| `language.json` | Languages |
 | `organization.json` | Education and training organizations, employers, and certification issuers |
 | `position.json` | Shared work positions |
 | `qualification.json` | Shared qualification names and animated text |

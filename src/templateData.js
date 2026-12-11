@@ -10,17 +10,16 @@ import organizations from './data/organization.json' with { type: 'json' }
 import positions from './data/position.json' with { type: 'json' }
 import responsibilities from './data/responsibility.json' with { type: 'json' }
 import technologies from './data/technology.json' with { type: 'json' }
-import languages from './data/language.json' with { type: 'json' }
 import training from './data/training.json' with { type: 'json' }
 import interests from './data/interest.json' with { type: 'json' }
 import qualifications from './data/qualification.json' with { type: 'json' }
-import portfolio from './datasets/portfolio.json' with { type: 'json' }
-import printResume from './datasets/print-resume.json' with { type: 'json' }
-import { locales, messages, pagePath } from './translations.js'
+import portfolio from './dataset/portfolio.json' with { type: 'json' }
+import printResume from './dataset/print-resume.json' with { type: 'json' }
+import { langLevel, locales, messages, pagePath } from './translations.js'
 
 const collections = {
   project: projects, education, experience, skill: skills, recommendation: recommendations,
-  summary, personalInfo, certification: certifications, language: languages, training,
+  summary, personalInfo, certification: certifications, training,
   interest: interests, qualification: qualifications
 }
 const datasets = { portfolio, 'print-resume': printResume }
@@ -42,11 +41,18 @@ export function resolveDataset(dataset, sources) {
     }
 
     const selected = new Set()
-    const items = identifiers.map(id => {
+    const selectionField = section === 'experience' ? 'experienceId' : section === 'language' ? 'code' : null
+    const items = identifiers.map(identifier => {
+      if (selectionField && (!identifier || typeof identifier !== 'object' || Array.isArray(identifier))) {
+        throw new Error(`Expected ${section} object in dataset section`)
+      }
+      const id = selectionField ? identifier[selectionField] : identifier
       if (selected.has(id)) throw new Error(`Duplicate identifier in dataset section ${section}: ${id}`)
       if (!recordsById.has(id)) throw new Error(`Unknown identifier in dataset section ${section}: ${id}`)
       selected.add(id)
-      return recordsById.get(id)
+      if (!selectionField) return recordsById.get(id)
+      const fields = Object.fromEntries(Object.entries(identifier).filter(([field]) => field !== selectionField))
+      return { ...recordsById.get(id), ...fields }
     })
     return [section, items]
   }))
@@ -96,19 +102,14 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
 
   const selected = resolveDataset(datasets[datasetName], {
     ...collections,
+    language: Object.entries(locales).map(([code, locale]) => ({ code, name: locale.name })),
     education: resolveReferences(
       resolveReferences(education, organizations, 'organization', 'education'),
       qualifications, 'qualification', 'education'
     ),
     experience: resolveReferences(
-      resolveReferences(
-        resolveReferences(
-          resolveReferences(experience, organizations, 'organization', 'experience'),
-          positions, 'position', 'experience'
-        ),
-        responsibilities, 'responsibility', 'experience', { multiple: true }
-      ),
-      technologies, 'technology', 'experience', { multiple: true }
+      resolveReferences(experience, organizations, 'organization', 'experience'),
+      positions, 'position', 'experience'
     ),
     recommendation: resolveReferences(recommendations, positions, 'position', 'recommendation'),
     certification: resolveReferences(
@@ -120,6 +121,16 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
       qualifications, 'qualification', 'training'
     )
   })
+  selected.language = selected.language.map(record => {
+    if (!Object.hasOwn(langLevel, record.level)) {
+      throw new Error(`Unknown language level in language ${record.code}: ${record.level}`)
+    }
+    return { ...record, level: langLevel[record.level] }
+  })
+  selected.experience = resolveReferences(
+    resolveReferences(selected.experience, responsibilities, 'responsibility', 'experience', { multiple: true }),
+    technologies, 'technology', 'experience', { multiple: true }
+  )
   const formatDate = value => {
     if (!value) return ''
 

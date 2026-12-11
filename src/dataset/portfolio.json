@@ -1,0 +1,24 @@
+{
+  "project": [1, 2, 3, 4, 5, 6],
+  "education": [4, 3, 2, 1],
+  "experience": [
+    {"experienceId": 23, "responsibilityId": [68], "technologyId": [41]},
+    {"experienceId": 22, "responsibilityId": [62, 63, 64, 65, 66, 67], "technologyId": [23, 41, 27, 26, 29, 28, 9, 42]},
+    {"experienceId": 21, "responsibilityId": [56, 57, 58, 59, 60, 61], "technologyId": [27, 26, 28, 36, 29, 37, 38, 39, 40, 30, 31]},
+    {"experienceId": 20, "responsibilityId": [50, 51, 52, 53, 54, 55], "technologyId": [26, 33, 34, 28, 35]}
+  ],
+  "skill": [59, 48, 72, 62, 80, 89],
+  "recommendation": [1, 2, 3],
+  "summary": [4],
+  "personalInfo": [1, 2, 4, 5, 6, 8, 9, 10, 11, 12],
+  "certification": [],
+  "language": [
+    {"code": "en", "level": "B2"},
+    {"code": "ru", "level": "C1"},
+    {"code": "ua", "level": "C1"},
+    {"code": "bg", "level": "B2"}
+  ],
+  "training": [],
+  "interest": [1, 2],
+  "qualification": [1, 2, 3, 4, 5]
+}
