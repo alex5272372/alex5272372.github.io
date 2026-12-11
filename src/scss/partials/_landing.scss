@@ -1,0 +1,85 @@
+.landing-page {
+    background: #f2f8f6;
+}
+
+.landing-main {
+    width: min(100% - 2rem, 1040px);
+    margin: 0 auto;
+    padding: 6rem 0 4rem;
+}
+
+.landing-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.landing-eyebrow {
+    color: #087c6a;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.landing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.landing-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #dfece8;
+    border-radius: 1rem;
+    background: #fff;
+    color: #536861;
+    box-shadow: 0 .75rem 2rem rgba(19, 62, 55, .08);
+}
+
+.landing-card-link {
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.landing-card-link:hover {
+    color: #536861;
+    box-shadow: 0 1rem 2.5rem rgba(19, 62, 55, .16);
+    transform: translateY(-4px);
+}
+
+.landing-card-link:focus-visible {
+    outline: 3px solid #087c6a;
+    outline-offset: 4px;
+}
+
+.landing-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+}
+
+.landing-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+}
+
+.landing-card h2 {
+    margin-bottom: .5rem;
+    font-size: 1.5rem;
+}
+
+.landing-card p {
+    margin-bottom: 1rem;
+}
+
+.landing-action {
+    margin-top: auto;
+    color: #087c6a;
+    font-weight: 700;
+}
+

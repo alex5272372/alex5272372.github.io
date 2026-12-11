@@ -109,15 +109,30 @@
     },
     {
       "id": 19,
-      "name": "Service Desk"
+      "name": {
+        "en": "Service Desk",
+        "ru": "Service Desk",
+        "ua": "Service Desk",
+        "bg": "Service Desk"
+      }
     },
     {
       "id": 20,
-      "name": "CRM"
+      "name": {
+        "en": "CRM",
+        "ru": "CRM",
+        "ua": "CRM",
+        "bg": "CRM"
+      }
     },
     {
       "id": 21,
-      "name": "Jira"
+      "name": {
+        "en": "Jira",
+        "ru": "Jira",
+        "ua": "Jira",
+        "bg": "Jira"
+      }
     },
     {
       "id": 22,
@@ -130,51 +145,111 @@
     },
     {
       "id": 23,
-      "name": "C#"
+      "name": {
+        "en": "C#",
+        "ru": "C#",
+        "ua": "C#",
+        "bg": "C#"
+      }
     },
     {
       "id": 24,
-      "name": "RabbitMQ"
+      "name": {
+        "en": "RabbitMQ",
+        "ru": "RabbitMQ",
+        "ua": "RabbitMQ",
+        "bg": "RabbitMQ"
+      }
     },
     {
       "id": 25,
-      "name": "Salesforce"
+      "name": {
+        "en": "Salesforce",
+        "ru": "Salesforce",
+        "ua": "Salesforce",
+        "bg": "Salesforce"
+      }
     },
     {
       "id": 26,
-      "name": "JavaScript"
+      "name": {
+        "en": "JavaScript",
+        "ru": "JavaScript",
+        "ua": "JavaScript",
+        "bg": "JavaScript"
+      }
     },
     {
       "id": 27,
-      "name": "TypeScript"
+      "name": {
+        "en": "TypeScript",
+        "ru": "TypeScript",
+        "ua": "TypeScript",
+        "bg": "TypeScript"
+      }
     },
     {
       "id": 28,
-      "name": "Node.js"
+      "name": {
+        "en": "Node.js",
+        "ru": "Node.js",
+        "ua": "Node.js",
+        "bg": "Node.js"
+      }
     },
     {
       "id": 29,
-      "name": "React.js"
+      "name": {
+        "en": "React.js",
+        "ru": "React.js",
+        "ua": "React.js",
+        "bg": "React.js"
+      }
     },
     {
       "id": 30,
-      "name": "HTML"
+      "name": {
+        "en": "HTML",
+        "ru": "HTML",
+        "ua": "HTML",
+        "bg": "HTML"
+      }
     },
     {
       "id": 31,
-      "name": "CSS"
+      "name": {
+        "en": "CSS",
+        "ru": "CSS",
+        "ua": "CSS",
+        "bg": "CSS"
+      }
     },
     {
       "id": 32,
-      "name": "Git"
+      "name": {
+        "en": "Git",
+        "ru": "Git",
+        "ua": "Git",
+        "bg": "Git"
+      }
     },
     {
       "id": 33,
-      "name": "Vue.js"
+      "name": {
+        "en": "Vue.js",
+        "ru": "Vue.js",
+        "ua": "Vue.js",
+        "bg": "Vue.js"
+      }
     },
     {
       "id": 34,
-      "name": "Ext.js"
+      "name": {
+        "en": "Ext.js",
+        "ru": "Ext.js",
+        "ua": "Ext.js",
+        "bg": "Ext.js"
+      }
     },
     {
       "id": 35,
@@ -187,31 +262,66 @@
     },
     {
       "id": 36,
-      "name": "Express"
+      "name": {
+        "en": "Express",
+        "ru": "Express",
+        "ua": "Express",
+        "bg": "Express"
+      }
     },
     {
       "id": 37,
-      "name": "Redux"
+      "name": {
+        "en": "Redux",
+        "ru": "Redux",
+        "ua": "Redux",
+        "bg": "Redux"
+      }
     },
     {
       "id": 38,
-      "name": "AWS (EC2, RDS, Amplify)"
+      "name": {
+        "en": "AWS (EC2, RDS, Amplify)",
+        "ru": "AWS (EC2, RDS, Amplify)",
+        "ua": "AWS (EC2, RDS, Amplify)",
+        "bg": "AWS (EC2, RDS, Amplify)"
+      }
     },
     {
       "id": 39,
-      "name": "PostgreSQL"
+      "name": {
+        "en": "PostgreSQL",
+        "ru": "PostgreSQL",
+        "ua": "PostgreSQL",
+        "bg": "PostgreSQL"
+      }
     },
     {
       "id": 40,
-      "name": "Linux"
+      "name": {
+        "en": "Linux",
+        "ru": "Linux",
+        "ua": "Linux",
+        "bg": "Linux"
+      }
     },
     {
       "id": 41,
-      "name": ".NET"
+      "name": {
+        "en": ".NET",
+        "ru": ".NET",
+        "ua": ".NET",
+        "bg": ".NET"
+      }
     },
     {
       "id": 42,
-      "name": "SQL"
+      "name": {
+        "en": "SQL",
+        "ru": "SQL",
+        "ua": "SQL",
+        "bg": "SQL"
+      }
     }
   ],
   "fields": [
@@ -224,7 +334,7 @@
     {
       "name": "name",
       "label": "Name",
-      "type": "json",
+      "type": "multilingual",
       "width": 16
     }
   ]

@@ -1,0 +1,24 @@
+<template id="multilingual-field-template">
+  <div class="data-editor-multilingual">
+    <details class="data-editor-translations">
+      <summary class="data-editor-language" aria-label="English field and translations">
+        <%- include('flag.ejs', { code: 'en' }) %>
+        <input data-language="en" type="text">
+      </summary>
+      <div>
+        <label class="data-editor-language">
+          <%- include('flag.ejs', { code: 'ru' }) %>
+          <input data-language="ru" type="text">
+        </label>
+        <label class="data-editor-language">
+          <%- include('flag.ejs', { code: 'ua' }) %>
+          <input data-language="ua" type="text">
+        </label>
+        <label class="data-editor-language">
+          <%- include('flag.ejs', { code: 'bg' }) %>
+          <input data-language="bg" type="text">
+        </label>
+      </div>
+    </details>
+  </div>
+</template>

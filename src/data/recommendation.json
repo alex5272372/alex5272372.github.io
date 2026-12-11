@@ -47,7 +47,7 @@
     {
       "name": "description",
       "label": "Description",
-      "type": "json",
+      "type": "multilingual",
       "width": 16
     },
     {

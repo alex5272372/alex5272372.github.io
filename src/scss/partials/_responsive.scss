@@ -1,0 +1,20 @@
+@media (max-width: 600px) {
+    .landing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .data-editor-panel {
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-card-link {
+        transition: none;
+    }
+
+    .landing-card-link:hover {
+        transform: none;
+    }
+}
+

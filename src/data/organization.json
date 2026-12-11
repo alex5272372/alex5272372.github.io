@@ -59,7 +59,12 @@
     },
     {
       "id": 7,
-      "name": "Ukrposhta",
+      "name": {
+        "en": "Ukrposhta",
+        "ru": "Укрпочта",
+        "ua": "Укрпошта",
+        "bg": "Ukrposhta"
+      },
       "url": "https://www.ukrposhta.ua/"
     },
     {
@@ -74,7 +79,12 @@
     },
     {
       "id": 9,
-      "name": "Ukrtelecom",
+      "name": {
+        "en": "Ukrtelecom",
+        "ru": "Укртелеком",
+        "ua": "Укртелеком",
+        "bg": "Ukrtelecom"
+      },
       "url": "https://ukrtelecom.ua/"
     },
     {
@@ -118,7 +128,12 @@
     },
     {
       "id": 14,
-      "name": "UGMK",
+      "name": {
+        "en": "UGMK",
+        "ru": "UGMK",
+        "ua": "UGMK",
+        "bg": "UGMK"
+      },
       "url": "http://ugmk.ua"
     },
     {
@@ -182,42 +197,82 @@
     },
     {
       "id": 21,
-      "name": "Socar Energy Ukraine",
+      "name": {
+        "en": "Socar Energy Ukraine",
+        "ru": "Socar Energy Ukraine",
+        "ua": "Socar Energy Ukraine",
+        "bg": "Socar Energy Ukraine"
+      },
       "url": "https://www.socar.ua/"
     },
     {
       "id": 22,
-      "name": "Triumph Media Group",
+      "name": {
+        "en": "Triumph Media Group",
+        "ru": "Triumph Media Group",
+        "ua": "Triumph Media Group",
+        "bg": "Triumph Media Group"
+      },
       "url": "https://planetakino.ua/"
     },
     {
       "id": 23,
-      "name": "Epicentr K",
+      "name": {
+        "en": "Epicentr K",
+        "ru": "Epicentr K",
+        "ua": "Epicentr K",
+        "bg": "Epicentr K"
+      },
       "url": "https://epicentrk.ua/"
     },
     {
       "id": 24,
-      "name": "Astound Commerce",
+      "name": {
+        "en": "Astound Commerce",
+        "ru": "Astound Commerce",
+        "ua": "Astound Commerce",
+        "bg": "Astound Commerce"
+      },
       "url": "https://astounddigital.com/"
     },
     {
       "id": 25,
-      "name": "Intecracy Group",
+      "name": {
+        "en": "Intecracy Group",
+        "ru": "Intecracy Group",
+        "ua": "Intecracy Group",
+        "bg": "Intecracy Group"
+      },
       "url": "https://intecracy.com/"
     },
     {
       "id": 26,
-      "name": "Svitla Systems",
+      "name": {
+        "en": "Svitla Systems",
+        "ru": "Svitla Systems",
+        "ua": "Svitla Systems",
+        "bg": "Svitla Systems"
+      },
       "url": "https://svitla.com/"
     },
     {
       "id": 27,
-      "name": "Vialto Partners",
+      "name": {
+        "en": "Vialto Partners",
+        "ru": "Vialto Partners",
+        "ua": "Vialto Partners",
+        "bg": "Vialto Partners"
+      },
       "url": "https://vialtopartners.com/"
     },
     {
       "id": 28,
-      "name": "Trinetix",
+      "name": {
+        "en": "Trinetix",
+        "ru": "Trinetix",
+        "ua": "Trinetix",
+        "bg": "Trinetix"
+      },
       "url": "https://trinetix.com/"
     },
     {
@@ -240,7 +295,7 @@
     {
       "name": "name",
       "label": "Name",
-      "type": "json",
+      "type": "multilingual",
       "width": 16
     },
     {

@@ -5,8 +5,7 @@ import {
 } from './reference-dropdown.js'
 import { languages } from './common.js'
 
-const supportedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json', 'reference'])
-const localizedFieldNames = new Set(['name', 'description'])
+const supportedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'enum', 'reference', 'multilingual'])
 
 const blankValue = value => {
   if (typeof value === 'string') return ''
@@ -49,25 +48,16 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       input.setAttribute('aria-label', `Record ${recordIndex + 1}, ${field.label} (${language.label})`)
     }
 
-    const toggle = editor.querySelector('[data-language-toggle]')
-    const translations = editor.querySelector('[data-translations]')
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') !== 'true'
-      toggle.setAttribute('aria-expanded', String(expanded))
-      toggle.textContent = expanded ? 'Show English only' : 'Show all languages'
-      translations.hidden = !expanded
-    })
-
     return editor
   }
 
   const editorFor = (value, present, recordIndex, field) => {
     const type = field.type
-    const multilingual = type === 'json' && localizedFieldNames.has(field.name)
+    const multilingual = type === 'multilingual'
     const editor = multilingual
       ? createMultilingualEditor(value, recordIndex, field)
       : document.createElement(
-        type === 'json' ? 'textarea' : type === 'boolean' || type === 'reference' ? 'select' : 'input'
+        type === 'boolean' || type === 'enum' || type === 'reference' ? 'select' : 'input'
       )
 
     if (type === 'text' || type === 'date' || type === 'number') {
@@ -75,6 +65,21 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       if (type === 'number') editor.step = 'any'
     } else if (type === 'boolean') {
       for (const optionValue of ['true', 'false']) {
+        const option = document.createElement('option')
+        option.value = optionValue
+        option.textContent = optionValue
+        editor.append(option)
+      }
+    } else if (type === 'enum') {
+      const placeholder = document.createElement('option')
+      placeholder.value = ''
+      placeholder.textContent = 'Select...'
+      editor.append(placeholder)
+
+      const options = new Set(records
+        .map(record => record[field.name])
+        .filter(optionValue => typeof optionValue === 'string'))
+      for (const optionValue of options) {
         const option = document.createElement('option')
         option.value = optionValue
         option.textContent = optionValue
@@ -94,7 +99,7 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     if (!multilingual) {
       editor.setAttribute('aria-label', `Record ${recordIndex + 1}, ${field.label}`)
       editor.value = present && value !== null
-        ? type === 'json' ? JSON.stringify(value, null, 2) : String(value)
+        ? String(value)
         : type === 'boolean' ? 'false' : ''
     }
 
@@ -145,12 +150,14 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
         entries.push([field, editor.value === 'true'])
         continue
       }
-
-      try {
-        entries.push([field, JSON.parse(value)])
-      } catch (error) {
-        throw new Error(`Record ${recordIndex + 1}, ${field}: ${errorMessage(error)}`, { cause: error })
+      if (editor.dataset.type === 'enum') {
+        if (!editor.value) {
+          throw new Error(`Record ${recordIndex + 1}, ${field}: select a valid value.`)
+        }
+        entries.push([field, editor.value])
+        continue
       }
+      throw new Error(`Record ${recordIndex + 1}, ${field}: unsupported field type.`)
     }
     return Object.fromEntries(entries)
   })
@@ -294,10 +301,10 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       if (fieldTemplates.has(field.name)) {
         return [field.name, blankValue(fieldTemplates.get(field.name))]
       }
-      if (field.type === 'json' && localizedFieldNames.has(field.name)) {
+      if (field.type === 'multilingual') {
         return [field.name, Object.fromEntries(Object.keys(languages).map(code => [code, '']))]
       }
-      if (field.type === 'number' || field.type === 'json') return [field.name, null]
+      if (field.type === 'number') return [field.name, null]
       if (field.type === 'boolean') return [field.name, false]
       return [field.name, '']
     }))

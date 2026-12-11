@@ -1021,7 +1021,7 @@
     {
       "name": "name",
       "label": "Name",
-      "type": "json",
+      "type": "multilingual",
       "width": 16
     },
     {

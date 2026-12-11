@@ -7,7 +7,12 @@
       "organizationId": 1,
       "startDate": "2010-05-15",
       "endDate": "2010-05-15",
-      "description": ""
+      "description": {
+        "en": "",
+        "ru": "",
+        "ua": "",
+        "bg": ""
+      }
     },
     {
       "id": 2,
@@ -16,7 +21,12 @@
       "organizationId": 1,
       "startDate": "2010-10-23",
       "endDate": "2010-10-23",
-      "description": ""
+      "description": {
+        "en": "",
+        "ru": "",
+        "ua": "",
+        "bg": ""
+      }
     },
     {
       "id": 3,
@@ -25,7 +35,12 @@
       "organizationId": 1,
       "startDate": "2011-01-13",
       "endDate": "2011-01-13",
-      "description": ""
+      "description": {
+        "en": "",
+        "ru": "",
+        "ua": "",
+        "bg": ""
+      }
     },
     {
       "id": 4,
@@ -34,7 +49,12 @@
       "startDate": "2018-01-01",
       "endDate": "2020-01-01",
       "url": "https://dan-it.com.ua/certificates/full-stack/nikolaenko-oleksii/",
-      "description": ""
+      "description": {
+        "en": "",
+        "ru": "",
+        "ua": "",
+        "bg": ""
+      }
     }
   ],
   "fields": [
@@ -79,8 +99,8 @@
     {
       "name": "description",
       "label": "Description",
-      "type": "text",
-      "width": 12
+      "type": "multilingual",
+      "width": 16
     },
     {
       "name": "url",

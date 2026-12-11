@@ -13,7 +13,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
   </head>
   <body class="print-resume-page">
     <div class="print-toolbar" role="toolbar" aria-label="<%= text.resumeActions %>">
-      <%- include('../partials/language-selector.ejs', { page: 'print-resume' }) %>
+      <%- include('partials/language-selector.ejs', { page: 'print-resume' }) %>
       <button class="print-button" type="button" onclick="window.print()">
         <i class="fas fa-print" aria-hidden="true"></i>
         <%= text.printResume %>

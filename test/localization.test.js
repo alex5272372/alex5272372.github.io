@@ -95,7 +95,7 @@ test('dataset references are validated and preserve their order', () => {
 
 test('dataset sections match data file names', async () => {
   const dataFiles = new Set((await readdir(new URL('../src/data/', import.meta.url))).filter(name => name.endsWith('.json')))
-  const allowedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json', 'reference'])
+  const allowedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'enum', 'reference', 'multilingual'])
   for (const file of dataFiles) {
     const { data, fields } = JSON.parse(await readFile(new URL(file, new URL('../src/data/', import.meta.url))))
     assert.ok(Array.isArray(data), `${file} data must be an array`)
