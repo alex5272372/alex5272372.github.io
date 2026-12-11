@@ -8,16 +8,19 @@ import { langLevel, locales, pagePath } from '../src/translations.js'
 import portfolioDataset from '../src/dataset/portfolio.json' with { type: 'json' }
 import printResumeDataset from '../src/dataset/print-resume.json' with { type: 'json' }
 
-const originalExperience = JSON.parse(await readFile(new URL('../src/data/experience.json', import.meta.url)))
-const certifications = JSON.parse(await readFile(new URL('../src/data/certification.json', import.meta.url)))
-const qualifications = JSON.parse(await readFile(new URL('../src/data/qualification.json', import.meta.url)))
-const education = JSON.parse(await readFile(new URL('../src/data/education.json', import.meta.url)))
-const training = JSON.parse(await readFile(new URL('../src/data/training.json', import.meta.url)))
-const organizations = JSON.parse(await readFile(new URL('../src/data/organization.json', import.meta.url)))
-const positions = JSON.parse(await readFile(new URL('../src/data/position.json', import.meta.url)))
-const responsibilities = JSON.parse(await readFile(new URL('../src/data/responsibility.json', import.meta.url)))
-const technologies = JSON.parse(await readFile(new URL('../src/data/technology.json', import.meta.url)))
-const recommendations = JSON.parse(await readFile(new URL('../src/data/recommendation.json', import.meta.url)))
+const readDataFile = async name =>
+  JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url))).data
+
+const originalExperience = await readDataFile('experience')
+const certifications = await readDataFile('certification')
+const qualifications = await readDataFile('qualification')
+const education = await readDataFile('education')
+const training = await readDataFile('training')
+const organizations = await readDataFile('organization')
+const positions = await readDataFile('position')
+const responsibilities = await readDataFile('responsibility')
+const technologies = await readDataFile('technology')
+const recommendations = await readDataFile('recommendation')
 const portfolio = JSON.parse(await readFile(new URL('../src/dataset/portfolio.json', import.meta.url)))
 const printResume = JSON.parse(await readFile(new URL('../src/dataset/print-resume.json', import.meta.url)))
 
@@ -91,6 +94,23 @@ test('dataset references are validated and preserve their order', () => {
 
 test('dataset sections match data file names', async () => {
   const dataFiles = new Set((await readdir(new URL('../src/data/', import.meta.url))).filter(name => name.endsWith('.json')))
+  const allowedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json'])
+  for (const file of dataFiles) {
+    const { data, fields } = JSON.parse(await readFile(new URL(file, new URL('../src/data/', import.meta.url))))
+    assert.ok(Array.isArray(data), `${file} data must be an array`)
+    assert.ok(Array.isArray(fields), `${file} fields must be an array`)
+    const fieldNames = new Set()
+    for (const field of fields) {
+      assert.equal(typeof field.name, 'string', `${file} field name`)
+      assert.equal(typeof field.label, 'string', `${file} field label`)
+      assert.ok(allowedFieldTypes.has(field.type), `${file} field type: ${field.type}`)
+      assert.ok(!fieldNames.has(field.name), `${file} duplicate field: ${field.name}`)
+      fieldNames.add(field.name)
+    }
+    for (const record of data) {
+      for (const name of Object.keys(record)) assert.ok(fieldNames.has(name), `${file} missing grid field ${name}`)
+    }
+  }
   for (const dataset of [portfolio, printResume]) {
     for (const section of Object.keys(dataset)) {
       if (section !== 'language') assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
@@ -118,8 +138,8 @@ test('skill percentages render progress bars with colors derived from their valu
 test('data records no longer contain state fields', async () => {
   const directory = new URL('../src/data/', import.meta.url)
   for (const file of (await readdir(directory)).filter(name => name.endsWith('.json'))) {
-    const records = JSON.parse(await readFile(new URL(file, directory)))
-    for (const record of records) assert.ok(!Object.hasOwn(record, 'state'), file)
+    const { data } = JSON.parse(await readFile(new URL(file, directory)))
+    for (const record of data) assert.ok(!Object.hasOwn(record, 'state'), file)
   }
 })
 
@@ -346,7 +366,8 @@ test('each localized page links to the same page in all languages', async () => 
         assert.ok(html.includes(`href="${pagePath('print-resume', language)}"`))
         assert.ok(html.includes(data.text.placeholderDescription))
         assert.doesNotMatch(html, /carousel|data-bs-slide/)
-        assert.equal((html.match(/<article class="landing-card">/g) || []).length, 2)
+        assert.ok(html.includes('href="data-editor.html"'))
+        assert.equal((html.match(/<article class="landing-card">/g) || []).length, 1)
       }
       if (page === 'portfolio') {
         assert.doesNotMatch(html, /<nav\b/)

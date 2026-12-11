@@ -22,7 +22,10 @@ export default {
       filename: pagePath(page, language),
       template: `./src/${page === 'index' ? 'index' : `templates/${page}`}.ejs?language=${language}&dataset=${page === 'print-resume' ? 'print-resume' : 'portfolio'}`
     }))
-  ),
+  ).concat(new HtmlWebpackPlugin({
+    filename: 'data-editor.html',
+    template: './src/templates/data-editor.ejs?language=en&dataset=portfolio'
+  })),
   module: {
     rules: [
       {

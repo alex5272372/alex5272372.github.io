@@ -31,15 +31,21 @@
             <span class="landing-action"><%= text.openResume %> <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
-        <% for (let tile = 1; tile <= 2; tile++) { %>
-        <article class="landing-card">
-          <img class="landing-image" src="img/landing-placeholder-<%= tile %>.svg" alt="">
+        <a class="landing-card landing-card-link" href="data-editor.html">
+          <img class="landing-image" src="img/landing-placeholder-1.svg" alt="">
           <div class="landing-card-content">
-            <h2><%= text.placeholder %> <%= tile %></h2>
+            <h2>Data editor</h2>
+            <p>Load, edit, and save portfolio data files.</p>
+            <span class="landing-action">Open editor <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <article class="landing-card">
+          <img class="landing-image" src="img/landing-placeholder-2.svg" alt="">
+          <div class="landing-card-content">
+            <h2><%= text.placeholder %> 2</h2>
             <p><%= text.placeholderDescription %></p>
           </div>
         </article>
-        <% } %>
       </div>
     </main>
   </body>

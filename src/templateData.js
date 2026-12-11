@@ -18,9 +18,10 @@ import printResume from './dataset/print-resume.json' with { type: 'json' }
 import { langLevel, locales, messages, pagePath } from './translations.js'
 
 const collections = {
-  project: projects, education, experience, skill: skills, recommendation: recommendations,
-  summary, personalInfo, certification: certifications, training,
-  interest: interests, qualification: qualifications
+  project: projects.data, education: education.data, experience: experience.data,
+  skill: skills.data, recommendation: recommendations.data, summary: summary.data,
+  personalInfo: personalInfo.data, certification: certifications.data, training: training.data,
+  interest: interests.data, qualification: qualifications.data
 }
 const datasets = { portfolio, 'print-resume': printResume }
 
@@ -104,21 +105,21 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
     ...collections,
     language: Object.entries(locales).map(([code, locale]) => ({ code, name: locale.name })),
     education: resolveReferences(
-      resolveReferences(education, organizations, 'organization', 'education'),
-      qualifications, 'qualification', 'education'
+      resolveReferences(education.data, organizations.data, 'organization', 'education'),
+      qualifications.data, 'qualification', 'education'
     ),
     experience: resolveReferences(
-      resolveReferences(experience, organizations, 'organization', 'experience'),
-      positions, 'position', 'experience'
+      resolveReferences(experience.data, organizations.data, 'organization', 'experience'),
+      positions.data, 'position', 'experience'
     ),
-    recommendation: resolveReferences(recommendations, positions, 'position', 'recommendation'),
+    recommendation: resolveReferences(recommendations.data, positions.data, 'position', 'recommendation'),
     certification: resolveReferences(
-      resolveReferences(certifications, organizations, 'organization', 'certification'),
-      qualifications, 'qualification', 'certification'
+      resolveReferences(certifications.data, organizations.data, 'organization', 'certification'),
+      qualifications.data, 'qualification', 'certification'
     ),
     training: resolveReferences(
-      resolveReferences(training, organizations, 'organization', 'training', { optional: true }),
-      qualifications, 'qualification', 'training'
+      resolveReferences(training.data, organizations.data, 'organization', 'training', { optional: true }),
+      qualifications.data, 'qualification', 'training'
     )
   })
   selected.language = selected.language.map(record => {
@@ -128,8 +129,8 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
     return { ...record, level: langLevel[record.level] }
   })
   selected.experience = resolveReferences(
-    resolveReferences(selected.experience, responsibilities, 'responsibility', 'experience', { multiple: true }),
-    technologies, 'technology', 'experience', { multiple: true }
+    resolveReferences(selected.experience, responsibilities.data, 'responsibility', 'experience', { multiple: true }),
+    technologies.data, 'technology', 'experience', { multiple: true }
   )
   const formatDate = value => {
     if (!value) return ''

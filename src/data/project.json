@@ -1,38 +1,62 @@
-[
-  {
-    "id": 1,
-    "name": "Hireterra",
-    "image": "img/portfolio-1.png",
-    "url": "https://hireterra.com/"
-  },
-  {
-    "id": 2,
-    "name": "L'Oreal",
-    "image": "img/portfolio-2.png",
-    "url": "https://www.loreal.com/"
-  },
-  {
-    "id": 3,
-    "name": "Shu Uemura",
-    "image": "img/portfolio-3.png",
-    "url": "https://www.shuuemura.com/"
-  },
-  {
-    "id": 4,
-    "name": "Graphyte",
-    "image": "img/portfolio-4.png",
-    "url": "https://www.graphyte.com/"
-  },
-  {
-    "id": 5,
-    "name": "IT Tutor",
-    "image": "img/portfolio-5.png",
-    "url": "https://www.it-tutor.ai/"
-  },
-  {
-    "id": 6,
-    "name": "Epicentr",
-    "image": "img/portfolio-6.png",
-    "url": "https://epicentrk.ua/"
-  }
-]
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Hireterra",
+      "image": "img/portfolio-1.png",
+      "url": "https://hireterra.com/"
+    },
+    {
+      "id": 2,
+      "name": "L'Oreal",
+      "image": "img/portfolio-2.png",
+      "url": "https://www.loreal.com/"
+    },
+    {
+      "id": 3,
+      "name": "Shu Uemura",
+      "image": "img/portfolio-3.png",
+      "url": "https://www.shuuemura.com/"
+    },
+    {
+      "id": 4,
+      "name": "Graphyte",
+      "image": "img/portfolio-4.png",
+      "url": "https://www.graphyte.com/"
+    },
+    {
+      "id": 5,
+      "name": "IT Tutor",
+      "image": "img/portfolio-5.png",
+      "url": "https://www.it-tutor.ai/"
+    },
+    {
+      "id": 6,
+      "name": "Epicentr",
+      "image": "img/portfolio-6.png",
+      "url": "https://epicentrk.ua/"
+    }
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "number"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "text"
+    },
+    {
+      "name": "image",
+      "label": "Image",
+      "type": "text"
+    },
+    {
+      "name": "url",
+      "label": "URL",
+      "type": "text"
+    }
+  ]
+}

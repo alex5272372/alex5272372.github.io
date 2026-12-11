@@ -1,5 +1,6 @@
 import '../scss/styles.scss'
 import '../scss/print-resume.scss'
+import './data-editor.js'
 
 const initTypedText = () => {
   const output = document.querySelector('.typed-text-output')

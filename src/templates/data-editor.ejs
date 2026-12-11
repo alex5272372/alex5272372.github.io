@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Load, edit, and save configured JSON data files.">
+    <title>Data editor</title>
+  </head>
+  <body class="data-editor-page">
+    <main class="data-editor">
+      <header class="data-editor-header">
+        <a href="index.html">Back to portfolio</a>
+        <h1>Data editor</h1>
+      </header>
+
+      <section class="data-editor-panel" aria-label="JSON file editor">
+        <div class="data-editor-file-controls">
+          <%- include('../partials/file-name.ejs') %>
+          <button id="load-data-file" type="button" disabled>Load</button>
+          <button id="save-data-file" type="button" disabled>Save</button>
+        </div>
+
+        <p id="data-editor-status" class="data-editor-status" role="status" aria-live="polite"></p>
+
+        <%- include('../partials/data-grid.ejs') %>
+      </section>
+    </main>
+  </body>
+</html>

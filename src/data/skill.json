@@ -1,507 +1,1031 @@
-[
-  {
-    "id": 1,
-    "name": { "en": ".NET", "ru": ".NET", "ua": ".NET", "bg": ".NET" },
-    "percent": 50
-  },
-  {
-    "id": 2,
-    "name": { "en": "1C alcohol trade automation configuration", "ru": "Конфигурация 1С для автоматизации торговли алкоголем", "ua": "Конфігурація 1С для автоматизації торгівлі алкоголем", "bg": "Конфигурация на 1С за автоматизация на търговията с алкохол" },
-    "percent": 50
-  },
-  {
-    "id": 3,
-    "name": { "en": "1C Connected Equipment Library", "ru": "Библиотека подключаемого оборудования 1С", "ua": "Бібліотека підключуваного обладнання 1С", "bg": "Библиотека за свързано оборудване на 1С" },
-    "percent": 50
-  },
-  {
-    "id": 4,
-    "name": { "en": "1C Data Conversion", "ru": "Конвертация данных 1С", "ua": "Конвертація даних 1С", "bg": "Конвертиране на данни в 1С" },
-    "percent": 50
-  },
-  {
-    "id": 5,
-    "name": { "en": "1C HTTP services", "ru": "HTTP-сервисы 1С", "ua": "HTTP-сервіси 1С", "bg": "HTTP услуги на 1С" },
-    "percent": 50
-  },
-  {
-    "id": 6,
-    "name": { "en": "1C motor transport management configuration", "ru": "Конфигурация 1С для управления автотранспортом", "ua": "Конфігурація 1С для управління автотранспортом", "bg": "Конфигурация на 1С за управление на автотранспорт" },
-    "percent": 50
-  },
-  {
-    "id": 7,
-    "name": { "en": "1C Performance Management Center", "ru": "Центр управления производительностью 1С", "ua": "Центр управління продуктивністю 1С", "bg": "Център за управление на производителността на 1С" },
-    "percent": 50
-  },
-  {
-    "id": 8,
-    "name": { "en": "1C Scenario Testing", "ru": "Сценарное тестирование 1С", "ua": "Сценарне тестування 1С", "bg": "Сценарно тестване на 1С" },
-    "percent": 50
-  },
-  {
-    "id": 9,
-    "name": { "en": "1C Standard Subsystems Library", "ru": "Библиотека стандартных подсистем 1С", "ua": "Бібліотека стандартних підсистем 1С", "bg": "Библиотека на стандартните подсистеми на 1С" },
-    "percent": 50
-  },
-  {
-    "id": 10,
-    "name": { "en": "1C Test Center", "ru": "Центр тестирования 1С", "ua": "Центр тестування 1С", "bg": "Център за тестване на 1С" },
-    "percent": 50
-  },
-  {
-    "id": 11,
-    "name": { "en": "1C transport logistics and forwarding configuration", "ru": "Конфигурация 1С для транспортной логистики и экспедирования", "ua": "Конфігурація 1С для транспортної логістики та експедирування", "bg": "Конфигурация на 1С за транспортна логистика и спедиция" },
-    "percent": 50
-  },
-  {
-    "id": 12,
-    "name": { "en": "1C warehouse management configuration", "ru": "Конфигурация 1С для управления складом", "ua": "Конфігурація 1С для управління складом", "bg": "Конфигурация на 1С за управление на склад" },
-    "percent": 50
-  },
-  {
-    "id": 13,
-    "name": { "en": "1C:Document Management Integration Library", "ru": "Библиотека интеграции с 1С:Документооборотом", "ua": "Бібліотека інтеграції з 1С:Документообігом", "bg": "Библиотека за интеграция с 1С:Документооборот" },
-    "percent": 50
-  },
-  {
-    "id": 14,
-    "name": { "en": "1C:Enterprise accounting configuration", "ru": "Конфигурация 1С:Предприятие «Бухгалтерия»", "ua": "Конфігурація 1С:Підприємство «Бухгалтерія»", "bg": "Конфигурация на 1С:Предприятие „Счетоводство“" },
-    "percent": 50
-  },
-  {
-    "id": 15,
-    "name": { "en": "1C:Enterprise Accounting configuration (Russia)", "ru": "Конфигурация 1С:Предприятие «Бухгалтерия предприятия»", "ua": "Конфігурація 1С:Підприємство «Бухгалтерія підприємства»", "bg": "Конфигурация на 1С:Предприятие „Счетоводство на предприятието“" },
-    "percent": 50
-  },
-  {
-    "id": 16,
-    "name": { "en": "1C:Enterprise built-in language", "ru": "Встроенный язык 1С:Предприятия", "ua": "Вбудована мова 1С:Підприємства", "bg": "Вграденият език на 1С:Предприятие" },
-    "percent": 50
-  },
-  {
-    "id": 17,
-    "name": { "en": "1C:Enterprise Complex Automation configuration", "ru": "Конфигурация 1С:Предприятие «Комплексная автоматизация»", "ua": "Конфігурація 1С:Підприємство «Комплексна автоматизація»", "bg": "Конфигурация на 1С:Предприятие „Комплексна автоматизация“" },
-    "percent": 50
-  },
-  {
-    "id": 18,
-    "name": { "en": "1C:Enterprise Document Management configuration", "ru": "Конфигурация 1С:Предприятие «Документооборот»", "ua": "Конфігурація 1С:Підприємство «Документообіг»", "bg": "Конфигурация на 1С:Предприятие „Документооборот“" },
-    "percent": 50
-  },
-  {
-    "id": 19,
-    "name": { "en": "1C:Enterprise Manufacturing Management configuration", "ru": "Конфигурация 1С:Предприятие «Управление производственным предприятием»", "ua": "Конфігурація 1С:Підприємство «Управління виробничим підприємством»", "bg": "Конфигурация на 1С:Предприятие „Управление на производствено предприятие“" },
-    "percent": 50
-  },
-  {
-    "id": 20,
-    "name": { "en": "1C:Enterprise payroll and HR management configuration", "ru": "Конфигурация 1С:Предприятие «Зарплата и управление персоналом»", "ua": "Конфігурація 1С:Підприємство «Зарплата і управління персоналом»", "bg": "Конфигурация на 1С:Предприятие „Заплати и управление на персонала“" },
-    "percent": 50
-  },
-  {
-    "id": 21,
-    "name": { "en": "1C:Enterprise platform (versions 7.7-8.3)", "ru": "Платформа 1С:Предприятие (версии 7.7-8.3)", "ua": "Платформа 1С:Підприємство (версії 7.7-8.3)", "bg": "Платформа 1С:Предприятие (версии 7.7-8.3)" },
-    "percent": 50
-  },
-  {
-    "id": 22,
-    "name": { "en": "1C:Enterprise Trade Management configuration", "ru": "Конфигурация 1С:Предприятие «Управление торговлей»", "ua": "Конфігурація 1С:Підприємство «Управління торгівлею»", "bg": "Конфигурация на 1С:Предприятие „Управление на търговията“" },
-    "percent": 50
-  },
-  {
-    "id": 23,
-    "name": { "en": "1C:Enterprise Trade Management for Ukraine configuration", "ru": "Конфигурация 1С:Предприятие «Управление торговлей для Украины»", "ua": "Конфігурація 1С:Підприємство «Управління торгівлею для України»", "bg": "Конфигурация на 1С:Предприятие „Управление на търговията за Украйна“" },
-    "percent": 50
-  },
-  {
-    "id": 24,
-    "name": { "en": "1C:Enterprise UNF configuration", "ru": "Конфигурация 1С:Предприятие УНФ", "ua": "Конфігурація 1С:Підприємство УНФ", "bg": "Конфигурация на 1С:Предприятие УНФ" },
-    "percent": 50
-  },
-  {
-    "id": 25,
-    "name": { "en": "Agile", "ru": "Agile", "ua": "Agile", "bg": "Agile" },
-    "percent": 50
-  },
-  {
-    "id": 26,
-    "name": { "en": "Attention to detail", "ru": "Внимание к деталям", "ua": "Увага до деталей", "bg": "Внимание към детайла" },
-    "percent": 50
-  },
-  {
-    "id": 27,
-    "name": { "en": "AWS", "ru": "AWS", "ua": "AWS", "bg": "AWS" },
-    "percent": 50
-  },
-  {
-    "id": 28,
-    "name": { "en": "AWS Amplify", "ru": "AWS Amplify", "ua": "AWS Amplify", "bg": "AWS Amplify" },
-    "percent": 50
-  },
-  {
-    "id": 29,
-    "name": { "en": "AWS CloudWatch", "ru": "AWS CloudWatch", "ua": "AWS CloudWatch", "bg": "AWS CloudWatch" },
-    "percent": 50
-  },
-  {
-    "id": 30,
-    "name": { "en": "AWS EC2", "ru": "AWS EC2", "ua": "AWS EC2", "bg": "AWS EC2" },
-    "percent": 50
-  },
-  {
-    "id": 31,
-    "name": { "en": "AWS IAM", "ru": "AWS IAM", "ua": "AWS IAM", "bg": "AWS IAM" },
-    "percent": 50
-  },
-  {
-    "id": 32,
-    "name": { "en": "AWS Lambda", "ru": "AWS Lambda", "ua": "AWS Lambda", "bg": "AWS Lambda" },
-    "percent": 50
-  },
-  {
-    "id": 33,
-    "name": { "en": "AWS load balancers", "ru": "Балансировщики нагрузки AWS", "ua": "Балансувальники навантаження AWS", "bg": "Балансиране на натоварването на AWS" },
-    "percent": 50
-  },
-  {
-    "id": 34,
-    "name": { "en": "AWS RDS", "ru": "AWS RDS", "ua": "AWS RDS", "bg": "AWS RDS" },
-    "percent": 50
-  },
-  {
-    "id": 35,
-    "name": { "en": "AWS Route 53", "ru": "AWS Route 53", "ua": "AWS Route 53", "bg": "AWS Route 53" },
-    "percent": 50
-  },
-  {
-    "id": 36,
-    "name": { "en": "AWS S3", "ru": "AWS S3", "ua": "AWS S3", "bg": "AWS S3" },
-    "percent": 50
-  },
-  {
-    "id": 37,
-    "name": { "en": "Azure", "ru": "Azure", "ua": "Azure", "bg": "Azure" },
-    "percent": 50
-  },
-  {
-    "id": 38,
-    "name": { "en": "Azure Key Vault", "ru": "Azure Key Vault", "ua": "Azure Key Vault", "bg": "Azure Key Vault" },
-    "percent": 50
-  },
-  {
-    "id": 39,
-    "name": { "en": "Azure storage accounts", "ru": "Учетные записи хранения Azure", "ua": "Облікові записи сховища Azure", "bg": "Акаунти за съхранение на Azure" },
-    "percent": 50
-  },
-  {
-    "id": 40,
-    "name": { "en": "Azure virtual machines", "ru": "Виртуальные машины Azure", "ua": "Віртуальні машини Azure", "bg": "Виртуални машини на Azure" },
-    "percent": 50
-  },
-  {
-    "id": 41,
-    "name": { "en": "BEM", "ru": "BEM", "ua": "BEM", "bg": "BEM" },
-    "percent": 50
-  },
-  {
-    "id": 42,
-    "name": { "en": "Bitbucket", "ru": "Bitbucket", "ua": "Bitbucket", "bg": "Bitbucket" },
-    "percent": 50
-  },
-  {
-    "id": 43,
-    "name": { "en": "C#", "ru": "C#", "ua": "C#", "bg": "C#" },
-    "percent": 50
-  },
-  {
-    "id": 44,
-    "name": { "en": "CI/CD", "ru": "CI/CD", "ua": "CI/CD", "bg": "CI/CD" },
-    "percent": 50
-  },
-  {
-    "id": 45,
-    "name": { "en": "ClickUp", "ru": "ClickUp", "ua": "ClickUp", "bg": "ClickUp" },
-    "percent": 50
-  },
-  {
-    "id": 46,
-    "name": { "en": "Communication skills", "ru": "Коммуникативные навыки", "ua": "Комунікативні навички", "bg": "Комуникационни умения" },
-    "percent": 50
-  },
-  {
-    "id": 47,
-    "name": { "en": "Confluence", "ru": "Confluence", "ua": "Confluence", "bg": "Confluence" },
-    "percent": 50
-  },
-  {
-    "id": 48,
-    "name": { "en": "CSS", "ru": "CSS", "ua": "CSS", "bg": "CSS" },
-    "percent": 85
-  },
-  {
-    "id": 49,
-    "name": { "en": "DBF data exchange", "ru": "Обмен данными DBF", "ua": "Обмін даними DBF", "bg": "Обмен на данни DBF" },
-    "percent": 50
-  },
-  {
-    "id": 50,
-    "name": { "en": "Distributed information systems", "ru": "Распределенные информационные системы", "ua": "Розподілені інформаційні системи", "bg": "Разпределени информационни системи" },
-    "percent": 50
-  },
-  {
-    "id": 51,
-    "name": { "en": "Docker", "ru": "Docker", "ua": "Docker", "bg": "Docker" },
-    "percent": 50
-  },
-  {
-    "id": 52,
-    "name": { "en": "DynamoDB", "ru": "DynamoDB", "ua": "DynamoDB", "bg": "DynamoDB" },
-    "percent": 50
-  },
-  {
-    "id": 53,
-    "name": { "en": "End-to-end testing", "ru": "Сквозное тестирование", "ua": "Наскрізне тестування", "bg": "Цялостно тестване" },
-    "percent": 50
-  },
-  {
-    "id": 54,
-    "name": { "en": "Express", "ru": "Express", "ua": "Express", "bg": "Express" },
-    "percent": 50
-  },
-  {
-    "id": 55,
-    "name": { "en": "Git", "ru": "Git", "ua": "Git", "bg": "Git" },
-    "percent": 50
-  },
-  {
-    "id": 56,
-    "name": { "en": "GitHub", "ru": "GitHub", "ua": "GitHub", "bg": "GitHub" },
-    "percent": 50
-  },
-  {
-    "id": 57,
-    "name": { "en": "GitHub Actions", "ru": "GitHub Actions", "ua": "GitHub Actions", "bg": "GitHub Actions" },
-    "percent": 50
-  },
-  {
-    "id": 58,
-    "name": { "en": "GraphQL", "ru": "GraphQL", "ua": "GraphQL", "bg": "GraphQL" },
-    "percent": 50
-  },
-  {
-    "id": 59,
-    "name": { "en": "HTML", "ru": "HTML", "ua": "HTML", "bg": "HTML" },
-    "percent": 95
-  },
-  {
-    "id": 60,
-    "name": { "en": "Integration testing", "ru": "Интеграционное тестирование", "ua": "Інтеграційне тестування", "bg": "Интеграционно тестване" },
-    "percent": 50
-  },
-  {
-    "id": 61,
-    "name": { "en": "Java", "ru": "Java", "ua": "Java", "bg": "Java" },
-    "percent": 50
-  },
-  {
-    "id": 62,
-    "name": { "en": "JavaScript", "ru": "JavaScript", "ua": "JavaScript", "bg": "JavaScript" },
-    "percent": 90
-  },
-  {
-    "id": 63,
-    "name": { "en": "Jira", "ru": "Jira", "ua": "Jira", "bg": "Jira" },
-    "percent": 50
-  },
-  {
-    "id": 64,
-    "name": { "en": "Kanban", "ru": "Kanban", "ua": "Kanban", "bg": "Kanban" },
-    "percent": 50
-  },
-  {
-    "id": 65,
-    "name": { "en": "Linux", "ru": "Linux", "ua": "Linux", "bg": "Linux" },
-    "percent": 50
-  },
-  {
-    "id": 66,
-    "name": { "en": "Lotus Notes database development", "ru": "Разработка баз данных Lotus Notes", "ua": "Розробка баз даних Lotus Notes", "bg": "Разработка на бази данни Lotus Notes" },
-    "percent": 50
-  },
-  {
-    "id": 67,
-    "name": { "en": "Microservices architecture", "ru": "Микросервисная архитектура", "ua": "Мікросервісна архітектура", "bg": "Микросервизна архитектура" },
-    "percent": 50
-  },
-  {
-    "id": 68,
-    "name": { "en": "Microsoft SQL Server", "ru": "Microsoft SQL Server", "ua": "Microsoft SQL Server", "bg": "Microsoft SQL Server" },
-    "percent": 50
-  },
-  {
-    "id": 69,
-    "name": { "en": "MongoDB", "ru": "MongoDB", "ua": "MongoDB", "bg": "MongoDB" },
-    "percent": 50
-  },
-  {
-    "id": 70,
-    "name": { "en": "Monolithic architecture", "ru": "Монолитная архитектура", "ua": "Монолітна архітектура", "bg": "Монолитна архитектура" },
-    "percent": 50
-  },
-  {
-    "id": 71,
-    "name": { "en": "nginx", "ru": "nginx", "ua": "nginx", "bg": "nginx" },
-    "percent": 50
-  },
-  {
-    "id": 72,
-    "name": { "en": "Node.js", "ru": "Node.js", "ua": "Node.js", "bg": "Node.js" },
-    "percent": 90
-  },
-  {
-    "id": 73,
-    "name": { "en": "OLE", "ru": "OLE", "ua": "OLE", "bg": "OLE" },
-    "percent": 50
-  },
-  {
-    "id": 74,
-    "name": { "en": "PM2", "ru": "PM2", "ua": "PM2", "bg": "PM2" },
-    "percent": 50
-  },
-  {
-    "id": 75,
-    "name": { "en": "PostgreSQL", "ru": "PostgreSQL", "ua": "PostgreSQL", "bg": "PostgreSQL" },
-    "percent": 50
-  },
-  {
-    "id": 76,
-    "name": { "en": "Power BI", "ru": "Power BI", "ua": "Power BI", "bg": "Power BI" },
-    "percent": 50
-  },
-  {
-    "id": 77,
-    "name": { "en": "Prisma", "ru": "Prisma", "ua": "Prisma", "bg": "Prisma" },
-    "percent": 50
-  },
-  {
-    "id": 78,
-    "name": { "en": "Punctuality", "ru": "Пунктуальность", "ua": "Пунктуальність", "bg": "Точност" },
-    "percent": 50
-  },
-  {
-    "id": 79,
-    "name": { "en": "RabbitMQ", "ru": "RabbitMQ", "ua": "RabbitMQ", "bg": "RabbitMQ" },
-    "percent": 50
-  },
-  {
-    "id": 80,
-    "name": { "en": "React", "ru": "React", "ua": "React", "bg": "React" },
-    "percent": 75
-  },
-  {
-    "id": 81,
-    "name": { "en": "Redis", "ru": "Redis", "ua": "Redis", "bg": "Redis" },
-    "percent": 50
-  },
-  {
-    "id": 82,
-    "name": { "en": "Redux", "ru": "Redux", "ua": "Redux", "bg": "Redux" },
-    "percent": 50
-  },
-  {
-    "id": 83,
-    "name": { "en": "Responsibility", "ru": "Ответственность", "ua": "Відповідальність", "bg": "Отговорност" },
-    "percent": 50
-  },
-  {
-    "id": 84,
-    "name": { "en": "REST", "ru": "REST", "ua": "REST", "bg": "REST" },
-    "percent": 50
-  },
-  {
-    "id": 85,
-    "name": { "en": "Russian", "ru": "Русский язык", "ua": "Російська мова", "bg": "Руски език" },
-    "percent": 50
-  },
-  {
-    "id": 86,
-    "name": { "en": "SAP R/3 Human Resources module configuration", "ru": "Настройка модуля управления персоналом SAP R/3", "ua": "Налаштування модуля управління персоналом SAP R/3", "bg": "Конфигуриране на модула за човешки ресурси в SAP R/3" },
-    "percent": 50
-  },
-  {
-    "id": 87,
-    "name": { "en": "Sass", "ru": "Sass", "ua": "Sass", "bg": "Sass" },
-    "percent": 50
-  },
-  {
-    "id": 88,
-    "name": { "en": "Scrum", "ru": "Scrum", "ua": "Scrum", "bg": "Scrum" },
-    "percent": 50
-  },
-  {
-    "id": 89,
-    "name": { "en": "SQL", "ru": "SQL", "ua": "SQL", "bg": "SQL" },
-    "percent": 85
-  },
-  {
-    "id": 90,
-    "name": { "en": "SVN", "ru": "SVN", "ua": "SVN", "bg": "SVN" },
-    "percent": 50
-  },
-  {
-    "id": 91,
-    "name": { "en": "Systems thinking", "ru": "Системное мышление", "ua": "Системне мислення", "bg": "Системно мислене" },
-    "percent": 50
-  },
-  {
-    "id": 92,
-    "name": { "en": "Technical English", "ru": "Технический английский", "ua": "Технічна англійська", "bg": "Технически английски" },
-    "percent": 50
-  },
-  {
-    "id": 93,
-    "name": { "en": "TXT data exchange", "ru": "Обмен данными TXT", "ua": "Обмін даними TXT", "bg": "Обмен на данни TXT" },
-    "percent": 50
-  },
-  {
-    "id": 94,
-    "name": { "en": "TypeScript", "ru": "TypeScript", "ua": "TypeScript", "bg": "TypeScript" },
-    "percent": 50
-  },
-  {
-    "id": 95,
-    "name": { "en": "Ubuntu", "ru": "Ubuntu", "ua": "Ubuntu", "bg": "Ubuntu" },
-    "percent": 50
-  },
-  {
-    "id": 96,
-    "name": { "en": "Ukrainian", "ru": "Украинский язык", "ua": "Українська мова", "bg": "Украински език" },
-    "percent": 50
-  },
-  {
-    "id": 97,
-    "name": { "en": "UML diagrams", "ru": "UML-диаграммы", "ua": "UML-діаграми", "bg": "UML диаграми" },
-    "percent": 50
-  },
-  {
-    "id": 98,
-    "name": { "en": "Unit testing", "ru": "Модульное тестирование", "ua": "Модульне тестування", "bg": "Модулно тестване" },
-    "percent": 50
-  },
-  {
-    "id": 99,
-    "name": { "en": "webpack", "ru": "webpack", "ua": "webpack", "bg": "webpack" },
-    "percent": 50
-  },
-  {
-    "id": 100,
-    "name": { "en": "WebSocket", "ru": "WebSocket", "ua": "WebSocket", "bg": "WebSocket" },
-    "percent": 50
-  },
-  {
-    "id": 101,
-    "name": { "en": "XML data exchange", "ru": "Обмен данными XML", "ua": "Обмін даними XML", "bg": "Обмен на данни XML" },
-    "percent": 50
-  }
-]
+{
+  "data": [
+    {
+      "id": 1,
+      "name": {
+        "en": ".NET",
+        "ru": ".NET",
+        "ua": ".NET",
+        "bg": ".NET"
+      },
+      "percent": 50
+    },
+    {
+      "id": 2,
+      "name": {
+        "en": "1C alcohol trade automation configuration",
+        "ru": "Конфигурация 1С для автоматизации торговли алкоголем",
+        "ua": "Конфігурація 1С для автоматизації торгівлі алкоголем",
+        "bg": "Конфигурация на 1С за автоматизация на търговията с алкохол"
+      },
+      "percent": 50
+    },
+    {
+      "id": 3,
+      "name": {
+        "en": "1C Connected Equipment Library",
+        "ru": "Библиотека подключаемого оборудования 1С",
+        "ua": "Бібліотека підключуваного обладнання 1С",
+        "bg": "Библиотека за свързано оборудване на 1С"
+      },
+      "percent": 50
+    },
+    {
+      "id": 4,
+      "name": {
+        "en": "1C Data Conversion",
+        "ru": "Конвертация данных 1С",
+        "ua": "Конвертація даних 1С",
+        "bg": "Конвертиране на данни в 1С"
+      },
+      "percent": 50
+    },
+    {
+      "id": 5,
+      "name": {
+        "en": "1C HTTP services",
+        "ru": "HTTP-сервисы 1С",
+        "ua": "HTTP-сервіси 1С",
+        "bg": "HTTP услуги на 1С"
+      },
+      "percent": 50
+    },
+    {
+      "id": 6,
+      "name": {
+        "en": "1C motor transport management configuration",
+        "ru": "Конфигурация 1С для управления автотранспортом",
+        "ua": "Конфігурація 1С для управління автотранспортом",
+        "bg": "Конфигурация на 1С за управление на автотранспорт"
+      },
+      "percent": 50
+    },
+    {
+      "id": 7,
+      "name": {
+        "en": "1C Performance Management Center",
+        "ru": "Центр управления производительностью 1С",
+        "ua": "Центр управління продуктивністю 1С",
+        "bg": "Център за управление на производителността на 1С"
+      },
+      "percent": 50
+    },
+    {
+      "id": 8,
+      "name": {
+        "en": "1C Scenario Testing",
+        "ru": "Сценарное тестирование 1С",
+        "ua": "Сценарне тестування 1С",
+        "bg": "Сценарно тестване на 1С"
+      },
+      "percent": 50
+    },
+    {
+      "id": 9,
+      "name": {
+        "en": "1C Standard Subsystems Library",
+        "ru": "Библиотека стандартных подсистем 1С",
+        "ua": "Бібліотека стандартних підсистем 1С",
+        "bg": "Библиотека на стандартните подсистеми на 1С"
+      },
+      "percent": 50
+    },
+    {
+      "id": 10,
+      "name": {
+        "en": "1C Test Center",
+        "ru": "Центр тестирования 1С",
+        "ua": "Центр тестування 1С",
+        "bg": "Център за тестване на 1С"
+      },
+      "percent": 50
+    },
+    {
+      "id": 11,
+      "name": {
+        "en": "1C transport logistics and forwarding configuration",
+        "ru": "Конфигурация 1С для транспортной логистики и экспедирования",
+        "ua": "Конфігурація 1С для транспортної логістики та експедирування",
+        "bg": "Конфигурация на 1С за транспортна логистика и спедиция"
+      },
+      "percent": 50
+    },
+    {
+      "id": 12,
+      "name": {
+        "en": "1C warehouse management configuration",
+        "ru": "Конфигурация 1С для управления складом",
+        "ua": "Конфігурація 1С для управління складом",
+        "bg": "Конфигурация на 1С за управление на склад"
+      },
+      "percent": 50
+    },
+    {
+      "id": 13,
+      "name": {
+        "en": "1C:Document Management Integration Library",
+        "ru": "Библиотека интеграции с 1С:Документооборотом",
+        "ua": "Бібліотека інтеграції з 1С:Документообігом",
+        "bg": "Библиотека за интеграция с 1С:Документооборот"
+      },
+      "percent": 50
+    },
+    {
+      "id": 14,
+      "name": {
+        "en": "1C:Enterprise accounting configuration",
+        "ru": "Конфигурация 1С:Предприятие «Бухгалтерия»",
+        "ua": "Конфігурація 1С:Підприємство «Бухгалтерія»",
+        "bg": "Конфигурация на 1С:Предприятие „Счетоводство“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 15,
+      "name": {
+        "en": "1C:Enterprise Accounting configuration (Russia)",
+        "ru": "Конфигурация 1С:Предприятие «Бухгалтерия предприятия»",
+        "ua": "Конфігурація 1С:Підприємство «Бухгалтерія підприємства»",
+        "bg": "Конфигурация на 1С:Предприятие „Счетоводство на предприятието“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 16,
+      "name": {
+        "en": "1C:Enterprise built-in language",
+        "ru": "Встроенный язык 1С:Предприятия",
+        "ua": "Вбудована мова 1С:Підприємства",
+        "bg": "Вграденият език на 1С:Предприятие"
+      },
+      "percent": 50
+    },
+    {
+      "id": 17,
+      "name": {
+        "en": "1C:Enterprise Complex Automation configuration",
+        "ru": "Конфигурация 1С:Предприятие «Комплексная автоматизация»",
+        "ua": "Конфігурація 1С:Підприємство «Комплексна автоматизація»",
+        "bg": "Конфигурация на 1С:Предприятие „Комплексна автоматизация“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 18,
+      "name": {
+        "en": "1C:Enterprise Document Management configuration",
+        "ru": "Конфигурация 1С:Предприятие «Документооборот»",
+        "ua": "Конфігурація 1С:Підприємство «Документообіг»",
+        "bg": "Конфигурация на 1С:Предприятие „Документооборот“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 19,
+      "name": {
+        "en": "1C:Enterprise Manufacturing Management configuration",
+        "ru": "Конфигурация 1С:Предприятие «Управление производственным предприятием»",
+        "ua": "Конфігурація 1С:Підприємство «Управління виробничим підприємством»",
+        "bg": "Конфигурация на 1С:Предприятие „Управление на производствено предприятие“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 20,
+      "name": {
+        "en": "1C:Enterprise payroll and HR management configuration",
+        "ru": "Конфигурация 1С:Предприятие «Зарплата и управление персоналом»",
+        "ua": "Конфігурація 1С:Підприємство «Зарплата і управління персоналом»",
+        "bg": "Конфигурация на 1С:Предприятие „Заплати и управление на персонала“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 21,
+      "name": {
+        "en": "1C:Enterprise platform (versions 7.7-8.3)",
+        "ru": "Платформа 1С:Предприятие (версии 7.7-8.3)",
+        "ua": "Платформа 1С:Підприємство (версії 7.7-8.3)",
+        "bg": "Платформа 1С:Предприятие (версии 7.7-8.3)"
+      },
+      "percent": 50
+    },
+    {
+      "id": 22,
+      "name": {
+        "en": "1C:Enterprise Trade Management configuration",
+        "ru": "Конфигурация 1С:Предприятие «Управление торговлей»",
+        "ua": "Конфігурація 1С:Підприємство «Управління торгівлею»",
+        "bg": "Конфигурация на 1С:Предприятие „Управление на търговията“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 23,
+      "name": {
+        "en": "1C:Enterprise Trade Management for Ukraine configuration",
+        "ru": "Конфигурация 1С:Предприятие «Управление торговлей для Украины»",
+        "ua": "Конфігурація 1С:Підприємство «Управління торгівлею для України»",
+        "bg": "Конфигурация на 1С:Предприятие „Управление на търговията за Украйна“"
+      },
+      "percent": 50
+    },
+    {
+      "id": 24,
+      "name": {
+        "en": "1C:Enterprise UNF configuration",
+        "ru": "Конфигурация 1С:Предприятие УНФ",
+        "ua": "Конфігурація 1С:Підприємство УНФ",
+        "bg": "Конфигурация на 1С:Предприятие УНФ"
+      },
+      "percent": 50
+    },
+    {
+      "id": 25,
+      "name": {
+        "en": "Agile",
+        "ru": "Agile",
+        "ua": "Agile",
+        "bg": "Agile"
+      },
+      "percent": 50
+    },
+    {
+      "id": 26,
+      "name": {
+        "en": "Attention to detail",
+        "ru": "Внимание к деталям",
+        "ua": "Увага до деталей",
+        "bg": "Внимание към детайла"
+      },
+      "percent": 50
+    },
+    {
+      "id": 27,
+      "name": {
+        "en": "AWS",
+        "ru": "AWS",
+        "ua": "AWS",
+        "bg": "AWS"
+      },
+      "percent": 50
+    },
+    {
+      "id": 28,
+      "name": {
+        "en": "AWS Amplify",
+        "ru": "AWS Amplify",
+        "ua": "AWS Amplify",
+        "bg": "AWS Amplify"
+      },
+      "percent": 50
+    },
+    {
+      "id": 29,
+      "name": {
+        "en": "AWS CloudWatch",
+        "ru": "AWS CloudWatch",
+        "ua": "AWS CloudWatch",
+        "bg": "AWS CloudWatch"
+      },
+      "percent": 50
+    },
+    {
+      "id": 30,
+      "name": {
+        "en": "AWS EC2",
+        "ru": "AWS EC2",
+        "ua": "AWS EC2",
+        "bg": "AWS EC2"
+      },
+      "percent": 50
+    },
+    {
+      "id": 31,
+      "name": {
+        "en": "AWS IAM",
+        "ru": "AWS IAM",
+        "ua": "AWS IAM",
+        "bg": "AWS IAM"
+      },
+      "percent": 50
+    },
+    {
+      "id": 32,
+      "name": {
+        "en": "AWS Lambda",
+        "ru": "AWS Lambda",
+        "ua": "AWS Lambda",
+        "bg": "AWS Lambda"
+      },
+      "percent": 50
+    },
+    {
+      "id": 33,
+      "name": {
+        "en": "AWS load balancers",
+        "ru": "Балансировщики нагрузки AWS",
+        "ua": "Балансувальники навантаження AWS",
+        "bg": "Балансиране на натоварването на AWS"
+      },
+      "percent": 50
+    },
+    {
+      "id": 34,
+      "name": {
+        "en": "AWS RDS",
+        "ru": "AWS RDS",
+        "ua": "AWS RDS",
+        "bg": "AWS RDS"
+      },
+      "percent": 50
+    },
+    {
+      "id": 35,
+      "name": {
+        "en": "AWS Route 53",
+        "ru": "AWS Route 53",
+        "ua": "AWS Route 53",
+        "bg": "AWS Route 53"
+      },
+      "percent": 50
+    },
+    {
+      "id": 36,
+      "name": {
+        "en": "AWS S3",
+        "ru": "AWS S3",
+        "ua": "AWS S3",
+        "bg": "AWS S3"
+      },
+      "percent": 50
+    },
+    {
+      "id": 37,
+      "name": {
+        "en": "Azure",
+        "ru": "Azure",
+        "ua": "Azure",
+        "bg": "Azure"
+      },
+      "percent": 50
+    },
+    {
+      "id": 38,
+      "name": {
+        "en": "Azure Key Vault",
+        "ru": "Azure Key Vault",
+        "ua": "Azure Key Vault",
+        "bg": "Azure Key Vault"
+      },
+      "percent": 50
+    },
+    {
+      "id": 39,
+      "name": {
+        "en": "Azure storage accounts",
+        "ru": "Учетные записи хранения Azure",
+        "ua": "Облікові записи сховища Azure",
+        "bg": "Акаунти за съхранение на Azure"
+      },
+      "percent": 50
+    },
+    {
+      "id": 40,
+      "name": {
+        "en": "Azure virtual machines",
+        "ru": "Виртуальные машины Azure",
+        "ua": "Віртуальні машини Azure",
+        "bg": "Виртуални машини на Azure"
+      },
+      "percent": 50
+    },
+    {
+      "id": 41,
+      "name": {
+        "en": "BEM",
+        "ru": "BEM",
+        "ua": "BEM",
+        "bg": "BEM"
+      },
+      "percent": 50
+    },
+    {
+      "id": 42,
+      "name": {
+        "en": "Bitbucket",
+        "ru": "Bitbucket",
+        "ua": "Bitbucket",
+        "bg": "Bitbucket"
+      },
+      "percent": 50
+    },
+    {
+      "id": 43,
+      "name": {
+        "en": "C#",
+        "ru": "C#",
+        "ua": "C#",
+        "bg": "C#"
+      },
+      "percent": 50
+    },
+    {
+      "id": 44,
+      "name": {
+        "en": "CI/CD",
+        "ru": "CI/CD",
+        "ua": "CI/CD",
+        "bg": "CI/CD"
+      },
+      "percent": 50
+    },
+    {
+      "id": 45,
+      "name": {
+        "en": "ClickUp",
+        "ru": "ClickUp",
+        "ua": "ClickUp",
+        "bg": "ClickUp"
+      },
+      "percent": 50
+    },
+    {
+      "id": 46,
+      "name": {
+        "en": "Communication skills",
+        "ru": "Коммуникативные навыки",
+        "ua": "Комунікативні навички",
+        "bg": "Комуникационни умения"
+      },
+      "percent": 50
+    },
+    {
+      "id": 47,
+      "name": {
+        "en": "Confluence",
+        "ru": "Confluence",
+        "ua": "Confluence",
+        "bg": "Confluence"
+      },
+      "percent": 50
+    },
+    {
+      "id": 48,
+      "name": {
+        "en": "CSS",
+        "ru": "CSS",
+        "ua": "CSS",
+        "bg": "CSS"
+      },
+      "percent": 85
+    },
+    {
+      "id": 49,
+      "name": {
+        "en": "DBF data exchange",
+        "ru": "Обмен данными DBF",
+        "ua": "Обмін даними DBF",
+        "bg": "Обмен на данни DBF"
+      },
+      "percent": 50
+    },
+    {
+      "id": 50,
+      "name": {
+        "en": "Distributed information systems",
+        "ru": "Распределенные информационные системы",
+        "ua": "Розподілені інформаційні системи",
+        "bg": "Разпределени информационни системи"
+      },
+      "percent": 50
+    },
+    {
+      "id": 51,
+      "name": {
+        "en": "Docker",
+        "ru": "Docker",
+        "ua": "Docker",
+        "bg": "Docker"
+      },
+      "percent": 50
+    },
+    {
+      "id": 52,
+      "name": {
+        "en": "DynamoDB",
+        "ru": "DynamoDB",
+        "ua": "DynamoDB",
+        "bg": "DynamoDB"
+      },
+      "percent": 50
+    },
+    {
+      "id": 53,
+      "name": {
+        "en": "End-to-end testing",
+        "ru": "Сквозное тестирование",
+        "ua": "Наскрізне тестування",
+        "bg": "Цялостно тестване"
+      },
+      "percent": 50
+    },
+    {
+      "id": 54,
+      "name": {
+        "en": "Express",
+        "ru": "Express",
+        "ua": "Express",
+        "bg": "Express"
+      },
+      "percent": 50
+    },
+    {
+      "id": 55,
+      "name": {
+        "en": "Git",
+        "ru": "Git",
+        "ua": "Git",
+        "bg": "Git"
+      },
+      "percent": 50
+    },
+    {
+      "id": 56,
+      "name": {
+        "en": "GitHub",
+        "ru": "GitHub",
+        "ua": "GitHub",
+        "bg": "GitHub"
+      },
+      "percent": 50
+    },
+    {
+      "id": 57,
+      "name": {
+        "en": "GitHub Actions",
+        "ru": "GitHub Actions",
+        "ua": "GitHub Actions",
+        "bg": "GitHub Actions"
+      },
+      "percent": 50
+    },
+    {
+      "id": 58,
+      "name": {
+        "en": "GraphQL",
+        "ru": "GraphQL",
+        "ua": "GraphQL",
+        "bg": "GraphQL"
+      },
+      "percent": 50
+    },
+    {
+      "id": 59,
+      "name": {
+        "en": "HTML",
+        "ru": "HTML",
+        "ua": "HTML",
+        "bg": "HTML"
+      },
+      "percent": 95
+    },
+    {
+      "id": 60,
+      "name": {
+        "en": "Integration testing",
+        "ru": "Интеграционное тестирование",
+        "ua": "Інтеграційне тестування",
+        "bg": "Интеграционно тестване"
+      },
+      "percent": 50
+    },
+    {
+      "id": 61,
+      "name": {
+        "en": "Java",
+        "ru": "Java",
+        "ua": "Java",
+        "bg": "Java"
+      },
+      "percent": 50
+    },
+    {
+      "id": 62,
+      "name": {
+        "en": "JavaScript",
+        "ru": "JavaScript",
+        "ua": "JavaScript",
+        "bg": "JavaScript"
+      },
+      "percent": 90
+    },
+    {
+      "id": 63,
+      "name": {
+        "en": "Jira",
+        "ru": "Jira",
+        "ua": "Jira",
+        "bg": "Jira"
+      },
+      "percent": 50
+    },
+    {
+      "id": 64,
+      "name": {
+        "en": "Kanban",
+        "ru": "Kanban",
+        "ua": "Kanban",
+        "bg": "Kanban"
+      },
+      "percent": 50
+    },
+    {
+      "id": 65,
+      "name": {
+        "en": "Linux",
+        "ru": "Linux",
+        "ua": "Linux",
+        "bg": "Linux"
+      },
+      "percent": 50
+    },
+    {
+      "id": 66,
+      "name": {
+        "en": "Lotus Notes database development",
+        "ru": "Разработка баз данных Lotus Notes",
+        "ua": "Розробка баз даних Lotus Notes",
+        "bg": "Разработка на бази данни Lotus Notes"
+      },
+      "percent": 50
+    },
+    {
+      "id": 67,
+      "name": {
+        "en": "Microservices architecture",
+        "ru": "Микросервисная архитектура",
+        "ua": "Мікросервісна архітектура",
+        "bg": "Микросервизна архитектура"
+      },
+      "percent": 50
+    },
+    {
+      "id": 68,
+      "name": {
+        "en": "Microsoft SQL Server",
+        "ru": "Microsoft SQL Server",
+        "ua": "Microsoft SQL Server",
+        "bg": "Microsoft SQL Server"
+      },
+      "percent": 50
+    },
+    {
+      "id": 69,
+      "name": {
+        "en": "MongoDB",
+        "ru": "MongoDB",
+        "ua": "MongoDB",
+        "bg": "MongoDB"
+      },
+      "percent": 50
+    },
+    {
+      "id": 70,
+      "name": {
+        "en": "Monolithic architecture",
+        "ru": "Монолитная архитектура",
+        "ua": "Монолітна архітектура",
+        "bg": "Монолитна архитектура"
+      },
+      "percent": 50
+    },
+    {
+      "id": 71,
+      "name": {
+        "en": "nginx",
+        "ru": "nginx",
+        "ua": "nginx",
+        "bg": "nginx"
+      },
+      "percent": 50
+    },
+    {
+      "id": 72,
+      "name": {
+        "en": "Node.js",
+        "ru": "Node.js",
+        "ua": "Node.js",
+        "bg": "Node.js"
+      },
+      "percent": 90
+    },
+    {
+      "id": 73,
+      "name": {
+        "en": "OLE",
+        "ru": "OLE",
+        "ua": "OLE",
+        "bg": "OLE"
+      },
+      "percent": 50
+    },
+    {
+      "id": 74,
+      "name": {
+        "en": "PM2",
+        "ru": "PM2",
+        "ua": "PM2",
+        "bg": "PM2"
+      },
+      "percent": 50
+    },
+    {
+      "id": 75,
+      "name": {
+        "en": "PostgreSQL",
+        "ru": "PostgreSQL",
+        "ua": "PostgreSQL",
+        "bg": "PostgreSQL"
+      },
+      "percent": 50
+    },
+    {
+      "id": 76,
+      "name": {
+        "en": "Power BI",
+        "ru": "Power BI",
+        "ua": "Power BI",
+        "bg": "Power BI"
+      },
+      "percent": 50
+    },
+    {
+      "id": 77,
+      "name": {
+        "en": "Prisma",
+        "ru": "Prisma",
+        "ua": "Prisma",
+        "bg": "Prisma"
+      },
+      "percent": 50
+    },
+    {
+      "id": 78,
+      "name": {
+        "en": "Punctuality",
+        "ru": "Пунктуальность",
+        "ua": "Пунктуальність",
+        "bg": "Точност"
+      },
+      "percent": 50
+    },
+    {
+      "id": 79,
+      "name": {
+        "en": "RabbitMQ",
+        "ru": "RabbitMQ",
+        "ua": "RabbitMQ",
+        "bg": "RabbitMQ"
+      },
+      "percent": 50
+    },
+    {
+      "id": 80,
+      "name": {
+        "en": "React",
+        "ru": "React",
+        "ua": "React",
+        "bg": "React"
+      },
+      "percent": 75
+    },
+    {
+      "id": 81,
+      "name": {
+        "en": "Redis",
+        "ru": "Redis",
+        "ua": "Redis",
+        "bg": "Redis"
+      },
+      "percent": 50
+    },
+    {
+      "id": 82,
+      "name": {
+        "en": "Redux",
+        "ru": "Redux",
+        "ua": "Redux",
+        "bg": "Redux"
+      },
+      "percent": 50
+    },
+    {
+      "id": 83,
+      "name": {
+        "en": "Responsibility",
+        "ru": "Ответственность",
+        "ua": "Відповідальність",
+        "bg": "Отговорност"
+      },
+      "percent": 50
+    },
+    {
+      "id": 84,
+      "name": {
+        "en": "REST",
+        "ru": "REST",
+        "ua": "REST",
+        "bg": "REST"
+      },
+      "percent": 50
+    },
+    {
+      "id": 85,
+      "name": {
+        "en": "Russian",
+        "ru": "Русский язык",
+        "ua": "Російська мова",
+        "bg": "Руски език"
+      },
+      "percent": 50
+    },
+    {
+      "id": 86,
+      "name": {
+        "en": "SAP R/3 Human Resources module configuration",
+        "ru": "Настройка модуля управления персоналом SAP R/3",
+        "ua": "Налаштування модуля управління персоналом SAP R/3",
+        "bg": "Конфигуриране на модула за човешки ресурси в SAP R/3"
+      },
+      "percent": 50
+    },
+    {
+      "id": 87,
+      "name": {
+        "en": "Sass",
+        "ru": "Sass",
+        "ua": "Sass",
+        "bg": "Sass"
+      },
+      "percent": 50
+    },
+    {
+      "id": 88,
+      "name": {
+        "en": "Scrum",
+        "ru": "Scrum",
+        "ua": "Scrum",
+        "bg": "Scrum"
+      },
+      "percent": 50
+    },
+    {
+      "id": 89,
+      "name": {
+        "en": "SQL",
+        "ru": "SQL",
+        "ua": "SQL",
+        "bg": "SQL"
+      },
+      "percent": 85
+    },
+    {
+      "id": 90,
+      "name": {
+        "en": "SVN",
+        "ru": "SVN",
+        "ua": "SVN",
+        "bg": "SVN"
+      },
+      "percent": 50
+    },
+    {
+      "id": 91,
+      "name": {
+        "en": "Systems thinking",
+        "ru": "Системное мышление",
+        "ua": "Системне мислення",
+        "bg": "Системно мислене"
+      },
+      "percent": 50
+    },
+    {
+      "id": 92,
+      "name": {
+        "en": "Technical English",
+        "ru": "Технический английский",
+        "ua": "Технічна англійська",
+        "bg": "Технически английски"
+      },
+      "percent": 50
+    },
+    {
+      "id": 93,
+      "name": {
+        "en": "TXT data exchange",
+        "ru": "Обмен данными TXT",
+        "ua": "Обмін даними TXT",
+        "bg": "Обмен на данни TXT"
+      },
+      "percent": 50
+    },
+    {
+      "id": 94,
+      "name": {
+        "en": "TypeScript",
+        "ru": "TypeScript",
+        "ua": "TypeScript",
+        "bg": "TypeScript"
+      },
+      "percent": 50
+    },
+    {
+      "id": 95,
+      "name": {
+        "en": "Ubuntu",
+        "ru": "Ubuntu",
+        "ua": "Ubuntu",
+        "bg": "Ubuntu"
+      },
+      "percent": 50
+    },
+    {
+      "id": 96,
+      "name": {
+        "en": "Ukrainian",
+        "ru": "Украинский язык",
+        "ua": "Українська мова",
+        "bg": "Украински език"
+      },
+      "percent": 50
+    },
+    {
+      "id": 97,
+      "name": {
+        "en": "UML diagrams",
+        "ru": "UML-диаграммы",
+        "ua": "UML-діаграми",
+        "bg": "UML диаграми"
+      },
+      "percent": 50
+    },
+    {
+      "id": 98,
+      "name": {
+        "en": "Unit testing",
+        "ru": "Модульное тестирование",
+        "ua": "Модульне тестування",
+        "bg": "Модулно тестване"
+      },
+      "percent": 50
+    },
+    {
+      "id": 99,
+      "name": {
+        "en": "webpack",
+        "ru": "webpack",
+        "ua": "webpack",
+        "bg": "webpack"
+      },
+      "percent": 50
+    },
+    {
+      "id": 100,
+      "name": {
+        "en": "WebSocket",
+        "ru": "WebSocket",
+        "ua": "WebSocket",
+        "bg": "WebSocket"
+      },
+      "percent": 50
+    },
+    {
+      "id": 101,
+      "name": {
+        "en": "XML data exchange",
+        "ru": "Обмен данными XML",
+        "ua": "Обмін даними XML",
+        "bg": "Обмен на данни XML"
+      },
+      "percent": 50
+    }
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "number"
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "json"
+    },
+    {
+      "name": "percent",
+      "label": "Percent",
+      "type": "number"
+    }
+  ]
+}

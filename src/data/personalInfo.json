@@ -1,72 +1,141 @@
-[
-  {
-    "id": 1,
-    "type": "firstName",
-    "value": { "en": "Oleksii", "ru": "Алексей", "ua": "Олексій", "bg": "Олексий" }
-  },
-  {
-    "id": 2,
-    "type": "lastName",
-    "value": { "en": "Nikolaienko", "ru": "Николаенко", "ua": "Ніколаєнко", "bg": "Николаенко" }
-  },
-  {
-    "id": 3,
-    "type": "address",
-    "value": { "en": "12A Drahomanova Street, Apt. 10, Kyiv", "ru": "Киев, улица Драгоманова, 12А, кв. 10", "ua": "Київ, вулиця Драгоманова, 12А, кв. 10", "bg": "Киев, улица „Драгоманова“ 12А, ап. 10" }
-  },
-  {
-    "id": 4,
-    "type": "address",
-    "value": { "en": "Burgas, Bulgaria", "ru": "Бургас, Болгария", "ua": "Бургас, Болгарія", "bg": "Бургас, България" }
-  },
-  {
-    "id": 5,
-    "type": "birthday",
-    "value": "1979-11-03"
-  },
-  {
-    "id": 6,
-    "type": "degree",
-    "value": { "en": "Master", "ru": "Магистр", "ua": "Магістр", "bg": "Магистър" }
-  },
-  {
-    "id": 7,
-    "type": "email",
-    "value": "nikolal@ukr.net"
-  },
-  {
-    "id": 8,
-    "type": "email",
-    "value": "alex5272372@gmail.com"
-  },
-  {
-    "id": 9,
-    "type": "employmentOptions",
-    "value": { "en": "Remote work, Office", "ru": "Удаленная работа, офис", "ua": "Віддалена робота, офіс", "bg": "Дистанционна работа, офис" }
-  },
-  {
-    "id": 10,
-    "type": "experience",
-    "value": { "en": "30 Years", "ru": "30 лет", "ua": "30 років", "bg": "30 години" }
-  },
-  {
-    "id": 11,
-    "type": "name",
-    "value": { "en": "Oleksii Nikolaienko", "ru": "Алексей Николаенко", "ua": "Олексій Ніколаєнко", "bg": "Олексий Николаенко" }
-  },
-  {
-    "id": 12,
-    "type": "phone",
-    "value": "+380675272372, +359896859583"
-  },
-  {
-    "id": 13,
-    "type": "salaryExpectation",
-    "value": { "en": "Monthly; UAH 37,900", "ru": "Ежемесячно; 37 900 грн", "ua": "Щомісяця; 37 900 грн", "bg": "Месечно; 37 900 UAH" }
-  },
-  {
-    "id": 14,
-    "type": "employmentOptions",
-    "value": { "en": "Full-time", "ru": "Полная занятость", "ua": "Повна зайнятість", "bg": "Пълно работно време" }
-  }
-]
+{
+  "data": [
+    {
+      "id": 1,
+      "type": "firstName",
+      "value": {
+        "en": "Oleksii",
+        "ru": "Алексей",
+        "ua": "Олексій",
+        "bg": "Олексий"
+      }
+    },
+    {
+      "id": 2,
+      "type": "lastName",
+      "value": {
+        "en": "Nikolaienko",
+        "ru": "Николаенко",
+        "ua": "Ніколаєнко",
+        "bg": "Николаенко"
+      }
+    },
+    {
+      "id": 3,
+      "type": "address",
+      "value": {
+        "en": "12A Drahomanova Street, Apt. 10, Kyiv",
+        "ru": "Киев, улица Драгоманова, 12А, кв. 10",
+        "ua": "Київ, вулиця Драгоманова, 12А, кв. 10",
+        "bg": "Киев, улица „Драгоманова“ 12А, ап. 10"
+      }
+    },
+    {
+      "id": 4,
+      "type": "address",
+      "value": {
+        "en": "Burgas, Bulgaria",
+        "ru": "Бургас, Болгария",
+        "ua": "Бургас, Болгарія",
+        "bg": "Бургас, България"
+      }
+    },
+    {
+      "id": 5,
+      "type": "birthday",
+      "value": "1979-11-03"
+    },
+    {
+      "id": 6,
+      "type": "degree",
+      "value": {
+        "en": "Master",
+        "ru": "Магистр",
+        "ua": "Магістр",
+        "bg": "Магистър"
+      }
+    },
+    {
+      "id": 7,
+      "type": "email",
+      "value": "nikolal@ukr.net"
+    },
+    {
+      "id": 8,
+      "type": "email",
+      "value": "alex5272372@gmail.com"
+    },
+    {
+      "id": 9,
+      "type": "employmentOptions",
+      "value": {
+        "en": "Remote work, Office",
+        "ru": "Удаленная работа, офис",
+        "ua": "Віддалена робота, офіс",
+        "bg": "Дистанционна работа, офис"
+      }
+    },
+    {
+      "id": 10,
+      "type": "experience",
+      "value": {
+        "en": "30 Years",
+        "ru": "30 лет",
+        "ua": "30 років",
+        "bg": "30 години"
+      }
+    },
+    {
+      "id": 11,
+      "type": "name",
+      "value": {
+        "en": "Oleksii Nikolaienko",
+        "ru": "Алексей Николаенко",
+        "ua": "Олексій Ніколаєнко",
+        "bg": "Олексий Николаенко"
+      }
+    },
+    {
+      "id": 12,
+      "type": "phone",
+      "value": "+380675272372, +359896859583"
+    },
+    {
+      "id": 13,
+      "type": "salaryExpectation",
+      "value": {
+        "en": "Monthly; UAH 37,900",
+        "ru": "Ежемесячно; 37 900 грн",
+        "ua": "Щомісяця; 37 900 грн",
+        "bg": "Месечно; 37 900 UAH"
+      }
+    },
+    {
+      "id": 14,
+      "type": "employmentOptions",
+      "value": {
+        "en": "Full-time",
+        "ru": "Полная занятость",
+        "ua": "Повна зайнятість",
+        "bg": "Пълно работно време"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "number"
+    },
+    {
+      "name": "type",
+      "label": "Type",
+      "type": "text"
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "json"
+    }
+  ]
+}

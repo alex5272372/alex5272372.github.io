@@ -20,6 +20,8 @@ Start the development server at [http://localhost:8080](http://localhost:8080):
 npm start
 ```
 
+Use the JSON data editor at `http://localhost:8080/data-editor.html` to load and edit a data file. Saving writes directly to the selected file when the browser supports file access; otherwise, it downloads the edited JSON.
+
 Create a production build:
 
 ```sh
@@ -34,7 +36,7 @@ The portfolio and resume tiles use static English-page thumbnails in `src/img/la
 
 ## Updating portfolio content
 
-Content is stored in JSON files in `src/data/`. The files `src/dataset/portfolio.json` and `src/dataset/print-resume.json` select records independently for the portfolio and printable resume. Most dataset sections contain an array of record IDs; experience and language sections contain objects with their identifier and dataset-specific fields. The array order determines display order. Language names come from `src/translations.js`, and their levels are selected with `langLevel`.
+Content is stored in JSON files in `src/data/`. Each file is an object containing a `data` array of records and a `fields` array of grid descriptors (`name`, `label`, and `type`). Supported grid types are `text`, `date`, `number`, `boolean`, and `json`. The files `src/dataset/portfolio.json` and `src/dataset/print-resume.json` select records independently for the portfolio and printable resume. Most dataset sections contain an array of record IDs; experience and language sections contain objects with their identifier and dataset-specific fields. The array order determines display order. Language names come from `src/translations.js`, and their levels are selected with `langLevel`.
 
 To show or hide a record, add or remove its identifier in the relevant dataset. Records not selected by a dataset remain in the data files. Each identifier must be unique within its data file and dataset section; missing or duplicate references fail the build.
 

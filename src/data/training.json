@@ -1,38 +1,72 @@
-[
-  {
-    "id": 1,
-    "qualificationId": 12,
-    "startDate": "2014-04-01",
-    "description": {
-      "en": "Training on cost calculation algorithms in RAUZ mode in 1C:Enterprise 8: Manufacturing Enterprise Management for Ukraine.",
-      "ru": "Обучение алгоритмам расчета себестоимости в режиме РАУЗ в 1С:Предприятие 8: Управление производственным предприятием для Украины.",
-      "ua": "Навчання алгоритмів розрахунку собівартості в режимі РАУЗ у 1С:Підприємство 8: Управління виробничим підприємством для України.",
-      "bg": "Обучение по алгоритми за изчисляване на себестойността в режим РАУЗ в 1С:Предприятие 8: Управление на производствено предприятие за Украйна."
+{
+  "data": [
+    {
+      "id": 1,
+      "qualificationId": 12,
+      "startDate": "2014-04-01",
+      "description": {
+        "en": "Training on cost calculation algorithms in RAUZ mode in 1C:Enterprise 8: Manufacturing Enterprise Management for Ukraine.",
+        "ru": "Обучение алгоритмам расчета себестоимости в режиме РАУЗ в 1С:Предприятие 8: Управление производственным предприятием для Украины.",
+        "ua": "Навчання алгоритмів розрахунку собівартості в режимі РАУЗ у 1С:Підприємство 8: Управління виробничим підприємством для України.",
+        "bg": "Обучение по алгоритми за изчисляване на себестойността в режим РАУЗ в 1С:Предприятие 8: Управление на производствено предприятие за Украйна."
+      }
+    },
+    {
+      "id": 2,
+      "qualificationId": 13,
+      "startDate": "2008-06-01",
+      "endDate": "2008-09-01",
+      "description": {
+        "en": "ASAP implementation roadmap; HR organizational structure; organizational management; personnel management; time data management; payroll calculation.",
+        "ru": "План внедрения ASAP; организационная структура HR; организационное управление; управление персоналом; учет рабочего времени; расчет заработной платы.",
+        "ua": "План впровадження ASAP; організаційна структура HR; організаційне управління; управління персоналом; облік робочого часу; розрахунок заробітної плати.",
+        "bg": "План за внедряване на ASAP; организационна структура на HR; организационно управление; управление на персонала; отчитане на работното време; изчисляване на заплати."
+      }
+    },
+    {
+      "id": 3,
+      "qualificationId": 14,
+      "organizationId": 29,
+      "startDate": "2005-12-01",
+      "endDate": "2006-02-01",
+      "description": {
+        "en": "Studied accounting principles and practice, accounting problem-solving, tax accounting under applicable legislation, and business fundamentals.",
+        "ru": "Изучал принципы и практику бухгалтерского учета, решение учетных задач, налоговый учет в соответствии с действующим законодательством и основы бизнеса.",
+        "ua": "Вивчав принципи та практику бухгалтерського обліку, розв'язання облікових задач, податковий облік відповідно до чинного законодавства та основи бізнесу.",
+        "bg": "Изучавах принципите и практиката на счетоводството, решаването на счетоводни задачи, данъчното счетоводство съгласно действащото законодателство и основите на бизнеса."
+      }
     }
-  },
-  {
-    "id": 2,
-    "qualificationId": 13,
-    "startDate": "2008-06-01",
-    "endDate": "2008-09-01",
-    "description": {
-      "en": "ASAP implementation roadmap; HR organizational structure; organizational management; personnel management; time data management; payroll calculation.",
-      "ru": "План внедрения ASAP; организационная структура HR; организационное управление; управление персоналом; учет рабочего времени; расчет заработной платы.",
-      "ua": "План впровадження ASAP; організаційна структура HR; організаційне управління; управління персоналом; облік робочого часу; розрахунок заробітної плати.",
-      "bg": "План за внедряване на ASAP; организационна структура на HR; организационно управление; управление на персонала; отчитане на работното време; изчисляване на заплати."
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "number"
+    },
+    {
+      "name": "qualificationId",
+      "label": "Qualification ID",
+      "type": "number"
+    },
+    {
+      "name": "startDate",
+      "label": "Start Date",
+      "type": "date"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "json"
+    },
+    {
+      "name": "endDate",
+      "label": "End Date",
+      "type": "date"
+    },
+    {
+      "name": "organizationId",
+      "label": "Organization ID",
+      "type": "number"
     }
-  },
-  {
-    "id": 3,
-    "qualificationId": 14,
-    "organizationId": 29,
-    "startDate": "2005-12-01",
-    "endDate": "2006-02-01",
-    "description": {
-      "en": "Studied accounting principles and practice, accounting problem-solving, tax accounting under applicable legislation, and business fundamentals.",
-      "ru": "Изучал принципы и практику бухгалтерского учета, решение учетных задач, налоговый учет в соответствии с действующим законодательством и основы бизнеса.",
-      "ua": "Вивчав принципи та практику бухгалтерського обліку, розв'язання облікових задач, податковий облік відповідно до чинного законодавства та основи бізнесу.",
-      "bg": "Изучавах принципите и практиката на счетоводството, решаването на счетоводни задачи, данъчното счетоводство съгласно действащото законодателство и основите на бизнеса."
-    }
-  }
-]
+  ]
+}
