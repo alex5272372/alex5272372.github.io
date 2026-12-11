@@ -3,7 +3,8 @@ import autoprefixer from 'autoprefixer'
 import ejs from 'ejs'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import templateData from './src/templateData.js'
-import { locales, pagePath } from './src/translations.js'
+import { languages } from './src/js/common.js'
+import { pagePath } from './src/translations.js'
 
 export default {
   mode: 'development',
@@ -17,7 +18,7 @@ export default {
     port: 8080,
     hot: true
   },
-  plugins: Object.keys(locales).flatMap(language =>
+  plugins: Object.keys(languages).flatMap(language =>
     ['index', 'portfolio', 'print-resume'].map(page => new HtmlWebpackPlugin({
       filename: pagePath(page, language),
       template: `./src/${page === 'index' ? 'index' : `templates/${page}`}.ejs?language=${language}&dataset=${page === 'print-resume' ? 'print-resume' : 'portfolio'}`

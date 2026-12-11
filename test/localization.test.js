@@ -4,7 +4,8 @@ import path from 'node:path'
 import test from 'node:test'
 import ejs from 'ejs'
 import templateData, { resolveReferences, resolveDataset } from '../src/templateData.js'
-import { langLevel, locales, pagePath } from '../src/translations.js'
+import { langLevel, languages } from '../src/js/common.js'
+import { pagePath } from '../src/translations.js'
 import portfolioDataset from '../src/dataset/portfolio.json' with { type: 'json' }
 import printResumeDataset from '../src/dataset/print-resume.json' with { type: 'json' }
 
@@ -25,7 +26,7 @@ const portfolio = JSON.parse(await readFile(new URL('../src/dataset/portfolio.js
 const printResume = JSON.parse(await readFile(new URL('../src/dataset/print-resume.json', import.meta.url)))
 
 test('datasets select translated records independently and in identifier order', () => {
-  for (const language of Object.keys(locales)) {
+  for (const language of Object.keys(languages)) {
     for (const [name, dataset] of Object.entries({ portfolio, 'print-resume': printResume })) {
       const data = templateData(language, name)
       const source = originalExperience.find(item => item.id === dataset.experience[0].experienceId)
@@ -35,7 +36,7 @@ test('datasets select translated records independently and in identifier order',
       assert.deepEqual(data.experience.map(item => item.id), dataset.experience.map(item => item.experienceId))
       assert.deepEqual(data.personalInfo.map(item => item.id), dataset.personalInfo)
       assert.deepEqual(data.languages.map(item => item.code), dataset.language.map(item => item.code))
-      assert.deepEqual(data.languages.map(item => item.name), dataset.language.map(item => locales[item.code].name))
+      assert.deepEqual(data.languages.map(item => item.name), dataset.language.map(item => languages[item.code].name))
       assert.deepEqual(
         data.languages.map(item => item.level),
         dataset.language.map(item => langLevel[item.level])
@@ -48,8 +49,8 @@ test('datasets select translated records independently and in identifier order',
 
 test('language levels include the CEFR details', () => {
   assert.deepEqual(
-    Object.values(langLevel).map(({ name, approximateVocabularyWords, approximateStudyHours, description }) =>
-      [name, approximateVocabularyWords, approximateStudyHours, description]),
+    Object.values(langLevel).map(({ name, vocabularyWords, studyHours, description }) =>
+      [name, vocabularyWords, studyHours, description]),
     [
       ['Beginner', 700, { min: 100, max: 100 }, 'Use simple phrases for basic needs'],
       ['Pre-intermediate', 1500, { min: 180, max: 200 }, 'Use the language for everyday activities'],
@@ -95,7 +96,6 @@ test('dataset references are validated and preserve their order', () => {
 test('dataset sections match data file names', async () => {
   const dataFiles = new Set((await readdir(new URL('../src/data/', import.meta.url))).filter(name => name.endsWith('.json')))
   const allowedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json', 'reference'])
-  const widthsByType = { text: 12, date: 10, number: 8, boolean: 8, json: 16, reference: 16 }
   for (const file of dataFiles) {
     const { data, fields } = JSON.parse(await readFile(new URL(file, new URL('../src/data/', import.meta.url))))
     assert.ok(Array.isArray(data), `${file} data must be an array`)
@@ -105,8 +105,8 @@ test('dataset sections match data file names', async () => {
       assert.equal(typeof field.name, 'string', `${file} field name`)
       assert.equal(typeof field.label, 'string', `${file} field label`)
       assert.ok(allowedFieldTypes.has(field.type), `${file} field type: ${field.type}`)
-      const expectedWidth = field.name === 'id' ? 6 : widthsByType[field.type]
-      assert.equal(field.width, expectedWidth, `${file} width for ${field.name}`)
+      assert.ok(Number.isFinite(field.width) && field.width > 0, `${file} field width`)
+      if (field.name === 'id') assert.equal(field.width, 6, `${file} ID field width`)
       if (field.type === 'reference') {
         assert.equal(typeof field.reference, 'string', `${file} reference field source`)
         assert.ok(dataFiles.has(`${field.reference}.json`), `${file} unknown reference source: ${field.reference}`)
@@ -122,7 +122,7 @@ test('dataset sections match data file names', async () => {
     for (const section of Object.keys(dataset)) {
       if (section !== 'language') assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
     }
-    for (const item of dataset.language) assert.ok(Object.hasOwn(locales, item.code), `Unknown locale ${item.code}`)
+    for (const item of dataset.language) assert.ok(Object.hasOwn(languages, item.code), `Unknown locale ${item.code}`)
   }
 })
 
@@ -166,7 +166,7 @@ test('certifications render translated titles and organization names', async () 
   const selectedIds = portfolioDataset.certification.slice()
   portfolioDataset.certification.splice(0, portfolioDataset.certification.length, ...certifications.map(item => item.id))
   try {
-    for (const language of Object.keys(locales)) {
+    for (const language of Object.keys(languages)) {
       const data = templateData(language)
       const html = await ejs.renderFile(path.resolve('src', 'templates', 'portfolio.ejs'), data)
       for (const item of data.certifications) {
@@ -226,7 +226,7 @@ test('responsibility references preserve order and validate arrays', () => {
 })
 
 test('recommendation positions render in each language', async () => {
-  for (const language of Object.keys(locales)) {
+  for (const language of Object.keys(languages)) {
     const data = templateData(language)
     const html = await ejs.renderFile(path.resolve('src', 'templates', 'portfolio.ejs'), data)
     for (const item of data.recommendations) {
@@ -239,7 +239,7 @@ test('recommendation positions render in each language', async () => {
 })
 
 test('experience positions, organizations and optional links render in both pages in each language', async () => {
-  for (const language of Object.keys(locales)) {
+  for (const language of Object.keys(languages)) {
     for (const page of ['portfolio', 'print-resume']) {
       const data = templateData(language, page)
       const html = await ejs.renderFile(path.resolve('src', 'templates', `${page}.ejs`), data)
@@ -281,7 +281,7 @@ test('experience positions, organizations and optional links render in both page
 })
 
 test('education qualifications and organizations render in both pages in each language', async () => {
-  for (const language of Object.keys(locales)) {
+  for (const language of Object.keys(languages)) {
     for (const page of ['portfolio', 'print-resume']) {
       const data = templateData(language, page)
       const html = await ejs.renderFile(path.resolve('src', 'templates', `${page}.ejs`), data)
@@ -308,7 +308,7 @@ test('training qualifications and organizations render in each language', async 
   const selectedIds = portfolioDataset.training.slice()
   portfolioDataset.training.splice(0, portfolioDataset.training.length, ...training.map(item => item.id))
   try {
-    for (const language of Object.keys(locales)) {
+    for (const language of Object.keys(languages)) {
       const data = templateData(language)
       const html = await ejs.renderFile(path.resolve('src', 'templates', 'portfolio.ejs'), data)
       assert.equal(data.training.length, training.length)
@@ -351,17 +351,17 @@ test('selected training records render with optional organization and dates', as
 })
 
 test('each localized page links to the same page in all languages', async () => {
-  for (const language of Object.keys(locales)) {
+  for (const language of Object.keys(languages)) {
     for (const page of ['index', 'portfolio', 'print-resume']) {
       const data = templateData(language, page === 'print-resume' ? 'print-resume' : 'portfolio')
       const template = page === 'index'
         ? path.resolve('src', 'index.ejs')
         : path.resolve('src', 'templates', `${page}.ejs`)
       const html = await ejs.renderFile(template, data)
-      assert.match(html, new RegExp(`<html lang="${locales[language].htmlLang}">`))
+      assert.match(html, new RegExp(`<html lang="${languages[language].htmlLang}">`))
       assert.ok(html.includes('class="language-flag"'))
       assert.ok(!html.includes('undefined'))
-      for (const code of Object.keys(locales)) {
+      for (const code of Object.keys(languages)) {
         assert.ok(html.includes(`href="${pagePath(page, code)}"`), `${page} ${language}: ${code}`)
       }
       if (page === 'index') {

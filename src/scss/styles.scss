@@ -289,6 +289,45 @@
     border-color: #d39e00;
 }
 
+.data-editor-cell[data-dirty="true"] [data-language] {
+    background-color: #fff3cd;
+    border-color: #d39e00;
+}
+
+.data-editor-multilingual {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.data-editor-language {
+    display: block;
+    margin: 0;
+}
+
+.data-editor-language span {
+    display: block;
+    margin-bottom: .2rem;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.data-editor-language input {
+    width: 100%;
+}
+
+.data-editor-translations {
+    display: grid;
+    gap: .35rem;
+}
+
+.data-editor-language-toggle {
+    align-self: flex-start;
+    min-height: 0 !important;
+    padding: .2rem .4rem !important;
+    font-size: .75rem !important;
+}
+
 textarea.data-editor-cell {
     min-height: 5rem;
     resize: vertical;

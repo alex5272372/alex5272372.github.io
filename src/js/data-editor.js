@@ -4,19 +4,19 @@ const initDataEditor = () => {
   const fileName = document.querySelector('#data-file-name')
   const fileInput = document.querySelector('#data-file-input')
   const selectButton = document.querySelector('#select-data-file')
-  const loadButton = document.querySelector('#load-data-file')
   const saveButton = document.querySelector('#save-data-file')
   const addRecordButton = document.querySelector('#add-record')
   const status = document.querySelector('#data-editor-status')
   const gridWrap = document.querySelector('#data-editor-grid-wrap')
   const grid = document.querySelector('#data-editor-grid')
 
-  if (!fileName || !fileInput || !selectButton || !loadButton || !saveButton ||
+  if (!fileName || !fileInput || !selectButton || !saveButton ||
     !addRecordButton || !status || !gridWrap || !grid) return
 
   let selectedFile
   let selectedFileHandle
   let isDirty = false
+  let selectionVersion = 0
 
   const setStatus = (message, isError = false) => {
     status.textContent = message
@@ -39,14 +39,30 @@ const initDataEditor = () => {
     saveButton.disabled = true
   }
 
+  const loadFile = async (file, version) => {
+    try {
+      const loaded = JSON.parse(await file.text())
+      if (version !== selectionVersion) return
+      dataGrid.load(loaded)
+      isDirty = false
+      saveButton.disabled = false
+      setStatus(`Loaded ${loaded.data.length} record${loaded.data.length === 1 ? '' : 's'} from ${file.name}.`)
+    } catch (error) {
+      if (version !== selectionVersion) return
+      clearEditor()
+      setStatus(errorMessage(error), true)
+    }
+  }
+
   const chooseFile = (file, handle = null) => {
+    const version = ++selectionVersion
     selectedFile = file
     selectedFileHandle = handle
     fileName.value = file.name
     fileInput.value = ''
-    loadButton.disabled = false
     clearEditor()
-    setStatus(`Selected ${file.name}. Choose Load to display its records.`)
+    setStatus(`Loading ${file.name}...`)
+    loadFile(file, version)
   }
 
   const discardUnsavedChanges = () =>
@@ -74,22 +90,6 @@ const initDataEditor = () => {
   fileInput.addEventListener('change', () => {
     const [file] = fileInput.files
     if (file) chooseFile(file)
-  })
-
-  loadButton.addEventListener('click', async () => {
-    if (!selectedFile) return
-    if (isDirty && !window.confirm('Discard unsaved changes and reload this file?')) return
-
-    try {
-      const loaded = JSON.parse(await selectedFile.text())
-      dataGrid.load(loaded)
-      isDirty = false
-      saveButton.disabled = false
-      setStatus(`Loaded ${loaded.data.length} record${loaded.data.length === 1 ? '' : 's'} from ${selectedFile.name}.`)
-    } catch (error) {
-      clearEditor()
-      setStatus(errorMessage(error), true)
-    }
   })
 
   saveButton.addEventListener('click', async () => {

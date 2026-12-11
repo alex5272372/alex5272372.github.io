@@ -1,0 +1,25 @@
+<template id="multilingual-field-template">
+  <div class="data-editor-multilingual">
+    <label class="data-editor-language">
+      <span>English</span>
+      <input data-language="en" type="text">
+    </label>
+    <button class="data-editor-language-toggle" type="button" data-language-toggle aria-expanded="false">
+      Show all languages
+    </button>
+    <div class="data-editor-translations" data-translations hidden>
+      <label class="data-editor-language">
+        <span>Russian</span>
+        <input data-language="ru" type="text">
+      </label>
+      <label class="data-editor-language">
+        <span>Ukrainian</span>
+        <input data-language="ua" type="text">
+      </label>
+      <label class="data-editor-language">
+        <span>Bulgarian</span>
+        <input data-language="bg" type="text">
+      </label>
+    </div>
+  </div>
+</template>

@@ -3,8 +3,10 @@ import {
   readReferenceDropdown,
   validateReferenceField
 } from './reference-dropdown.js'
+import { languages } from './common.js'
 
 const supportedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'json', 'reference'])
+const localizedFieldNames = new Set(['name', 'description'])
 
 const blankValue = value => {
   if (typeof value === 'string') return ''
@@ -36,11 +38,37 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     addRecordButton.disabled = true
   }
 
+  const createMultilingualEditor = (value, recordIndex, field) => {
+    const template = document.querySelector('#multilingual-field-template')
+    if (!template) throw new Error('The multilingual field template is missing.')
+
+    const editor = template.content.firstElementChild.cloneNode(true)
+    for (const [code, language] of Object.entries(languages)) {
+      const input = editor.querySelector(`[data-language="${code}"]`)
+      input.value = value?.[code] ?? ''
+      input.setAttribute('aria-label', `Record ${recordIndex + 1}, ${field.label} (${language.label})`)
+    }
+
+    const toggle = editor.querySelector('[data-language-toggle]')
+    const translations = editor.querySelector('[data-translations]')
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') !== 'true'
+      toggle.setAttribute('aria-expanded', String(expanded))
+      toggle.textContent = expanded ? 'Show English only' : 'Show all languages'
+      translations.hidden = !expanded
+    })
+
+    return editor
+  }
+
   const editorFor = (value, present, recordIndex, field) => {
     const type = field.type
-    const editor = document.createElement(
-      type === 'json' ? 'textarea' : type === 'boolean' || type === 'reference' ? 'select' : 'input'
-    )
+    const multilingual = type === 'json' && localizedFieldNames.has(field.name)
+    const editor = multilingual
+      ? createMultilingualEditor(value, recordIndex, field)
+      : document.createElement(
+        type === 'json' ? 'textarea' : type === 'boolean' || type === 'reference' ? 'select' : 'input'
+      )
 
     if (type === 'text' || type === 'date' || type === 'number') {
       editor.type = type === 'number' ? 'number' : type === 'date' ? 'date' : 'text'
@@ -56,17 +84,19 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       configureReferenceDropdown(editor, field)
     }
 
-    editor.className = 'data-editor-cell'
+    editor.classList.add('data-editor-cell')
     editor.dataset.field = field.name
-    editor.dataset.type = type
+    editor.dataset.type = multilingual ? 'multilingual' : type
     editor.dataset.present = String(present)
     editor.style.width = `${field.width}rem`
     if (type === 'reference') editor.dataset.reference = field.reference
     if (field.name === 'id') editor.readOnly = true
-    editor.setAttribute('aria-label', `Record ${recordIndex + 1}, ${field.label}`)
-    editor.value = present && value !== null
-      ? type === 'json' ? JSON.stringify(value, null, 2) : String(value)
-      : type === 'boolean' ? 'false' : ''
+    if (!multilingual) {
+      editor.setAttribute('aria-label', `Record ${recordIndex + 1}, ${field.label}`)
+      editor.value = present && value !== null
+        ? type === 'json' ? JSON.stringify(value, null, 2) : String(value)
+        : type === 'boolean' ? 'false' : ''
+    }
 
     const markDirty = () => {
       editor.dataset.dirty = 'true'
@@ -87,6 +117,14 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       const present = editor.dataset.present === 'true'
       if (!present && editor.dataset.dirty !== 'true') continue
 
+      if (editor.dataset.type === 'multilingual') {
+        const value = Object.fromEntries(Object.keys(languages).map(code => [
+          code,
+          editor.querySelector(`[data-language="${code}"]`).value
+        ]))
+        entries.push([field, value])
+        continue
+      }
       if (editor.dataset.type === 'text' || editor.dataset.type === 'date') {
         entries.push([field, value])
         continue
@@ -255,6 +293,9 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     const record = Object.fromEntries(fields.map(field => {
       if (fieldTemplates.has(field.name)) {
         return [field.name, blankValue(fieldTemplates.get(field.name))]
+      }
+      if (field.type === 'json' && localizedFieldNames.has(field.name)) {
+        return [field.name, Object.fromEntries(Object.keys(languages).map(code => [code, '']))]
       }
       if (field.type === 'number' || field.type === 'json') return [field.name, null]
       if (field.type === 'boolean') return [field.name, false]

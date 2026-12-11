@@ -93,7 +93,7 @@
       "name": "description",
       "label": "Description",
       "type": "json",
-      "width": 16
+      "width": 32
     }
   ]
 }

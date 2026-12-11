@@ -15,7 +15,8 @@ import interests from './data/interest.json' with { type: 'json' }
 import qualifications from './data/qualification.json' with { type: 'json' }
 import portfolio from './dataset/portfolio.json' with { type: 'json' }
 import printResume from './dataset/print-resume.json' with { type: 'json' }
-import { langLevel, locales, messages, pagePath } from './translations.js'
+import { langLevel, languages } from './js/common.js'
+import { messages, pagePath } from './translations.js'
 
 const collections = {
   project: projects.data, education: education.data, experience: experience.data,
@@ -98,12 +99,12 @@ const localize = (value, language) => {
 }
 
 export default function templateData(language = 'en', datasetName = 'portfolio') {
-  if (!Object.hasOwn(locales, language)) throw new Error(`Unsupported language: ${language}`)
+  if (!Object.hasOwn(languages, language)) throw new Error(`Unsupported language: ${language}`)
   if (!Object.hasOwn(datasets, datasetName)) throw new Error(`Unknown dataset: ${datasetName}`)
 
   const selected = resolveDataset(datasets[datasetName], {
     ...collections,
-    language: Object.entries(locales).map(([code, locale]) => ({ code, name: locale.name })),
+    language: Object.entries(languages).map(([code, locale]) => ({ code, name: locale.name })),
     education: resolveReferences(
       resolveReferences(education.data, organizations.data, 'organization', 'education'),
       qualifications.data, 'qualification', 'education'
@@ -140,7 +141,7 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
       ? { month: 'long', year: 'numeric', timeZone: 'UTC' }
       : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
 
-    return new Intl.DateTimeFormat(locales[language].dateLocale, options)
+    return new Intl.DateTimeFormat(languages[language].dateLocale, options)
       .format(new Date(Date.UTC(year, month - 1, day)))
   }
 
@@ -150,7 +151,7 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
   } = localize(selected, language)
 
   return {
-    language, locales, text: messages[language], pagePath, formatDate,
+    language, languageInfo: languages, text: messages[language], pagePath, formatDate,
     ...remaining, projects: project, skills: skill, recommendations: recommendation,
     certifications: certification, languages: selectedLanguages, interests: interest,
     qualifications: qualification
