@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import portfolio from '../src/dataset/portfolio.json' with { type: 'json' }
+import printResume from '../src/dataset/print-resume.json' with { type: 'json' }
+import { datasetSectionDefinitions, validateDataset } from '../src/js/dataset-editor-model.js'
+
+test('dataset editor accepts the current datasets', () => {
+  assert.doesNotThrow(() => validateDataset(portfolio))
+  assert.doesNotThrow(() => validateDataset(printResume))
+})
+
+test('dataset editor rejects duplicate and unknown section IDs', () => {
+  assert.throws(() => validateDataset({ ...portfolio, project: [1, 1] }), /duplicate ID/)
+  assert.throws(() => validateDataset({ ...portfolio, project: [999999] }), /unknown ID/)
+})
+
+test('dataset editor validates experience references and language selections', () => {
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    experience: [{ experienceId: 23, responsibilityId: [999999], technologyId: [] }]
+  }), /responsibilityId contains an unknown ID/)
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    language: [{ code: 'xx', level: 'B2' }]
+  }), /unknown language code/)
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    language: [{ code: 'en', level: 'B2', extra: true }]
+  }), /unsupported fields/)
+})
+
+test('dataset editor exposes labeled options from the source records', () => {
+  const projectOptions = datasetSectionDefinitions.project.options
+  assert.ok(projectOptions.some(option => option.value === 1 && option.label.includes('Hireterra')))
+  assert.ok(datasetSectionDefinitions.experience.responsibilities.some(option => option.value === 68))
+})

@@ -1,0 +1,192 @@
+import projects from '../data/project.json' with { type: 'json' }
+import education from '../data/education.json' with { type: 'json' }
+import experience from '../data/experience.json' with { type: 'json' }
+import skills from '../data/skill.json' with { type: 'json' }
+import recommendations from '../data/recommendation.json' with { type: 'json' }
+import summaries from '../data/summary.json' with { type: 'json' }
+import personalInfo from '../data/personalInfo.json' with { type: 'json' }
+import certifications from '../data/certification.json' with { type: 'json' }
+import organizations from '../data/organization.json' with { type: 'json' }
+import positions from '../data/position.json' with { type: 'json' }
+import responsibilities from '../data/responsibility.json' with { type: 'json' }
+import technologies from '../data/technology.json' with { type: 'json' }
+import training from '../data/training.json' with { type: 'json' }
+import interests from '../data/interest.json' with { type: 'json' }
+import qualifications from '../data/qualification.json' with { type: 'json' }
+import { langLevel, languages } from './common.js'
+
+const sourceData = {
+  project: projects.data,
+  education: education.data,
+  experience: experience.data,
+  skill: skills.data,
+  recommendation: recommendations.data,
+  summary: summaries.data,
+  personalInfo: personalInfo.data,
+  certification: certifications.data,
+  training: training.data,
+  interest: interests.data,
+  qualification: qualifications.data,
+  organization: organizations.data,
+  position: positions.data,
+  responsibility: responsibilities.data,
+  technology: technologies.data
+}
+
+const localized = value => {
+  if (typeof value === 'string') return value
+  if (!value || typeof value !== 'object') return ''
+  return value.en ?? Object.values(value).find(item => typeof item === 'string') ?? ''
+}
+
+const recordsById = Object.fromEntries(
+  Object.entries(sourceData).map(([section, records]) => [
+    section,
+    new Map(records.map(record => [record.id, record]))
+  ])
+)
+
+const recordLabel = (section, record) => {
+  if (section === 'personalInfo') {
+    const value = localized(record.value)
+    return value ? `${record.type}: ${value}` : record.type
+  }
+
+  if (section === 'experience') {
+    const position = localized(recordsById.position.get(record.positionId)?.name)
+    const organization = localized(recordsById.organization.get(record.organizationId)?.name)
+    return [position, organization].filter(Boolean).join(' — ')
+  }
+
+  const parts = []
+  if (record.name) parts.push(localized(record.name))
+  if (record.qualificationId) {
+    parts.push(localized(recordsById.qualification.get(record.qualificationId)?.name))
+  }
+  if (record.positionId) {
+    parts.push(localized(recordsById.position.get(record.positionId)?.name))
+  }
+  if (record.organizationId) {
+    parts.push(localized(recordsById.organization.get(record.organizationId)?.name))
+  }
+  return parts.filter(Boolean).join(' — ')
+}
+
+const idOptions = section => sourceData[section].map(record => ({
+  value: record.id,
+  label: `${recordLabel(section, record) || section} (ID ${record.id})`
+}))
+
+const languageOptions = Object.entries(languages).map(([code, language]) => ({
+  value: code,
+  label: `${code.toUpperCase()} — ${language.name}`
+}))
+
+const languageLevelOptions = Object.entries(langLevel).map(([level, details]) => ({
+  value: level,
+  label: `${level} — ${details.name}`
+}))
+
+export const datasetSectionDefinitions = {
+  project: { label: 'Projects', kind: 'ids', options: idOptions('project') },
+  education: { label: 'Education', kind: 'ids', options: idOptions('education') },
+  experience: {
+    label: 'Experience',
+    kind: 'experience',
+    options: idOptions('experience'),
+    responsibilities: idOptions('responsibility'),
+    technologies: idOptions('technology')
+  },
+  skill: { label: 'Skills', kind: 'ids', options: idOptions('skill') },
+  recommendation: { label: 'Recommendations', kind: 'ids', options: idOptions('recommendation') },
+  summary: { label: 'Summary', kind: 'ids', options: idOptions('summary') },
+  personalInfo: { label: 'Personal information', kind: 'ids', options: idOptions('personalInfo') },
+  certification: { label: 'Certifications', kind: 'ids', options: idOptions('certification') },
+  language: {
+    label: 'Languages',
+    kind: 'languages',
+    codes: languageOptions,
+    levels: languageLevelOptions
+  },
+  training: { label: 'Training', kind: 'ids', options: idOptions('training') },
+  interest: { label: 'Interests', kind: 'ids', options: idOptions('interest') },
+  qualification: { label: 'Qualifications', kind: 'ids', options: idOptions('qualification') }
+}
+
+const validateIds = (values, validValues, label) => {
+  if (!Array.isArray(values)) throw new Error(`${label} must be an array.`)
+  const selected = new Set()
+  for (const value of values) {
+    if (!Number.isSafeInteger(value) || !validValues.has(value)) {
+      throw new Error(`${label} contains an unknown ID: ${value}.`)
+    }
+    if (selected.has(value)) throw new Error(`${label} contains a duplicate ID: ${value}.`)
+    selected.add(value)
+  }
+}
+
+export const validateDataset = dataset => {
+  if (!dataset || typeof dataset !== 'object' || Array.isArray(dataset)) {
+    throw new Error('The dataset must be a JSON object.')
+  }
+
+  for (const section of Object.keys(dataset)) {
+    if (!Object.hasOwn(datasetSectionDefinitions, section)) {
+      throw new Error(`Unknown dataset section: ${section}.`)
+    }
+  }
+
+  for (const [section, definition] of Object.entries(datasetSectionDefinitions)) {
+    const values = dataset[section]
+    if (!Array.isArray(values)) throw new Error(`Dataset section ${section} must be an array.`)
+
+    if (definition.kind === 'ids') {
+      validateIds(values, new Set(sourceData[section].map(record => record.id)), section)
+      continue
+    }
+
+    if (definition.kind === 'experience') {
+      const experienceIds = new Set()
+      values.forEach((item, index) => {
+        const label = `experience[${index + 1}]`
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {
+          throw new Error(`${label} must be an object.`)
+        }
+        const extraFields = Object.keys(item).filter(key =>
+          !['experienceId', 'responsibilityId', 'technologyId'].includes(key))
+        if (extraFields.length) throw new Error(`${label} has unsupported fields: ${extraFields.join(', ')}.`)
+        if (!Number.isSafeInteger(item.experienceId) ||
+          !recordsById.experience.has(item.experienceId)) {
+          throw new Error(`${label} has an unknown experience ID: ${item.experienceId}.`)
+        }
+        if (experienceIds.has(item.experienceId)) {
+          throw new Error(`${label} repeats experience ID ${item.experienceId}.`)
+        }
+        experienceIds.add(item.experienceId)
+        validateIds(item.responsibilityId, new Set(sourceData.responsibility.map(record => record.id)),
+          `${label}.responsibilityId`)
+        validateIds(item.technologyId, new Set(sourceData.technology.map(record => record.id)),
+          `${label}.technologyId`)
+      })
+      continue
+    }
+
+    const codes = new Set()
+    values.forEach((item, index) => {
+      const label = `language[${index + 1}]`
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new Error(`${label} must be an object.`)
+      }
+      const extraFields = Object.keys(item).filter(key => !['code', 'level'].includes(key))
+      if (extraFields.length) throw new Error(`${label} has unsupported fields: ${extraFields.join(', ')}.`)
+      if (!Object.hasOwn(languages, item.code)) {
+        throw new Error(`${label} has an unknown language code: ${item.code}.`)
+      }
+      if (!Object.hasOwn(langLevel, item.level)) {
+        throw new Error(`${label} has an unknown language level: ${item.level}.`)
+      }
+      if (codes.has(item.code)) throw new Error(`${label} repeats language code ${item.code}.`)
+      codes.add(item.code)
+    })
+  }
+}

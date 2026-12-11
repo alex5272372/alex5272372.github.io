@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict'
+import { readFile, readdir } from 'node:fs/promises'
+import test from 'node:test'
+import portfolio from '../src/dataset/portfolio.json' with { type: 'json' }
+import printResume from '../src/dataset/print-resume.json' with { type: 'json' }
+import { languages } from '../src/js/common.js'
+
+const readDataFile = async name =>
+  JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url))).data
+
+test('dataset sections match data file names', async () => {
+  const dataFiles = new Set((await readdir(new URL('../src/data/', import.meta.url))).filter(name => name.endsWith('.json')))
+  const allowedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'enum', 'reference', 'multilingual'])
+  for (const file of dataFiles) {
+    const { data, fields } = JSON.parse(await readFile(new URL(file, new URL('../src/data/', import.meta.url))))
+    assert.ok(Array.isArray(data), `${file} data must be an array`)
+    assert.ok(Array.isArray(fields), `${file} fields must be an array`)
+    const fieldNames = new Set()
+    for (const field of fields) {
+      assert.equal(typeof field.name, 'string', `${file} field name`)
+      assert.equal(typeof field.label, 'string', `${file} field label`)
+      assert.ok(allowedFieldTypes.has(field.type), `${file} field type: ${field.type}`)
+      assert.ok(Number.isFinite(field.width) && field.width > 0, `${file} field width`)
+      if (field.name === 'id') assert.equal(field.width, 6, `${file} ID field width`)
+      if (field.type === 'reference') {
+        assert.equal(typeof field.reference, 'string', `${file} reference field source`)
+        assert.ok(dataFiles.has(`${field.reference}.json`), `${file} unknown reference source: ${field.reference}`)
+      }
+      assert.ok(!fieldNames.has(field.name), `${file} duplicate field: ${field.name}`)
+      fieldNames.add(field.name)
+    }
+    for (const record of data) {
+      for (const name of Object.keys(record)) assert.ok(fieldNames.has(name), `${file} missing grid field ${name}`)
+    }
+  }
+  for (const dataset of [portfolio, printResume]) {
+    for (const section of Object.keys(dataset)) {
+      if (section !== 'language') assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
+    }
+    for (const item of dataset.language) assert.ok(Object.hasOwn(languages, item.code), `Unknown locale ${item.code}`)
+  }
+})
+
+test('data records no longer contain state fields', async () => {
+  const directory = new URL('../src/data/', import.meta.url)
+  const files = (await readdir(directory))
+    .filter(name => name.endsWith('.json'))
+    .map(name => name.slice(0, -'.json'.length))
+  for (const name of files) {
+    for (const record of await readDataFile(name)) {
+      assert.ok(!Object.hasOwn(record, 'state'), `${name}.json`)
+    }
+  }
+})
+
+test('data files contain no title keys', async () => {
+  const directory = new URL('../src/data/', import.meta.url)
+  const checkKeys = (value, file) => {
+    if (!value || typeof value !== 'object') return
+    assert.ok(!Object.hasOwn(value, 'title'), file)
+    Object.values(value).forEach(item => checkKeys(item, file))
+  }
+  for (const file of (await readdir(directory)).filter(name => name.endsWith('.json'))) {
+    checkKeys(JSON.parse(await readFile(new URL(file, directory))), file)
+  }
+})
+

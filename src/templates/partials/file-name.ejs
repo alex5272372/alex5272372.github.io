@@ -1,6 +1,7 @@
-<label for="data-file-name">File name</label>
+<% const filePrefix = typeof prefix === 'undefined' ? 'data' : prefix %>
+<label for="<%= filePrefix %>-file-name">File name</label>
 <div class="data-editor-file-picker">
-  <input id="data-file-name" type="text" placeholder="No file selected" readonly>
-  <input id="data-file-input" type="file" accept=".json,application/json" hidden>
-  <button id="select-data-file" type="button">Select file</button>
+  <input class="data-editor-file-name" id="<%= filePrefix %>-file-name" type="text" placeholder="No file selected" readonly>
+  <input id="<%= filePrefix %>-file-input" type="file" accept=".json,application/json" hidden>
+  <button class="data-editor-select-file" id="select-<%= filePrefix %>-file" type="button">Select file</button>
 </div>

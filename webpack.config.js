@@ -26,6 +26,9 @@ export default {
   ).concat(new HtmlWebpackPlugin({
     filename: 'data-editor.html',
     template: './src/templates/data-editor.ejs?language=en&dataset=portfolio'
+  }), new HtmlWebpackPlugin({
+    filename: 'dataset-editor.html',
+    template: './src/templates/dataset-editor.ejs?language=en&dataset=portfolio'
   })),
   module: {
     rules: [

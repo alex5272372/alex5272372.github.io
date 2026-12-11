@@ -2,6 +2,10 @@ import '../scss/styles.scss'
 import '../scss/print-resume.scss'
 import './data-editor.js'
 
+if (document.body.classList.contains('dataset-editor-page')) {
+  import('./dataset-editor.js')
+}
+
 const initTypedText = () => {
   const output = document.querySelector('.typed-text-output')
   const source = document.querySelector('.typed-text')

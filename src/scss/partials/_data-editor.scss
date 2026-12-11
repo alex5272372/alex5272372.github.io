@@ -53,13 +53,13 @@
     gap: 0;
 }
 
-.data-editor-file-picker #data-file-name {
+.data-editor-file-picker .data-editor-file-name {
     flex: 1 1 200px;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
 
-.data-editor-file-picker #select-data-file {
+.data-editor-file-picker .data-editor-select-file {
     flex-shrink: 0;
     margin-left: -1px;
     border-top-left-radius: 0;
