@@ -9,6 +9,7 @@ import certifications from '../data/certification.json' with { type: 'json' }
 import organizations from '../data/organization.json' with { type: 'json' }
 import positions from '../data/position.json' with { type: 'json' }
 import responsibilities from '../data/responsibility.json' with { type: 'json' }
+import outcomes from '../data/outcome.json' with { type: 'json' }
 import technologies from '../data/technology.json' with { type: 'json' }
 import training from '../data/training.json' with { type: 'json' }
 import interests from '../data/interest.json' with { type: 'json' }
@@ -30,6 +31,7 @@ const sourceData = {
   organization: organizations.data,
   position: positions.data,
   responsibility: responsibilities.data,
+  outcome: outcomes.data,
   technology: technologies.data
 }
 
@@ -95,6 +97,7 @@ export const datasetSectionDefinitions = {
     kind: 'experience',
     options: idOptions('experience'),
     responsibilities: idOptions('responsibility'),
+    outcomes: idOptions('outcome'),
     technologies: idOptions('technology')
   },
   skill: { label: 'Skills', kind: 'ids', options: idOptions('skill') },
@@ -169,7 +172,7 @@ export const validateDataset = dataset => {
           throw new Error(`${label} must be an object.`)
         }
         const extraFields = Object.keys(item).filter(key =>
-          !['experienceId', 'responsibilityId', 'technologyId'].includes(key))
+          !['experienceId', 'responsibility'].includes(key))
         if (extraFields.length) throw new Error(`${label} has unsupported fields: ${extraFields.join(', ')}.`)
         if (!Number.isSafeInteger(item.experienceId) ||
           !recordsById.experience.has(item.experienceId)) {
@@ -179,10 +182,36 @@ export const validateDataset = dataset => {
           throw new Error(`${label} repeats experience ID ${item.experienceId}.`)
         }
         experienceIds.add(item.experienceId)
-        validateIds(item.responsibilityId, new Set(sourceData.responsibility.map(record => record.id)),
-          `${label}.responsibilityId`)
-        validateIds(item.technologyId, new Set(sourceData.technology.map(record => record.id)),
-          `${label}.technologyId`)
+        if (!Array.isArray(item.responsibility)) throw new Error(`${label}.responsibility must be an array.`)
+        const responsibilityIds = new Set()
+        item.responsibility.forEach((responsibility, responsibilityIndex) => {
+          const responsibilityLabel = `${label}.responsibility[${responsibilityIndex + 1}]`
+          if (!responsibility || typeof responsibility !== 'object' || Array.isArray(responsibility)) {
+            throw new Error(`${responsibilityLabel} must be an object.`)
+          }
+          const unsupported = Object.keys(responsibility).filter(key =>
+            !['responsibilityId', 'outcomeId', 'technologyId'].includes(key))
+          if (unsupported.length) {
+            throw new Error(`${responsibilityLabel} has unsupported fields: ${unsupported.join(', ')}.`)
+          }
+          if (!Number.isSafeInteger(responsibility.responsibilityId) ||
+            !recordsById.responsibility.has(responsibility.responsibilityId)) {
+            throw new Error(
+              `${responsibilityLabel} has an unknown responsibility ID: ${responsibility.responsibilityId}.`
+            )
+          }
+          if (responsibilityIds.has(responsibility.responsibilityId)) {
+            throw new Error(`${responsibilityLabel} repeats responsibility ID ${responsibility.responsibilityId}.`)
+          }
+          responsibilityIds.add(responsibility.responsibilityId)
+          if (Object.hasOwn(responsibility, 'outcomeId') &&
+            (!Number.isSafeInteger(responsibility.outcomeId) ||
+              !recordsById.outcome.has(responsibility.outcomeId))) {
+            throw new Error(`${responsibilityLabel} has an unknown outcome ID: ${responsibility.outcomeId}.`)
+          }
+          validateIds(responsibility.technologyId, new Set(sourceData.technology.map(record => record.id)),
+            `${responsibilityLabel}.technologyId`)
+        })
       })
       continue
     }

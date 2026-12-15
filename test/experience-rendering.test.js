@@ -15,7 +15,12 @@ const originalExperience = await readDataFile('experience')
 const organizations = await readDataFile('organization')
 const positions = await readDataFile('position')
 const responsibilities = await readDataFile('responsibility')
+const outcomes = await readDataFile('outcome')
 const technologies = await readDataFile('technology')
+
+test('previously removed warehouse efficiency outcome is retained', () => {
+  assert.ok(outcomes.some(record => record.name.en === 'increasing efficiency by 50%'))
+})
 
 test('experience positions, organizations and optional links render in both pages in each language', async () => {
   for (const language of Object.keys(languages)) {
@@ -29,15 +34,25 @@ test('experience positions, organizations and optional links render in both page
         const datasetRecord = dataset.experience.find(record => record.experienceId === item.id)
         const organization = organizations.find(record => record.id === source.organizationId)
         const position = positions.find(record => record.id === source.positionId)
-        const expectedResponsibilities = datasetRecord.responsibilityId.map(id => responsibilities.find(record => record.id === id).name[language])
-        assert.deepEqual(item.responsibility.map(record => record.name), expectedResponsibilities)
-        const expectedTechnologies = datasetRecord.technologyId.map(id => {
-          const name = technologies.find(record => record.id === id).name
-          return typeof name === 'string' ? name : name[language]
-        })
-        assert.deepEqual(item.technology.map(record => record.name), expectedTechnologies)
-        for (const responsibility of expectedResponsibilities) {
-          assert.ok(html.includes(`<li>${ejs.escapeXML(responsibility)}</li>`), `${page} ${language}: ${responsibility}`)
+        assert.deepEqual(item.responsibility.map(record => record.id),
+          datasetRecord.responsibility.map(record => record.responsibilityId))
+        for (const [index, reference] of datasetRecord.responsibility.entries()) {
+          const responsibility = item.responsibility[index]
+          const expected = responsibilities.find(record => record.id === reference.responsibilityId).name[language]
+          const outcome = reference.outcomeId
+            ? outcomes.find(record => record.id === reference.outcomeId).name[language]
+            : undefined
+          const expectedTechnologies = reference.technologyId.map(id => {
+            const name = technologies.find(record => record.id === id).name
+            return typeof name === 'string' ? name : name[language]
+          })
+          assert.equal(responsibility.name, expected)
+          assert.equal(responsibility.outcome?.name, outcome)
+          assert.deepEqual(responsibility.technologyId, reference.technologyId)
+          assert.deepEqual(responsibility.technology.map(record => record.name), expectedTechnologies)
+          const technologyText = expectedTechnologies.length ? ` (${expectedTechnologies.join(', ')})` : ''
+          const text = `${expected}${technologyText}${outcome ? `, ${outcome}` : ''}`
+          assert.ok(html.includes(`<li>${ejs.escapeXML(text)}</li>`), `${page} ${language}: ${text}`)
         }
         assert.equal(item.position.name, position.name[language])
         const heading = page === 'portfolio' ? 'h5 class="font-weight-bold mb-1"' : 'h3'

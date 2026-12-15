@@ -35,8 +35,30 @@ test('dataset editor validates supported template names', () => {
 test('dataset editor validates experience references and language selections', () => {
   assert.throws(() => validateDataset({
     ...portfolio,
-    experience: [{ experienceId: 23, responsibilityId: [999999], technologyId: [] }]
-  }), /responsibilityId contains an unknown ID/)
+    experience: [{ experienceId: 23, responsibility: [{ responsibilityId: 999999, technologyId: [] }] }]
+  }), /unknown responsibility ID/)
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    experience: [{ experienceId: 23, responsibility: [{ responsibilityId: 68, outcomeId: 999999, technologyId: [] }] }]
+  }), /unknown outcome ID/)
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    experience: [{ experienceId: 23, responsibility: [{ responsibilityId: 68, technologyId: [999999] }] }]
+  }), /technologyId contains an unknown ID/)
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    experience: [{ experienceId: 23, responsibility: [{ responsibilityId: 68, technologyId: [41, 41] }] }]
+  }), /technologyId contains a duplicate ID/)
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    experience: [{ experienceId: 23, responsibility: [
+      { responsibilityId: 68, technologyId: [] }, { responsibilityId: 68, technologyId: [] }
+    ] }]
+  }), /repeats responsibility ID/)
+  assert.throws(() => validateDataset({
+    ...portfolio,
+    experience: [{ experienceId: 23, responsibility: [], technologyId: [] }]
+  }), /unsupported fields/)
   assert.throws(() => validateDataset({
     ...portfolio,
     language: [{ code: 'xx', level: 'B2' }]

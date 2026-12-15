@@ -145,7 +145,7 @@
                 <% if (item.responsibility.length) { %>
                 <ul>
                   <% item.responsibility.forEach(responsibility => { %>
-                  <li><%= responsibility.name %></li>
+                  <%- include('partials/experience-responsibility.ejs', { responsibility }) %>
                   <% }) %>
                 </ul>
                 <% } %>

@@ -119,3 +119,35 @@ test('editors link home with an icon', async () => {
     assert.ok(html.includes('<span>Home</span>'))
   }
 })
+
+test('PostgreSQL administration appears in the Trinetix experience in both datasets', async () => {
+  const responsibility = (await readDataFile('responsibility')).find(item => item.id === 76)
+  assert.ok(originalExperience.find(item => item.id === 23).responsibilityId.includes(responsibility.id))
+  for (const language of Object.keys(languages)) {
+    for (const dataset of ['portfolio', 'print-resume']) {
+      const data = templateData(language, dataset)
+      const experience = data.experience.find(item => item.id === 23)
+      assert.ok(experience.responsibility.some(item => item.id === responsibility.id))
+      const html = await ejs.renderFile(path.resolve('src', 'templates', `${dataset}.ejs`), data)
+      assert.ok(html.includes(ejs.escapeXML(responsibility.name[language])))
+    }
+  }
+})
+
+test('split experience responsibilities appear in both datasets', async () => {
+  const ids = [50, 86, 87, 52, 88, 53, 89]
+  const experience = originalExperience.find(item => item.id === 20)
+  assert.ok(ids.every(id => experience.responsibilityId.includes(id)))
+  for (const language of Object.keys(languages)) {
+    for (const dataset of ['portfolio', 'print-resume']) {
+      const data = templateData(language, dataset)
+      const selected = data.experience.find(item => item.id === 20).responsibility
+      const html = await ejs.renderFile(path.resolve('src', 'templates', `${dataset}.ejs`), data)
+      for (const id of ids) {
+        const item = selected.find(record => record.id === id)
+        assert.ok(item, `Missing responsibility ${id} in ${dataset}`)
+        assert.ok(html.includes(ejs.escapeXML(item.name)))
+      }
+    }
+  }
+})

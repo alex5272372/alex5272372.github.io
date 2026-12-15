@@ -11,25 +11,24 @@ test('dataset references are validated and preserve their order', () => {
     name: 'Example',
     template: 'portfolio',
     experience: [
-      { experienceId: 2, responsibilityId: [2], technologyId: [3] },
-      { experienceId: 1, responsibilityId: [], technologyId: [] }
+      { experienceId: 2, responsibility: [{ responsibilityId: 2, technologyId: [3] }] },
+      { experienceId: 1, responsibility: [] }
     ],
     language: [{ code: 'ua', level: 'fluent' }]
   }
   assert.deepEqual(resolveDataset(dataset, sources), {
     experience: [
-      { id: 2, responsibilityId: [2], technologyId: [3] },
-      { id: 1, responsibilityId: [], technologyId: [] }
+      { id: 2, responsibility: [{ responsibilityId: 2, technologyId: [3] }] },
+      { id: 1, responsibility: [] }
     ],
     language: [{ code: 'ua', level: 'fluent' }]
   })
 
-  test('experience datasets inherit responsibility and technology defaults', () => {
+  test('experience datasets inherit responsibility defaults', () => {
     const defaults = {
       experience: [{
         id: 23,
-        responsibilityId: [68],
-        technologyId: [41]
+        responsibilityId: [68]
       }]
     }
     assert.deepEqual(resolveDataset(
@@ -38,8 +37,7 @@ test('dataset references are validated and preserve their order', () => {
     ), {
       experience: [{
         id: 23,
-        responsibilityId: [68],
-        technologyId: [41]
+        responsibilityId: [68]
       }]
     })
   })

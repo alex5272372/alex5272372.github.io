@@ -4,10 +4,38 @@
   "project": [],
   "education": [4, 3, 2, 1],
   "experience": [
-    {"experienceId": 23, "responsibilityId": [68], "technologyId": [41]},
-    {"experienceId": 22, "responsibilityId": [62, 63, 64, 65, 66, 67], "technologyId": [23, 41, 27, 26, 29, 28, 9, 42]},
-    {"experienceId": 21, "responsibilityId": [56, 57, 58, 59, 60, 61], "technologyId": [27, 26, 28, 36, 29, 37, 38, 39, 40, 30, 31]},
-    {"experienceId": 20, "responsibilityId": [50, 51, 52, 53, 54, 55], "technologyId": [26, 33, 34, 28, 35]}
+    {"experienceId": 23, "responsibility": [
+      {"responsibilityId": 68, "technologyId": [41]},
+      {"responsibilityId": 76, "technologyId": [39]}
+    ]},
+    {"experienceId": 22, "responsibility": [
+      {"responsibilityId": 62, "technologyId": [27, 26, 29, 28]},
+      {"responsibilityId": 63, "technologyId": [23, 41]},
+      {"responsibilityId": 64, "technologyId": []},
+      {"responsibilityId": 65, "technologyId": []},
+      {"responsibilityId": 66, "outcomeId": 4, "technologyId": [9, 42]},
+      {"responsibilityId": 67, "technologyId": []}
+    ]},
+    {"experienceId": 21, "responsibility": [
+      {"responsibilityId": 56, "technologyId": [27, 26, 28, 36, 39, 40]},
+      {"responsibilityId": 57, "technologyId": [27, 26, 29, 37, 30, 31]},
+      {"responsibilityId": 58, "technologyId": [38]},
+      {"responsibilityId": 59, "technologyId": []},
+      {"responsibilityId": 60, "technologyId": []},
+      {"responsibilityId": 61, "technologyId": [38]}
+    ]},
+    {"experienceId": 20, "responsibility": [
+      {"responsibilityId": 50, "technologyId": [26, 33]},
+      {"responsibilityId": 86, "technologyId": [26, 34]},
+      {"responsibilityId": 87, "technologyId": [28, 35]},
+      {"responsibilityId": 51, "technologyId": []},
+      {"responsibilityId": 52, "technologyId": []},
+      {"responsibilityId": 88, "technologyId": []},
+      {"responsibilityId": 53, "technologyId": []},
+      {"responsibilityId": 89, "outcomeId": 2, "technologyId": []},
+      {"responsibilityId": 54, "outcomeId": 3, "technologyId": []},
+      {"responsibilityId": 55, "technologyId": []}
+    ]}
   ],
   "skill": [59, 48, 72, 62, 80, 89],
   "recommendation": [],

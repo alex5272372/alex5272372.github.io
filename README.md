@@ -46,7 +46,7 @@ Education, experience, certification, and training records reference an organiza
 
 Experience and recommendation records reference positions by `positionId` in `position.json`. Position records are shared reference data, not a dataset section; invalid references or duplicate position IDs fail the build.
 
-Experience records reference ordered responsibilities by the `responsibilityId` array in `responsibility.json`, and technologies by the `technologyId` array in `technology.json`. Both dictionaries are shared reference data, not dataset sections; invalid references or duplicate IDs fail the build.
+Experience records reference ordered responsibilities. Shared responsibility records contain their associated `technologyId` arrays, editable in the data editor. Each dataset experience selects an ordered `responsibility` array: each entry has a `responsibilityId`, an optional `outcomeId`, and a dataset-specific `technologyId` array. The dataset editor lets you edit these nested selections independently of the shared responsibility technologies. Responsibilities, outcomes, and technologies are shared reference data, not dataset sections; invalid references or duplicate IDs fail the build. Selected technologies appear after the responsibility name, followed by any outcome.
 
 Available content files:
 
@@ -57,6 +57,7 @@ Available content files:
 | `education.json` | Education |
 | `experience.json` | Work experience |
 | `interest.json` | Interests |
+| `outcome.json` | Shared responsibility outcomes |
 | `organization.json` | Education and training organizations, employers, and certification issuers |
 | `position.json` | Shared work positions |
 | `qualification.json` | Shared qualification names and animated text |

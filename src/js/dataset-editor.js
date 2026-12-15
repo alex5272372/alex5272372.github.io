@@ -76,6 +76,33 @@ const createReferenceList = (key, title, options, selectedValues) => {
   return wrapper
 }
 
+const createResponsibilityRow = value => {
+  const row = makeRow('responsibility', 'dataset-editor-responsibility-item')
+  const header = document.createElement('div')
+  header.className = 'dataset-editor-experience-heading'
+  const select = createSelect(
+    datasetSectionDefinitions.experience.responsibilities, value?.responsibilityId, 'Responsibility'
+  )
+  select.dataset.role = 'responsibility-id'
+  header.append(select)
+  createActionGroup(header)
+
+  const outcome = createSelect(
+    datasetSectionDefinitions.experience.outcomes, value?.outcomeId, 'Outcome (optional)'
+  )
+  outcome.dataset.role = 'outcome-id'
+  outcome.firstElementChild.textContent = 'No outcome'
+
+  row.append(
+    header,
+    outcome,
+    createReferenceList(
+      'technologyId', 'Technologies', datasetSectionDefinitions.experience.technologies, value?.technologyId
+    )
+  )
+  return row
+}
+
 const createExperienceRow = value => {
   const row = makeRow('experience', 'dataset-editor-experience-item')
   const header = document.createElement('div')
@@ -90,23 +117,22 @@ const createExperienceRow = value => {
   createActionGroup(header)
   row.append(header)
 
-  const references = document.createElement('div')
-  references.className = 'dataset-editor-experience-references'
-  references.append(
-    createReferenceList(
-      'responsibilityId',
-      'Responsibilities',
-      datasetSectionDefinitions.experience.responsibilities,
-      value?.responsibilityId
-    ),
-    createReferenceList(
-      'technologyId',
-      'Technologies',
-      datasetSectionDefinitions.experience.technologies,
-      value?.technologyId
-    )
-  )
-  row.append(references)
+  const wrapper = document.createElement('section')
+  wrapper.className = 'dataset-editor-reference-list'
+  wrapper.dataset.referenceList = 'responsibility'
+  const heading = document.createElement('h3')
+  heading.textContent = 'Responsibilities'
+  const listWrapper = cloneTemplate('data-list-template')
+  const list = listWrapper.querySelector('[data-list]')
+  list.dataset.list = 'responsibilities'
+  const addButton = listWrapper.querySelector('[data-list-add]')
+  for (const responsibility of value?.responsibility ?? []) {
+    list.append(createResponsibilityRow(responsibility))
+  }
+  addButton.dataset.action = 'add-reference'
+  addButton.setAttribute('aria-label', 'Add responsibility')
+  wrapper.append(heading, listWrapper)
+  row.append(wrapper)
   return row
 }
 
@@ -134,10 +160,8 @@ const createDatasetListRow = button => {
 
   const wrapper = button.closest('[data-reference-list]')
   const key = wrapper.dataset.referenceList
-  const options = key === 'responsibilityId'
-    ? datasetSectionDefinitions.experience.responsibilities
-    : datasetSectionDefinitions.experience.technologies
-  return createIdRow(options, null, `${wrapper.querySelector('h3').textContent} ID`)
+  if (key === 'responsibility') return createResponsibilityRow()
+  return createIdRow(datasetSectionDefinitions.experience.technologies, null, 'Technology ID')
 }
 
 const sectionRows = section => {
@@ -162,13 +186,19 @@ const readDataset = (container, datasetNameInput, templateSelect) => ({
     if (definition.kind === 'experience') {
       return [name, rows.map(row => ({
         experienceId: numericValue(row.querySelector('[data-role="experience-id"]').value),
-        responsibilityId: Array.from(
-          row.querySelector('[data-reference-list="responsibilityId"] [data-list="references"]').children,
-          item => numericValue(item.querySelector('select').value)
-        ),
-        technologyId: Array.from(
-          row.querySelector('[data-reference-list="technologyId"] [data-list="references"]').children,
-          item => numericValue(item.querySelector('select').value)
+        responsibility: Array.from(
+          row.querySelector('[data-list="responsibilities"]').children,
+          item => {
+            const outcomeId = numericValue(item.querySelector('[data-role="outcome-id"]').value)
+            return {
+              responsibilityId: numericValue(item.querySelector('[data-role="responsibility-id"]').value),
+              ...(outcomeId === null ? {} : { outcomeId }),
+              technologyId: Array.from(
+                item.querySelector('[data-list="references"]').children,
+                technology => numericValue(technology.querySelector('select').value)
+              )
+            }
+          }
         )
       }))]
     }
@@ -208,7 +238,8 @@ const renderDataset = (container, dataset) => {
 
     section.querySelector('[data-section-list]').append(listWrapper)
     updateDataListOrderButtons(list)
-    section.querySelectorAll('[data-list="references"]').forEach(updateDataListOrderButtons)
+    section.querySelectorAll('[data-list="references"], [data-list="responsibilities"]')
+      .forEach(updateDataListOrderButtons)
     container.append(section)
   }
 

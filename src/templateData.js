@@ -10,11 +10,12 @@ import certifications from './data/certification.json' with { type: 'json' }
 import organizations from './data/organization.json' with { type: 'json' }
 import positions from './data/position.json' with { type: 'json' }
 import responsibilities from './data/responsibility.json' with { type: 'json' }
+import outcomes from './data/outcome.json' with { type: 'json' }
 import technologies from './data/technology.json' with { type: 'json' }
 import training from './data/training.json' with { type: 'json' }
 import interests from './data/interest.json' with { type: 'json' }
 import qualifications from './data/qualification.json' with { type: 'json' }
-import { datasetTemplateOptions } from './js/dataset-editor-model.js'
+import { datasetTemplateOptions, validateDataset } from './js/dataset-editor-model.js'
 import { langLevel, languages } from './js/common.js'
 import { messages, pagePath } from './translations.js'
 
@@ -45,6 +46,7 @@ export const datasets = Object.fromEntries(
       if (!datasetTemplateNames.has(dataset.template)) {
         throw new Error(`Dataset ${name} has an unknown template: ${dataset.template}.`)
       }
+      validateDataset(dataset)
       return [name, dataset]
     })
 )
@@ -175,10 +177,29 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
     }
     return { ...record, level: langLevel[record.level] }
   })
-  selected.experience = resolveReferences(
-    resolveReferences(selected.experience, responsibilities.data, 'responsibility', 'experience', { multiple: true }),
-    technologies.data, 'technology', 'experience', { multiple: true }
+  const responsibilityRecords = resolveReferences(
+    responsibilities.data, technologies.data, 'technology', 'responsibility', { multiple: true }
   )
+  selected.experience = selected.experience.map(experience => {
+    const withResponsibilities = resolveReferences(
+      experience.responsibility, responsibilityRecords, 'responsibility', `experience ${experience.id}`
+    )
+    const withOutcomes = resolveReferences(
+      withResponsibilities, outcomes.data, 'outcome', `experience ${experience.id}`, { optional: true }
+    )
+    const resolved = resolveReferences(
+      withOutcomes, technologies.data, 'technology', `experience ${experience.id}`, { multiple: true }
+    )
+    return {
+      ...experience,
+      responsibility: resolved.map(item => ({
+        ...item.responsibility,
+        ...(item.outcome ? { outcome: item.outcome } : {}),
+        technologyId: item.technologyId,
+        technology: item.technology
+      }))
+    }
+  })
   const formatDate = value => {
     if (!value) return ''
 

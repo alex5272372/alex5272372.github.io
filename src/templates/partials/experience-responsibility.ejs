@@ -1,0 +1,1 @@
+<li><%= responsibility.name %><% if (responsibility.technology.length) { %> (<%= responsibility.technology.map(item => item.name).join(', ') %>)<% } %><% if (responsibility.outcome) { %>, <%= responsibility.outcome.name %><% } %></li>
