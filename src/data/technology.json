@@ -3,31 +3,56 @@
     {
       "id": 1,
       "name": {
-        "en": "Basic computer skills",
-        "ru": "Базовые компьютерные навыки",
-        "ua": "Базові комп'ютерні навички",
-        "bg": "Основни компютърни умения"
+        "en": "WebSockets",
+        "ru": "WebSockets",
+        "ua": "WebSockets",
+        "bg": "WebSockets"
       }
     },
     {
       "id": 2,
-      "name": "Lotus Notes"
+      "name": {
+        "en": "Lotus Notes",
+        "ru": "Lotus Notes",
+        "ua": "Lotus Notes",
+        "bg": "Lotus Notes"
+      }
     },
     {
       "id": 3,
-      "name": "LotusScript"
+      "name": {
+        "en": "LotusScript",
+        "ru": "LotusScript",
+        "ua": "LotusScript",
+        "bg": "LotusScript"
+      }
     },
     {
       "id": 4,
-      "name": "1C:Enterprise 7.7"
+      "name": {
+        "en": "1C:Enterprise 7.7",
+        "ru": "1С:Предприятие 7.7",
+        "ua": "1С:Підприємство 7.7",
+        "bg": "1C:Enterprise 7.7"
+      }
     },
     {
       "id": 5,
-      "name": "1C:Enterprise 8.1"
+      "name": {
+        "en": "1C:Enterprise 8.1",
+        "ru": "1С:Предприятие 8.1",
+        "ua": "1С:Підприємство 8.1",
+        "bg": "1C:Enterprise 8.1"
+      }
     },
     {
       "id": 6,
-      "name": "SAP R/3"
+      "name": {
+        "en": "SAP R/3",
+        "ru": "SAP R/3",
+        "ua": "SAP R/3",
+        "bg": "SAP R/3"
+      }
     },
     {
       "id": 7,
@@ -40,35 +65,65 @@
     },
     {
       "id": 8,
-      "name": "1C:Enterprise"
+      "name": {
+        "en": "1C:Enterprise",
+        "ru": "1С:Предприятие",
+        "ua": "1С:Підприємство",
+        "bg": "1C:Enterprise"
+      }
     },
     {
       "id": 9,
-      "name": "Microsoft SQL Server"
+      "name": {
+        "en": "Microsoft SQL Server",
+        "ru": "Microsoft SQL Server",
+        "ua": "Microsoft SQL Server",
+        "bg": "Microsoft SQL Server"
+      }
     },
     {
       "id": 10,
-      "name": "TXT"
+      "name": {
+        "en": "TXT",
+        "ru": "TXT",
+        "ua": "TXT",
+        "bg": "TXT"
+      }
     },
     {
       "id": 11,
-      "name": "XML"
+      "name": {
+        "en": "XML",
+        "ru": "XML",
+        "ua": "XML",
+        "bg": "XML"
+      }
     },
     {
       "id": 12,
-      "name": "DBF"
+      "name": {
+        "en": "DBF",
+        "ru": "DBF",
+        "ua": "DBF",
+        "bg": "DBF"
+      }
     },
     {
       "id": 13,
-      "name": "OLE"
+      "name": {
+        "en": "OLE",
+        "ru": "OLE",
+        "ua": "OLE",
+        "bg": "OLE"
+      }
     },
     {
       "id": 14,
       "name": {
-        "en": "Payroll and HR Management (ZUP)",
-        "ru": "Зарплата и управление персоналом (ЗУП)",
-        "ua": "Зарплата і управління персоналом (ЗУП)",
-        "bg": "Заплати и управление на персонала (ЗУП)"
+        "en": "1C:Payroll and HR Management (ZUP)",
+        "ru": "1С:Зарплата и управление персоналом (ЗУП)",
+        "ua": "1С:Зарплата і управління персоналом (ЗУП)",
+        "bg": "1C:Заплати и управление на персонала (ЗУП)"
       }
     },
     {
@@ -254,10 +309,10 @@
     {
       "id": 35,
       "name": {
-        "en": "Unity-like system",
-        "ru": "Система, подобная Unity",
-        "ua": "Система, подібна до Unity",
-        "bg": "Система, подобна на Unity"
+        "en": "UnityBase",
+        "ru": "UnityBase",
+        "ua": "UnityBase",
+        "bg": "UnityBase"
       }
     },
     {
@@ -281,10 +336,10 @@
     {
       "id": 38,
       "name": {
-        "en": "AWS (EC2, RDS, Amplify)",
-        "ru": "AWS (EC2, RDS, Amplify)",
-        "ua": "AWS (EC2, RDS, Amplify)",
-        "bg": "AWS (EC2, RDS, Amplify)"
+        "en": "AWS",
+        "ru": "AWS",
+        "ua": "AWS",
+        "bg": "AWS"
       }
     },
     {
@@ -321,6 +376,132 @@
         "ru": "SQL",
         "ua": "SQL",
         "bg": "SQL"
+      }
+    },
+    {
+      "id": 43,
+      "name": {
+        "en": "1C:Enterprise 8.3",
+        "ru": "1С:Предприятие 8.3",
+        "ua": "1С:Підприємство 8.3",
+        "bg": "1C:Enterprise 8.3"
+      }
+    },
+    {
+      "id": 44,
+      "name": {
+        "en": "1C:Enterprise 8.5",
+        "ru": "1С:Предприятие 8.5",
+        "ua": "1С:Підприємство 8.5",
+        "bg": "1C:Enterprise 8.5"
+      }
+    },
+    {
+      "id": 45,
+      "name": {
+        "en": "1C:Enterprise Development Tools (EDT)",
+        "ru": "1C:Enterprise Development Tools (EDT)",
+        "ua": "1C:Enterprise Development Tools (EDT)",
+        "bg": "1C:Enterprise Development Tools (EDT)"
+      }
+    },
+    {
+      "id": 46,
+      "name": {
+        "en": "1C:Accounting",
+        "ru": "1С:Бухгалтерия",
+        "ua": "1С:Бухгалтерія",
+        "bg": "1C:Счетоводство"
+      }
+    },
+    {
+      "id": 47,
+      "name": {
+        "en": "1C:Trade Management",
+        "ru": "1С:Управление торговлей",
+        "ua": "1С:Управління торгівлею",
+        "bg": "1C:Управление на търговията"
+      }
+    },
+    {
+      "id": 48,
+      "name": {
+        "en": "1C:ERP",
+        "ru": "1С:ERP Управление предприятием",
+        "ua": "1С:ERP Управління підприємством",
+        "bg": "1C:ERP Управление на предприятието"
+      }
+    },
+    {
+      "id": 49,
+      "name": {
+        "en": "1C:Retail",
+        "ru": "1С:Розница",
+        "ua": "1С:Роздріб",
+        "bg": "1C:Търговия на дребно"
+      }
+    },
+    {
+      "id": 50,
+      "name": {
+        "en": "1C:Integrated Automation",
+        "ru": "1С:Комплексная автоматизация",
+        "ua": "1С:Комплексна автоматизація",
+        "bg": "1C:Комплексна автоматизация"
+      }
+    },
+    {
+      "id": 51,
+      "name": {
+        "en": "1C:Small Company Management",
+        "ru": "1С:Управление нашей фирмой",
+        "ua": "1С:Управління нашою фірмою",
+        "bg": "1C:Управление на малка фирма"
+      }
+    },
+    {
+      "id": 52,
+      "name": {
+        "en": "Amazon EC2",
+        "ru": "Amazon EC2",
+        "ua": "Amazon EC2",
+        "bg": "Amazon EC2"
+      }
+    },
+    {
+      "id": 53,
+      "name": {
+        "en": "Amazon RDS",
+        "ru": "Amazon RDS",
+        "ua": "Amazon RDS",
+        "bg": "Amazon RDS"
+      }
+    },
+    {
+      "id": 54,
+      "name": {
+        "en": "AWS Amplify",
+        "ru": "AWS Amplify",
+        "ua": "AWS Amplify",
+        "bg": "AWS Amplify"
+      }
+    },
+    {
+      "id": 55,
+      "name": {
+        "en": "Stripe",
+        "ru": "Stripe",
+        "ua": "Stripe",
+        "bg": "Stripe"
+      }
+    },
+    {
+      "id": 56,
+      "name": {
+        "en": "JSON",
+        "ru": "JSON",
+        "ua": "JSON",
+        "bg": "JSON"
       }
     }
   ],

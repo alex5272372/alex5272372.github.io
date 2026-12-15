@@ -140,7 +140,7 @@
                     <%= item.organization.name %>
                     <% } %>
                   </strong>
-                  <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } else if (item.ongoing) { %> - <%= text.present %><% } %></small><% } %>
+                  <% if (item.startDate || item.endDate) { %>| <small><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } else if (!item.endDate) { %> - <%= text.present %><% } %></small><% } %>
                 </p>
                 <% if (item.responsibility.length) { %>
                 <ul>

@@ -1,0 +1,107 @@
+<%
+const fullName = personalInfo.find(item => item.type === 'name')?.value || 'Oleksii Nikolaienko'
+const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(item.type))
+%>
+<!doctype html>
+<html lang="<%= languageInfo[language].htmlLang %>">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= text.printableResumeFor %> <%= fullName %>">
+    <title><%= fullName %> | <%= text.resume %></title>
+  </head>
+  <body class="full-resume-page">
+    <div class="full-resume-toolbar" role="toolbar" aria-label="<%= text.resumeActions %>">
+      <%- include('partials/home-link.ejs', { fixed: false }) %>
+      <%- include('partials/language-selector.ejs', { page: 'full-resume' }) %>
+      <button class="full-resume-print-button" type="button" onclick="window.print()">
+        <i class="fas fa-print" aria-hidden="true"></i>
+        <%= text.printResume %>
+      </button>
+    </div>
+    <main class="full-resume-sheet">
+      <header class="full-resume-header">
+        <h1><%= fullName %></h1>
+        <% if (summary.length) { %>
+        <p class="full-resume-target"><%= summary[0].name %></p>
+        <% } %>
+        <address class="full-resume-contact">
+          <% printContacts.forEach(item => { %>
+          <span>
+            <% if (item.type === 'email') { %>
+            <a href="mailto:<%= item.value %>"><%= item.value %></a>
+            <% } else { %>
+            <%= item.value %>
+            <% } %>
+          </span>
+          <% }) %>
+        </address>
+      </header>
+
+      <% if (summary.length) { %>
+      <section class="full-resume-section">
+        <h2><%= text.profile %></h2>
+        <p class="full-resume-profile"><%= summary[0].description %></p>
+      </section>
+      <% } %>
+
+      <% if (experience.length) { %>
+      <section class="full-resume-section full-resume-experience">
+        <h2><%= text.experience %></h2>
+        <% experience.forEach(item => { %>
+        <article class="full-resume-experience-item">
+          <div class="full-resume-role-heading">
+            <h3><%= item.position.name %></h3>
+            <span class="full-resume-dates">
+              <%= item.startDate.slice(0, 4) %> - <%= item.endDate ? item.endDate.slice(0, 4) : text.present %>
+            </span>
+          </div>
+          <p class="full-resume-employer">
+            <% if (item.organization.url) { %>
+            <a href="<%= item.organization.url %>"><%= item.organization.name %></a>
+            <% } else { %>
+            <%= item.organization.name %>
+            <% } %>
+          </p>
+          <% if (item.responsibility.length) { %>
+          <ul>
+            <% item.responsibility.forEach(responsibility => { %>
+            <%- include('partials/experience-responsibility.ejs', { responsibility }) %>
+            <% }) %>
+          </ul>
+          <% } %>
+        </article>
+        <% }) %>
+      </section>
+      <% } %>
+
+      <% if (skills.length) { %>
+      <section class="full-resume-section">
+        <h2><%= text.skills %></h2>
+        <ul class="full-resume-skill-list">
+          <% skills.forEach(skill => { %>
+          <li><%= skill.name %></li>
+          <% }) %>
+        </ul>
+      </section>
+      <% } %>
+
+      <% if (education.length) { %>
+      <section class="full-resume-section">
+        <h2><%= text.education %></h2>
+        <% education.forEach(item => { %>
+        <article class="full-resume-education-item">
+          <h3><%= item.qualification.name %></h3>
+          <p>
+            <strong><%= item.organization.name %></strong>
+            <% if (item.startDate || item.endDate) { %>
+            <span class="full-resume-dates"><%= item.startDate.slice(0, 4) %> - <%= item.endDate.slice(0, 4) %></span>
+            <% } %>
+          </p>
+        </article>
+        <% }) %>
+      </section>
+      <% } %>
+    </main>
+  </body>
+</html>

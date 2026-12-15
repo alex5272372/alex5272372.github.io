@@ -121,7 +121,7 @@ test('editors link home with an icon', async () => {
 })
 
 test('PostgreSQL administration appears in the Trinetix experience in both datasets', async () => {
-  const responsibility = (await readDataFile('responsibility')).find(item => item.id === 76)
+  const responsibility = (await readDataFile('responsibility')).find(item => item.id === 75)
   assert.ok(originalExperience.find(item => item.id === 23).responsibilityId.includes(responsibility.id))
   for (const language of Object.keys(languages)) {
     for (const dataset of ['portfolio', 'print-resume']) {
@@ -135,7 +135,7 @@ test('PostgreSQL administration appears in the Trinetix experience in both datas
 })
 
 test('split experience responsibilities appear in both datasets', async () => {
-  const ids = [50, 86, 87, 52, 88, 53, 89]
+  const ids = [50, 70, 52, 59, 53, 14]
   const experience = originalExperience.find(item => item.id === 20)
   assert.ok(ids.every(id => experience.responsibilityId.includes(id)))
   for (const language of Object.keys(languages)) {

@@ -2,7 +2,7 @@
   "data": [
     {
       "id": 1,
-      "technologyId": [1],
+      "technologyId": [],
       "name": {
         "en": "Maintaining the computer lab",
         "ru": "Обслуживание компьютерного класса",
@@ -12,7 +12,7 @@
     },
     {
       "id": 2,
-      "technologyId": [1],
+      "technologyId": [],
       "name": {
         "en": "Conducting laboratory sessions",
         "ru": "Проведение лабораторных занятий",
@@ -22,7 +22,7 @@
     },
     {
       "id": 3,
-      "technologyId": [1],
+      "technologyId": [],
       "name": {
         "en": "Developing a logistics system",
         "ru": "Разработка логистической системы",
@@ -32,7 +32,7 @@
     },
     {
       "id": 4,
-      "technologyId": [1],
+      "technologyId": [],
       "name": {
         "en": "Developing software solutions",
         "ru": "Разработка программных решений",
@@ -42,7 +42,7 @@
     },
     {
       "id": 5,
-      "technologyId": [1],
+      "technologyId": [],
       "name": {
         "en": "Installing and configuring computer networks",
         "ru": "Установка и настройка компьютерных сетей",
@@ -64,60 +64,60 @@
       "id": 7,
       "technologyId": [2],
       "name": {
-        "en": "Designing database structures in Lotus Notes (now HCL Notes)",
-        "ru": "Проектирование структур баз данных в Lotus Notes (ныне HCL Notes)",
-        "ua": "Проєктування структур баз даних у Lotus Notes (нині HCL Notes)",
-        "bg": "Проектиране на структури на бази данни в Lotus Notes (днес HCL Notes)"
+        "en": "Designing database structures",
+        "ru": "Проектирование структур баз данных",
+        "ua": "Проєктування структур баз даних",
+        "bg": "Проектиране на структури на бази данни"
       }
     },
     {
       "id": 8,
       "technologyId": [2, 3],
       "name": {
-        "en": "Developing application modules in LotusScript",
-        "ru": "Разработка модулей приложений на LotusScript",
-        "ua": "Розробка модулів застосунків на LotusScript",
-        "bg": "Разработване на модули за приложения на LotusScript"
+        "en": "Developing application modules",
+        "ru": "Разработка модулей приложений",
+        "ua": "Розробка модулів застосунків",
+        "bg": "Разработване на модули за приложения"
       }
     },
     {
       "id": 9,
-      "technologyId": [4],
+      "technologyId": [8],
       "name": {
-        "en": "Supporting users of 1C:Enterprise 7.7",
-        "ru": "Поддержка пользователей 1С:Предприятия 7.7",
-        "ua": "Підтримка користувачів 1С:Підприємства 7.7",
-        "bg": "Поддръжка на потребителите на 1С:Предприятие 7.7"
+        "en": "Supporting users",
+        "ru": "Поддержка пользователей",
+        "ua": "Підтримка користувачів",
+        "bg": "Поддръжка на потребителите"
       }
     },
     {
       "id": 10,
-      "technologyId": [4],
+      "technologyId": [8],
       "name": {
-        "en": "Developing 1C solutions for version 7.7",
-        "ru": "Разработка решений 1С для версии 7.7",
-        "ua": "Розробка рішень 1С для версії 7.7",
-        "bg": "Разработване на решения на 1С за версия 7.7"
+        "en": "Developing solutions",
+        "ru": "Разработка решений",
+        "ua": "Розробка рішень",
+        "bg": "Разработване на решения"
       }
     },
     {
       "id": 11,
       "technologyId": [6],
       "name": {
-        "en": "Planning the enterprise implementation of SAP",
-        "ru": "Планирование внедрения SAP на предприятии",
-        "ua": "Планування впровадження SAP на підприємстві",
-        "bg": "Планиране на внедряването на SAP в предприятието"
+        "en": "Planning an enterprise implementation",
+        "ru": "Планирование внедрения на предприятии",
+        "ua": "Планування впровадження на підприємстві",
+        "bg": "Планиране на внедряването в предприятието"
       }
     },
     {
       "id": 12,
       "technologyId": [6, 7],
       "name": {
-        "en": "Configuring Human Resources functions in SAP R/3",
-        "ru": "Настройка функций управления персоналом в SAP R/3",
-        "ua": "Налаштування функцій управління персоналом у SAP R/3",
-        "bg": "Конфигуриране на функциите за човешки ресурси в SAP R/3"
+        "en": "Configuring Human Resources functions",
+        "ru": "Настройка функций управления персоналом",
+        "ua": "Налаштування функцій управління персоналом",
+        "bg": "Конфигуриране на функциите за човешки ресурси"
       }
     },
     {
@@ -132,22 +132,22 @@
     },
     {
       "id": 14,
-      "technologyId": [8],
+      "technologyId": [],
       "name": {
-        "en": "Developing 1C solutions",
-        "ru": "Разработка решений 1С",
-        "ua": "Розробка рішень 1С",
-        "bg": "Разработване на решения на 1С"
+        "en": "Implementing enterprise processes",
+        "ru": "Внедрение процессов предприятия",
+        "ua": "Впровадження процесів підприємства",
+        "bg": "Внедряване на процеси в предприятието"
       }
     },
     {
       "id": 15,
       "technologyId": [8],
       "name": {
-        "en": "Training staff to use 1C",
-        "ru": "Обучение сотрудников работе с 1С",
-        "ua": "Навчання співробітників роботі з 1С",
-        "bg": "Обучение на служителите за работа с 1С"
+        "en": "Training staff",
+        "ru": "Обучение сотрудников",
+        "ua": "Навчання співробітників",
+        "bg": "Обучение на служителите"
       }
     },
     {
@@ -164,20 +164,20 @@
       "id": 17,
       "technologyId": [10, 11, 12, 13],
       "name": {
-        "en": "Transferring data in TXT, XML, and DBF formats using OLE",
-        "ru": "Передача данных в форматах TXT, XML и DBF с использованием OLE",
-        "ua": "Передача даних у форматах TXT, XML та DBF за допомогою OLE",
-        "bg": "Прехвърляне на данни във формати TXT, XML и DBF чрез OLE"
+        "en": "Transferring data",
+        "ru": "Передача данных",
+        "ua": "Передача даних",
+        "bg": "Прехвърляне на данни"
       }
     },
     {
       "id": 18,
       "technologyId": [8],
       "name": {
-        "en": "Integrating cash registers with 1C",
-        "ru": "Интеграция кассовых аппаратов с 1С",
-        "ua": "Інтеграція касових апаратів з 1С",
-        "bg": "Интегриране на касови апарати с 1С"
+        "en": "Integrating cash registers",
+        "ru": "Интеграция кассовых аппаратов",
+        "ua": "Інтеграція касових апаратів",
+        "bg": "Интегриране на касови апарати"
       }
     },
     {
@@ -274,10 +274,10 @@
       "id": 28,
       "technologyId": [8, 14],
       "name": {
-        "en": "Managing a Payroll and HR Management (ZUP) project",
-        "ru": "Руководство проектом «Зарплата и управление персоналом» (ЗУП)",
-        "ua": "Керування проєктом «Зарплата і управління персоналом» (ЗУП)",
-        "bg": "Управление на проект за заплати и управление на персонала (ЗУП)"
+        "en": "Managing a payroll and HR project",
+        "ru": "Руководство проектом по управлению зарплатой и персоналом",
+        "ua": "Керування проєктом із зарплати та управління персоналом",
+        "bg": "Управление на проект за заплати и персонал"
       }
     },
     {
@@ -314,30 +314,30 @@
       "id": 32,
       "technologyId": [4, 15],
       "name": {
-        "en": "Migrating data from version 7.7 using Data Conversion",
-        "ru": "Перенос данных из версии 7.7 с помощью Конвертации данных",
-        "ua": "Перенесення даних з версії 7.7 за допомогою Конвертації даних",
-        "bg": "Мигриране на данни от версия 7.7 чрез Конвертиране на данни"
+        "en": "Migrating data",
+        "ru": "Перенос данных",
+        "ua": "Перенесення даних",
+        "bg": "Мигриране на данни"
       }
     },
     {
       "id": 33,
       "technologyId": [16],
       "name": {
-        "en": "Configuring the IFRS module",
-        "ru": "Настройка модуля МСФО",
-        "ua": "Налаштування модуля МСФЗ",
-        "bg": "Конфигуриране на модула за МСФО"
+        "en": "Configuring reporting",
+        "ru": "Настройка отчетности",
+        "ua": "Налаштування звітності",
+        "bg": "Конфигуриране на отчитането"
       }
     },
     {
       "id": 34,
       "technologyId": [8, 17],
       "name": {
-        "en": "Implementing a unified configuration based on Manufacturing Enterprise Management (UPP)",
-        "ru": "Внедрение единой конфигурации на базе «Управления производственным предприятием» (УПП)",
-        "ua": "Впровадження єдиної конфігурації на базі «Управління виробничим підприємством» (УВП)",
-        "bg": "Внедряване на единна конфигурация на базата на Управление на производствено предприятие (УПП)"
+        "en": "Implementing a unified configuration",
+        "ru": "Внедрение единой конфигурации",
+        "ua": "Впровадження єдиної конфігурації",
+        "bg": "Внедряване на единна конфигурация"
       }
     },
     {
@@ -354,10 +354,10 @@
       "id": 36,
       "technologyId": [8, 18],
       "name": {
-        "en": "Implementing 1C:Document Management",
-        "ru": "Внедрение 1С:Документооборот",
-        "ua": "Впровадження 1С:Документообіг",
-        "bg": "Внедряване на 1С:Документооборот"
+        "en": "Implementing the configuration",
+        "ru": "Внедрение конфигурации",
+        "ua": "Впровадження конфігурації",
+        "bg": "Внедряване на конфигурацията"
       }
     },
     {
@@ -374,10 +374,10 @@
       "id": 38,
       "technologyId": [19],
       "name": {
-        "en": "Coordinating work through Service Desk",
-        "ru": "Координация работы через Service Desk",
-        "ua": "Координація роботи через Service Desk",
-        "bg": "Координиране на работата чрез Service Desk"
+        "en": "Coordinating work",
+        "ru": "Координация работы",
+        "ua": "Координація роботи",
+        "bg": "Координиране на работата"
       }
     },
     {
@@ -394,40 +394,40 @@
       "id": 40,
       "technologyId": [20],
       "name": {
-        "en": "Managing a CRM project",
-        "ru": "Руководство CRM-проектом",
-        "ua": "Керування CRM-проєктом",
-        "bg": "Управление на CRM проект"
+        "en": "Managing a project",
+        "ru": "Руководство проектом",
+        "ua": "Керування проєктом",
+        "bg": "Управление на проект"
       }
     },
     {
       "id": 41,
-      "technologyId": [22],
+      "technologyId": [8],
       "name": {
-        "en": "Configuring data exchange using 1C HTTP services",
-        "ru": "Настройка обмена данными с помощью HTTP-сервисов 1С",
-        "ua": "Налаштування обміну даними за допомогою HTTP-сервісів 1С",
-        "bg": "Конфигуриране на обмен на данни чрез HTTP услугите на 1С"
+        "en": "Configuring data exchange",
+        "ru": "Настройка обмена данными",
+        "ua": "Налаштування обміну даними",
+        "bg": "Конфигуриране на обмен на данни"
       }
     },
     {
       "id": 42,
-      "technologyId": [23, 24],
+      "technologyId": [23, 24, 56],
       "name": {
-        "en": "Developing C# components to exchange JSON messages through RabbitMQ",
-        "ru": "Разработка компонентов C# для обмена JSON-сообщениями через RabbitMQ",
-        "ua": "Розробка компонентів C# для обміну JSON-повідомленнями через RabbitMQ",
-        "bg": "Разработване на C# компоненти за обмен на JSON съобщения чрез RabbitMQ"
+        "en": "Developing components for message exchange",
+        "ru": "Разработка компонентов для обмена сообщениями",
+        "ua": "Розробка компонентів для обміну повідомленнями",
+        "bg": "Разработване на компоненти за обмен на съобщения"
       }
     },
     {
       "id": 43,
       "technologyId": [8, 24],
       "name": {
-        "en": "Integrating the website with 1C through RabbitMQ",
-        "ru": "Интеграция веб-сайта с 1С через RabbitMQ",
-        "ua": "Інтеграція вебсайту з 1С через RabbitMQ",
-        "bg": "Интегриране на уебсайта с 1С чрез RabbitMQ"
+        "en": "Integrating the website",
+        "ru": "Интеграция веб-сайта",
+        "ua": "Інтеграція вебсайту",
+        "bg": "Интегриране на уебсайта"
       }
     },
     {
@@ -454,10 +454,10 @@
       "id": 46,
       "technologyId": [25, 32],
       "name": {
-        "en": "Developing solutions for the Salesforce Commerce platform",
-        "ru": "Разработка решений для платформы Salesforce Commerce",
-        "ua": "Розробка рішень для платформи Salesforce Commerce",
-        "bg": "Разработване на решения за платформата Salesforce Commerce"
+        "en": "Developing e-commerce solutions",
+        "ru": "Разработка решений для электронной коммерции",
+        "ua": "Розробка рішень для електронної комерції",
+        "bg": "Разработване на решения за електронна търговия"
       }
     },
     {
@@ -492,22 +492,22 @@
     },
     {
       "id": 50,
-      "technologyId": [26, 33],
+      "technologyId": [26, 29],
       "name": {
-        "en": "Developing Vue.js components",
-        "ru": "Разработка компонентов Vue.js",
-        "ua": "Розробка компонентів Vue.js",
-        "bg": "Разработване на Vue.js компоненти"
+        "en": "Developing frontend components",
+        "ru": "Разработка frontend-компонентов",
+        "ua": "Розробка frontend-компонентів",
+        "bg": "Разработване на frontend компоненти"
       }
     },
     {
       "id": 51,
       "technologyId": [21],
       "name": {
-        "en": "Tracking work progress using Jira",
-        "ru": "Отслеживание хода работ с помощью Jira",
-        "ua": "Відстеження ходу робіт за допомогою Jira",
-        "bg": "Проследяване на напредъка по работата чрез Jira"
+        "en": "Tracking work progress",
+        "ru": "Отслеживание хода работ",
+        "ua": "Відстеження ходу робіт",
+        "bg": "Проследяване на напредъка по работата"
       }
     },
     {
@@ -554,60 +554,60 @@
       "id": 56,
       "technologyId": [27, 26, 28, 36, 39, 40],
       "name": {
-        "en": "Developing the Hireterra backend using Node.js, Express, and PostgreSQL",
-        "ru": "Разработка backend Hireterra с использованием Node.js, Express и PostgreSQL",
-        "ua": "Розробка backend Hireterra з використанням Node.js, Express і PostgreSQL",
-        "bg": "Разработване на backend частта на Hireterra с Node.js, Express и PostgreSQL"
+        "en": "Developing the Hireterra backend",
+        "ru": "Разработка backend Hireterra",
+        "ua": "Розробка backend Hireterra",
+        "bg": "Разработване на backend частта на Hireterra"
       }
     },
     {
       "id": 57,
       "technologyId": [27, 26, 29, 37, 30, 31],
       "name": {
-        "en": "Contributing to the React and Redux frontend",
-        "ru": "Участие в разработке frontend на React и Redux",
-        "ua": "Участь у розробці frontend на React і Redux",
-        "bg": "Участие в разработката на frontend с React и Redux"
+        "en": "Contributing to frontend development",
+        "ru": "Участие в разработке frontend",
+        "ua": "Участь у розробці frontend",
+        "bg": "Участие в разработката на frontend"
       }
     },
     {
       "id": 58,
-      "technologyId": [38],
+      "technologyId": [38, 52, 53, 54],
       "name": {
-        "en": "Managing AWS services",
-        "ru": "Управление сервисами AWS",
-        "ua": "Керування сервісами AWS",
-        "bg": "Управление на услуги на AWS"
+        "en": "Managing cloud services",
+        "ru": "Управление облачными сервисами",
+        "ua": "Керування хмарними сервісами",
+        "bg": "Управление на облачни услуги"
       }
     },
     {
       "id": 59,
       "technologyId": [],
       "name": {
-        "en": "Integrating Stripe payments",
-        "ru": "Интеграция платежей Stripe",
-        "ua": "Інтеграція платежів Stripe",
-        "bg": "Интегриране на плащания чрез Stripe"
+        "en": "Developing functionality for visualizing business processes",
+        "ru": "Разработка функциональности для визуализации бизнес-процессов",
+        "ua": "Розробка функціональності для візуалізації бізнес-процесів",
+        "bg": "Разработване на функционалност за визуализация на бизнес процеси"
       }
     },
     {
       "id": 60,
-      "technologyId": [],
+      "technologyId": [1],
       "name": {
-        "en": "Implementing real-time features with WebSockets",
-        "ru": "Реализация функций реального времени с помощью WebSockets",
-        "ua": "Реалізація функцій реального часу за допомогою WebSockets",
-        "bg": "Реализиране на функционалности в реално време с WebSockets"
+        "en": "Implementing real-time features",
+        "ru": "Реализация функций реального времени",
+        "ua": "Реалізація функцій реального часу",
+        "bg": "Реализиране на функционалности в реално време"
       }
     },
     {
       "id": 61,
-      "technologyId": [38],
+      "technologyId": [38, 52, 53, 54],
       "name": {
-        "en": "Evaluating AWS services to identify performance improvements",
-        "ru": "Оценка сервисов AWS для выявления возможностей повышения производительности",
-        "ua": "Оцінка сервісів AWS для виявлення можливостей підвищення продуктивності",
-        "bg": "Оценяване на услугите на AWS за установяване на възможности за подобряване на производителността"
+        "en": "Evaluating cloud services to identify performance improvements",
+        "ru": "Оценка облачных сервисов для выявления возможностей повышения производительности",
+        "ua": "Оцінка хмарних сервісів для виявлення можливостей підвищення продуктивності",
+        "bg": "Оценяване на облачните услуги за установяване на възможности за подобряване на производителността"
       }
     },
     {
@@ -624,10 +624,10 @@
       "id": 63,
       "technologyId": [23, 41],
       "name": {
-        "en": "Developing bots on .NET",
-        "ru": "Разработка ботов на .NET",
-        "ua": "Розробка ботів на .NET",
-        "bg": "Разработване на ботове с .NET"
+        "en": "Developing bots",
+        "ru": "Разработка ботов",
+        "ua": "Розробка ботів",
+        "bg": "Разработване на ботове"
       }
     },
     {
@@ -674,10 +674,10 @@
       "id": 68,
       "technologyId": [41],
       "name": {
-        "en": "Developing applications using .NET",
-        "ru": "Разработка приложений с использованием .NET",
-        "ua": "Розробка застосунків з використанням .NET",
-        "bg": "Разработване на приложения с .NET"
+        "en": "Developing applications",
+        "ru": "Разработка приложений",
+        "ua": "Розробка застосунків",
+        "bg": "Разработване на приложения"
       }
     },
     {
@@ -692,72 +692,72 @@
     },
     {
       "id": 70,
-      "technologyId": [5],
+      "technologyId": [28, 35],
       "name": {
-        "en": "Supporting users of 1C:Enterprise 8.1",
-        "ru": "Поддержка пользователей 1С:Предприятия 8.1",
-        "ua": "Підтримка користувачів 1С:Підприємства 8.1",
-        "bg": "Поддръжка на потребителите на 1С:Предприятие 8.1"
+        "en": "Developing systems",
+        "ru": "Разработка систем",
+        "ua": "Розробка систем",
+        "bg": "Разработване на системи"
       }
     },
     {
       "id": 71,
-      "technologyId": [4],
+      "technologyId": [8],
       "name": {
-        "en": "Administering 1C solutions for version 7.7",
-        "ru": "Администрирование решений 1С для версии 7.7",
-        "ua": "Адміністрування рішень 1С для версії 7.7",
-        "bg": "Администриране на решения на 1С за версия 7.7"
+        "en": "Administering solutions",
+        "ru": "Администрирование решений",
+        "ua": "Адміністрування рішень",
+        "bg": "Администриране на решения"
       }
     },
     {
       "id": 72,
-      "technologyId": [5],
+      "technologyId": [],
       "name": {
-        "en": "Developing 1C solutions for version 8.1",
-        "ru": "Разработка решений 1С для версии 8.1",
-        "ua": "Розробка рішень 1С для версії 8.1",
-        "bg": "Разработване на решения на 1С за версия 8.1"
+        "en": "Collaborating with backend developers",
+        "ru": "Сотрудничество с backend-разработчиками",
+        "ua": "Співпраця з backend-розробниками",
+        "bg": "Сътрудничество с backend разработчици"
       }
     },
     {
       "id": 73,
-      "technologyId": [5],
+      "technologyId": [],
       "name": {
-        "en": "Administering 1C solutions for version 8.1",
-        "ru": "Администрирование решений 1С для версии 8.1",
-        "ua": "Адміністрування рішень 1С для версії 8.1",
-        "bg": "Администриране на решения на 1С за версия 8.1"
+        "en": "Optimizing vehicle loading",
+        "ru": "Оптимизация загрузки транспорта",
+        "ua": "Оптимізація завантаження транспорту",
+        "bg": "Оптимизиране на натоварването на превозните средства"
       }
     },
     {
       "id": 74,
       "technologyId": [8],
       "name": {
-        "en": "Administering 1C solutions",
-        "ru": "Администрирование решений 1С",
-        "ua": "Адміністрування рішень 1С",
-        "bg": "Администриране на решения на 1С"
+        "en": "Developing the Transport Management subsystem",
+        "ru": "Разработка подсистемы управления транспортом",
+        "ua": "Розробка підсистеми управління транспортом",
+        "bg": "Разработване на подсистемата за управление на транспорта"
       }
     },
     {
       "id": 75,
-      "technologyId": [9],
+      "technologyId": [39],
       "name": {
-        "en": "Administering Microsoft SQL Server",
-        "ru": "Администрирование Microsoft SQL Server",
-        "ua": "Адміністрування Microsoft SQL Server",
-        "bg": "Администриране на Microsoft SQL Server"
+        "en": "Administering database servers",
+        "ru": "Администрирование серверов баз данных",
+        "ua": "Адміністрування серверів баз даних",
+        "bg": "Администриране на сървъри на бази данни"
       }
     },
     {
       "id": 76,
-      "technologyId": [39],
+      "technologyId": [8],
       "name": {
-        "en": "Administering PostgreSQL Server",
-        "ru": "Администрирование сервера PostgreSQL",
-        "ua": "Адміністрування сервера PostgreSQL",
-        "bg": "Администриране на сървър PostgreSQL"
+        "en": "Developing the Transport Logistics subsystem",
+        "ru": "Разработка подсистемы транспортной логистики",
+        "ua": "Розробка підсистеми транспортної логістики",
+        "bg": "Разработване на подсистемата за транспортна логистика"
       }
     },
     {
@@ -784,10 +784,10 @@
       "id": 79,
       "technologyId": [8, 17],
       "name": {
-        "en": "Customizing a unified configuration based on Manufacturing Enterprise Management (UPP)",
-        "ru": "Доработка единой конфигурации на базе «Управления производственным предприятием» (УПП)",
-        "ua": "Доопрацювання єдиної конфігурації на базі «Управління виробничим підприємством» (УВП)",
-        "bg": "Адаптиране на единна конфигурация на базата на Управление на производствено предприятие (УПП)"
+        "en": "Customizing a unified configuration",
+        "ru": "Доработка единой конфигурации",
+        "ua": "Доопрацювання єдиної конфігурації",
+        "bg": "Адаптиране на единна конфигурация"
       }
     },
     {
@@ -798,96 +798,6 @@
         "ru": "Поддержка распределенной информационной системы",
         "ua": "Підтримка розподіленої інформаційної системи",
         "bg": "Поддръжка на разпределена информационна система"
-      }
-    },
-    {
-      "id": 81,
-      "technologyId": [8],
-      "name": {
-        "en": "Developing the Transport Logistics subsystem",
-        "ru": "Разработка подсистемы транспортной логистики",
-        "ua": "Розробка підсистеми транспортної логістики",
-        "bg": "Разработване на подсистемата за транспортна логистика"
-      }
-    },
-    {
-      "id": 82,
-      "technologyId": [8],
-      "name": {
-        "en": "Developing the Transport Management subsystem",
-        "ru": "Разработка подсистемы управления транспортом",
-        "ua": "Розробка підсистеми управління транспортом",
-        "bg": "Разработване на подсистемата за управление на транспорта"
-      }
-    },
-    {
-      "id": 83,
-      "technologyId": [8],
-      "name": {
-        "en": "Configuring data exchange",
-        "ru": "Настройка обмена данными",
-        "ua": "Налаштування обміну даними",
-        "bg": "Конфигуриране на обмена на данни"
-      }
-    },
-    {
-      "id": 84,
-      "technologyId": [],
-      "name": {
-        "en": "Optimizing vehicle loading",
-        "ru": "Оптимизация загрузки транспорта",
-        "ua": "Оптимізація завантаження транспорту",
-        "bg": "Оптимизиране на натоварването на превозните средства"
-      }
-    },
-    {
-      "id": 85,
-      "technologyId": [],
-      "name": {
-        "en": "Collaborating with backend developers",
-        "ru": "Сотрудничество с backend-разработчиками",
-        "ua": "Співпраця з backend-розробниками",
-        "bg": "Сътрудничество с backend разработчици"
-      }
-    },
-    {
-      "id": 86,
-      "technologyId": [26, 34],
-      "name": {
-        "en": "Developing Ext JS components",
-        "ru": "Разработка компонентов Ext JS",
-        "ua": "Розробка компонентів Ext JS",
-        "bg": "Разработване на Ext JS компоненти"
-      }
-    },
-    {
-      "id": 87,
-      "technologyId": [28, 35],
-      "name": {
-        "en": "Developing UnityBase systems",
-        "ru": "Разработка систем UnityBase",
-        "ua": "Розробка систем UnityBase",
-        "bg": "Разработване на системи UnityBase"
-      }
-    },
-    {
-      "id": 88,
-      "technologyId": [],
-      "name": {
-        "en": "Developing functionality for visualizing business processes",
-        "ru": "Разработка функциональности для визуализации бизнес-процессов",
-        "ua": "Розробка функціональності для візуалізації бізнес-процесів",
-        "bg": "Разработване на функционалност за визуализация на бизнес процеси"
-      }
-    },
-    {
-      "id": 89,
-      "technologyId": [],
-      "name": {
-        "en": "Implementing enterprise processes",
-        "ru": "Внедрение процессов предприятия",
-        "ua": "Впровадження процесів підприємства",
-        "bg": "Внедряване на процеси в предприятието"
       }
     }
   ],

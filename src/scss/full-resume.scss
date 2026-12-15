@@ -1,0 +1,218 @@
+.full-resume-page {
+    --full-resume-ink: #202b38;
+    --full-resume-muted: #566474;
+    --full-resume-rule: #cbd3dc;
+    --full-resume-accent: #1d496b;
+    margin: 0;
+    background: #f1f3f5;
+    color: var(--full-resume-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+}
+
+.full-resume-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    width: min(210mm, 100%);
+    margin: 0 auto;
+    padding: 10px 16mm;
+    background: #ffffff;
+}
+
+.full-resume-toolbar .home-link {
+    margin-right: auto;
+}
+
+.full-resume-print-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 3px;
+    padding: 9px 14px;
+    background: var(--full-resume-accent);
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.full-resume-sheet {
+    box-sizing: border-box;
+    width: min(210mm, 100%);
+    min-height: 297mm;
+    margin: 18px auto;
+    padding: 16mm;
+    background: #ffffff;
+    box-shadow: 0 2px 18px rgb(0 0 0 / 12%);
+}
+
+.full-resume-header {
+    border-bottom: 1px solid var(--full-resume-rule);
+    padding-bottom: 4mm;
+}
+
+.full-resume-header h1 {
+    margin: 0;
+    color: var(--full-resume-ink);
+    font-size: 25pt;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.full-resume-target {
+    margin: 1.5mm 0 0;
+    color: var(--full-resume-accent);
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.full-resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 5mm;
+    margin-top: 2mm;
+    color: var(--full-resume-muted);
+    font-size: 9pt;
+    font-style: normal;
+}
+
+.full-resume-contact a,
+.full-resume-employer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.full-resume-section {
+    margin-top: 5mm;
+}
+
+.full-resume-section h2 {
+    margin: 0 0 2mm;
+    border-bottom: 1px solid var(--full-resume-rule);
+    padding-bottom: 1mm;
+    color: var(--full-resume-accent);
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.full-resume-profile {
+    margin: 0;
+}
+
+.full-resume-experience-item,
+.full-resume-education-item {
+    margin-bottom: 3.5mm;
+    break-inside: avoid-page;
+}
+
+.full-resume-role-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1mm 4mm;
+}
+
+.full-resume-role-heading h3,
+.full-resume-education-item h3 {
+    margin: 0;
+    font-size: 10pt;
+    font-weight: 700;
+}
+
+.full-resume-dates {
+    color: var(--full-resume-muted);
+    font-size: 9pt;
+    white-space: nowrap;
+}
+
+.full-resume-employer {
+    margin: 0.5mm 0 1mm;
+    color: var(--full-resume-muted);
+    font-weight: 700;
+}
+
+.full-resume-experience-item ul {
+    margin: 0;
+    padding-left: 5mm;
+}
+
+.full-resume-experience-item li {
+    margin-bottom: 0.5mm;
+}
+
+.full-resume-skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1mm 8mm;
+    margin: 0;
+    padding-left: 5mm;
+}
+
+.full-resume-education-item p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1mm 4mm;
+    margin: 0.5mm 0 0;
+}
+
+@media (max-width: 700px) {
+    .full-resume-toolbar {
+        padding: 10px 6mm;
+    }
+
+    .full-resume-sheet {
+        margin: 0 auto;
+        padding: 9mm 6mm;
+    }
+
+    .full-resume-header h1 {
+        font-size: 22pt;
+    }
+
+    .full-resume-skill-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    .full-resume-page {
+        margin: 0;
+        background: #ffffff;
+        color: #000000;
+        font-size: 9.5pt;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .full-resume-toolbar {
+        display: none;
+    }
+
+    .full-resume-sheet {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .full-resume-section h2 {
+        break-after: avoid-page;
+    }
+}

@@ -1,5 +1,6 @@
 import '../scss/styles.scss'
 import '../scss/print-resume.scss'
+import '../scss/full-resume.scss'
 import './data-editor.js'
 
 if (document.body.classList.contains('dataset-editor-page')) {

@@ -7,6 +7,7 @@ import templateData from '../src/templateData.js'
 import { languages } from '../src/js/common.js'
 import portfolioDataset from '../src/dataset/portfolio.json' with { type: 'json' }
 import printResumeDataset from '../src/dataset/print-resume.json' with { type: 'json' }
+import fullResumeDataset from '../src/dataset/full-resume.json' with { type: 'json' }
 
 const readDataFile = async name =>
   JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url))).data
@@ -22,12 +23,43 @@ test('previously removed warehouse efficiency outcome is retained', () => {
   assert.ok(outcomes.some(record => record.name.en === 'increasing efficiency by 50%'))
 })
 
-test('experience positions, organizations and optional links render in both pages in each language', async () => {
+test('full resume contains every experience and responsibility in reverse chronological order', () => {
+  assert.deepEqual(
+    fullResumeDataset.experience.map(item => item.experienceId),
+    originalExperience.map(item => item.id).reverse()
+  )
+
+  const selectedById = new Map(fullResumeDataset.experience.map(item => [item.experienceId, item]))
+  for (const item of originalExperience) {
+    assert.deepEqual(
+      selectedById.get(item.id).responsibility.map(responsibility => responsibility.responsibilityId),
+      item.responsibilityId
+    )
+  }
+})
+
+test('frontend responsibility defaults to React while datasets retain Vue and Ext', () => {
+  const responsibility = responsibilities.find(record => record.id === 50)
+  assert.equal(responsibility.name.en, 'Developing frontend components')
+  assert.deepEqual(responsibility.technologyId, [26, 29])
+
+  for (const dataset of [portfolioDataset, printResumeDataset, fullResumeDataset]) {
+    const selected = new Map(dataset.experience.flatMap(item => item.responsibility)
+      .map(item => [item.responsibilityId, item.technologyId]))
+    assert.deepEqual(selected.get(50), [26, 33, 34])
+  }
+})
+
+test('experience positions, organizations and optional links render in every dataset and language', async () => {
   for (const language of Object.keys(languages)) {
-    for (const page of ['portfolio', 'print-resume']) {
+    for (const page of ['portfolio', 'print-resume', 'full-resume']) {
       const data = templateData(language, page)
       const html = await ejs.renderFile(path.resolve('src', 'templates', `${page}.ejs`), data)
-      const dataset = page === 'portfolio' ? portfolioDataset : printResumeDataset
+      const dataset = {
+        portfolio: portfolioDataset,
+        'print-resume': printResumeDataset,
+        'full-resume': fullResumeDataset
+      }[page]
       assert.equal(data.experience.length, dataset.experience.length)
       for (const item of data.experience) {
         const source = originalExperience.find(record => record.id === item.id)
@@ -68,6 +100,13 @@ test('experience positions, organizations and optional links render in both page
           const escapedPattern = escapedName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
           assert.match(html, new RegExp(`\\n\\s+${escapedPattern}\\s*\\n`), `${page} ${language}: ${name}`)
         }
+      }
+      for (const item of data.experience.filter(record => !record.endDate)) {
+        assert.equal(Object.hasOwn(originalExperience.find(record => record.id === item.id), 'ongoing'), false)
+        const startDate = page === 'portfolio'
+          ? data.formatDate(item.startDate)
+          : item.startDate.slice(0, 4)
+        assert.ok(html.includes(`${startDate} - ${data.text.present}`), `${page} ${language}: ongoing date`)
       }
     }
   }

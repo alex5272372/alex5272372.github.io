@@ -68,7 +68,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
               <%= item.organization.name %>
               <% } %>
               <span class="resume-dates">
-                <%= item.startDate.slice(0, 4) %> - <%= item.ongoing ? text.present : item.endDate.slice(0, 4) %>
+                <%= item.startDate.slice(0, 4) %> - <%= item.endDate ? item.endDate.slice(0, 4) : text.present %>
               </span>
             </p>
             <% if (item.responsibility.length) { %>

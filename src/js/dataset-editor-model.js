@@ -118,7 +118,8 @@ export const datasetSectionDefinitions = {
 
 export const datasetTemplateOptions = [
   { value: 'portfolio', label: 'Portfolio (portfolio.ejs)' },
-  { value: 'print-resume', label: 'Print resume (print-resume.ejs)' }
+  { value: 'print-resume', label: 'Print resume (print-resume.ejs)' },
+  { value: 'full-resume', label: 'Full resume (full-resume.ejs)' }
 ]
 
 const validateIds = (values, validValues, label) => {
