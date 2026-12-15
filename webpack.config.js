@@ -2,9 +2,11 @@ import path from 'node:path'
 import autoprefixer from 'autoprefixer'
 import ejs from 'ejs'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
-import templateData from './src/templateData.js'
+import templateData, { datasets } from './src/templateData.js'
 import { languages } from './src/js/common.js'
 import { pagePath } from './src/translations.js'
+
+const localizedPages = Object.keys(languages)
 
 export default {
   mode: 'development',
@@ -18,18 +20,29 @@ export default {
     port: 8080,
     hot: true
   },
-  plugins: Object.keys(languages).flatMap(language =>
-    ['index', 'portfolio', 'print-resume'].map(page => new HtmlWebpackPlugin({
-      filename: pagePath(page, language),
-      template: `./src/${page === 'index' ? 'index' : `templates/${page}`}.ejs?language=${language}&dataset=${page === 'print-resume' ? 'print-resume' : 'portfolio'}`
-    }))
-  ).concat(new HtmlWebpackPlugin({
-    filename: 'data-editor.html',
-    template: './src/templates/data-editor.ejs?language=en&dataset=portfolio'
-  }), new HtmlWebpackPlugin({
-    filename: 'dataset-editor.html',
-    template: './src/templates/dataset-editor.ejs?language=en&dataset=portfolio'
-  })),
+  plugins: [
+    ...localizedPages.map(language => new HtmlWebpackPlugin({
+      filename: pagePath('index', language),
+      template: `./src/index.ejs?${new URLSearchParams({ language, dataset: 'portfolio' })}`
+    })),
+    ...Object.entries(datasets).flatMap(([datasetName, dataset]) =>
+      localizedPages.map(language => new HtmlWebpackPlugin({
+        filename: pagePath(datasetName, language),
+        template: `./src/templates/${dataset.template}.ejs?${new URLSearchParams({
+          language,
+          dataset: datasetName
+        })}`
+      }))
+    ),
+    new HtmlWebpackPlugin({
+      filename: 'data-editor.html',
+      template: './src/templates/data-editor.ejs?language=en&dataset=portfolio'
+    }),
+    new HtmlWebpackPlugin({
+      filename: 'dataset-editor.html',
+      template: './src/templates/dataset-editor.ejs?language=en&dataset=portfolio'
+    })
+  ],
   module: {
     rules: [
       {

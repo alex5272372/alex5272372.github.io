@@ -23,6 +23,26 @@ test('dataset references are validated and preserve their order', () => {
     ],
     language: [{ code: 'ua', level: 'fluent' }]
   })
+
+  test('experience datasets inherit responsibility and technology defaults', () => {
+    const defaults = {
+      experience: [{
+        id: 23,
+        responsibilityId: [68],
+        technologyId: [41]
+      }]
+    }
+    assert.deepEqual(resolveDataset(
+      { experience: [{ experienceId: 23 }] },
+      defaults
+    ), {
+      experience: [{
+        id: 23,
+        responsibilityId: [68],
+        technologyId: [41]
+      }]
+    })
+  })
   assert.throws(() => resolveDataset({ ...dataset, experience: [{ experienceId: 3 }] }, sources), /Unknown identifier/)
   assert.throws(() => resolveDataset({
     ...dataset,

@@ -25,6 +25,18 @@ test('dataset sections match data file names', async () => {
       if (field.type === 'reference') {
         assert.equal(typeof field.reference, 'string', `${file} reference field source`)
         assert.ok(dataFiles.has(`${field.reference}.json`), `${file} unknown reference source: ${field.reference}`)
+        if (Object.hasOwn(field, 'multiple')) {
+          assert.equal(typeof field.multiple, 'boolean', `${file} reference multiplicity`)
+        }
+        const referenceIds = new Set((await readDataFile(field.reference)).map(record => record.id))
+        for (const record of data) {
+          if (!Object.hasOwn(record, field.name)) continue
+          const values = field.multiple ? record[field.name] : [record[field.name]]
+          assert.ok(Array.isArray(values), `${file} ${field.name} must be an array`)
+          for (const id of values) {
+            assert.ok(referenceIds.has(id), `${file} ${field.name} has unknown ID ${id}`)
+          }
+        }
       }
       assert.ok(!fieldNames.has(field.name), `${file} duplicate field: ${field.name}`)
       fieldNames.add(field.name)

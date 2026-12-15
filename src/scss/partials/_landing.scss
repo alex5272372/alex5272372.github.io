@@ -46,6 +46,15 @@
     outline-offset: 4px;
 }
 
+.landing-card-resume {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.landing-card-resume:hover {
+    box-shadow: 0 1rem 2.5rem rgba(19, 62, 55, .16);
+    transform: translateY(-4px);
+}
+
 .landing-image {
     display: block;
     width: 100%;
@@ -68,6 +77,18 @@
 
 .landing-card p {
     margin-bottom: 1rem;
+}
+
+.landing-dataset-picker {
+    display: grid;
+    gap: .4rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.landing-dataset-picker label {
+    color: #343a40;
+    font-weight: 700;
 }
 
 .landing-action {

@@ -45,6 +45,18 @@ const initTypedText = () => {
   type()
 }
 
+const initResumeDatasetPicker = () => {
+  const select = document.querySelector('#resume-dataset-select')
+  const link = document.querySelector('#resume-dataset-link')
+  if (!select || !link) return
+
+  const updateLink = () => {
+    if (select.value) link.href = select.value
+  }
+  select.addEventListener('change', updateLink)
+  updateLink()
+}
+
 const main = () => {
   const scrollToBottom = document.querySelector('.scroll-to-bottom')
   const backToTop = document.querySelector('.back-to-top')
@@ -71,6 +83,7 @@ const main = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   })
 
+  initResumeDatasetPicker()
   initTypedText()
 }
 

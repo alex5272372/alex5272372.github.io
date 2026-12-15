@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import projects from './data/project.json' with { type: 'json' }
 import education from './data/education.json' with { type: 'json' }
 import experience from './data/experience.json' with { type: 'json' }
@@ -13,8 +14,7 @@ import technologies from './data/technology.json' with { type: 'json' }
 import training from './data/training.json' with { type: 'json' }
 import interests from './data/interest.json' with { type: 'json' }
 import qualifications from './data/qualification.json' with { type: 'json' }
-import portfolio from './dataset/portfolio.json' with { type: 'json' }
-import printResume from './dataset/print-resume.json' with { type: 'json' }
+import { datasetTemplateOptions } from './js/dataset-editor-model.js'
 import { langLevel, languages } from './js/common.js'
 import { messages, pagePath } from './translations.js'
 
@@ -24,7 +24,45 @@ const collections = {
   personalInfo: personalInfo.data, certification: certifications.data, training: training.data,
   interest: interests.data, qualification: qualifications.data
 }
-const datasets = { portfolio, 'print-resume': printResume }
+const datasetDirectory = new URL('./dataset/', import.meta.url)
+const datasetTemplateNames = new Set(datasetTemplateOptions.map(option => option.value))
+const reservedPageNames = new Set(['index', 'data-editor', 'dataset-editor'])
+
+export const datasets = Object.fromEntries(
+  readdirSync(datasetDirectory)
+    .filter(file => file.endsWith('.json'))
+    .sort()
+    .map(file => {
+      const name = file.slice(0, -'.json'.length)
+      if (reservedPageNames.has(name)) {
+        throw new Error(`Dataset file name conflicts with a generated page: ${name}.`)
+      }
+
+      const dataset = JSON.parse(readFileSync(new URL(file, datasetDirectory), 'utf8'))
+      if (!dataset || typeof dataset !== 'object' || Array.isArray(dataset)) {
+        throw new Error(`Dataset ${name} must be a JSON object.`)
+      }
+      if (!datasetTemplateNames.has(dataset.template)) {
+        throw new Error(`Dataset ${name} has an unknown template: ${dataset.template}.`)
+      }
+      return [name, dataset]
+    })
+)
+
+const generatedPagePaths = new Set([
+  ...Object.keys(languages).map(language => pagePath('index', language)),
+  'data-editor.html',
+  'dataset-editor.html'
+])
+for (const name of Object.keys(datasets)) {
+  for (const language of Object.keys(languages)) {
+    const outputPath = pagePath(name, language)
+    if (generatedPagePaths.has(outputPath)) {
+      throw new Error(`Dataset ${name} conflicts with another generated page: ${outputPath}.`)
+    }
+    generatedPagePaths.add(outputPath)
+  }
+}
 
 export function resolveDataset(dataset, sources) {
   for (const section of Object.keys(dataset)) {
@@ -103,6 +141,13 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
   if (!Object.hasOwn(languages, language)) throw new Error(`Unsupported language: ${language}`)
   if (!Object.hasOwn(datasets, datasetName)) throw new Error(`Unknown dataset: ${datasetName}`)
 
+  const datasetOptions = Object.entries(datasets).map(([id, dataset]) => ({
+    id,
+    name: typeof dataset.name === 'string' && dataset.name.trim() ? dataset.name : id,
+    template: dataset.template,
+    path: pagePath(id, language)
+  }))
+
   const selected = resolveDataset(datasets[datasetName], {
     ...collections,
     language: Object.entries(languages).map(([code, locale]) => ({ code, name: locale.name })),
@@ -152,7 +197,7 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
   } = localize(selected, language)
 
   return {
-    language, languageInfo: languages, text: messages[language], pagePath, formatDate,
+    language, languageInfo: languages, text: messages[language], pagePath, formatDate, datasetOptions,
     ...remaining, projects: project, skills: skill, recommendations: recommendation,
     certifications: certification, languages: selectedLanguages, interests: interest,
     qualifications: qualification

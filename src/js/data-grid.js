@@ -4,8 +4,98 @@ import {
   validateReferenceField
 } from './reference-dropdown.js'
 import { languages } from './common.js'
+import responsibilities from '../data/responsibility.json' with { type: 'json' }
+import technologies from '../data/technology.json' with { type: 'json' }
+import { attachDataListActions, updateDataListOrderButtons } from './data-list.js'
 
 const supportedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'enum', 'reference', 'multilingual'])
+const multipleReferenceData = {
+  responsibility: responsibilities.data,
+  technology: technologies.data
+}
+
+const cloneTemplate = id => {
+  const template = document.querySelector(`#${id}`)
+  if (!template) throw new Error(`The ${id} template is missing.`)
+  return template.content.firstElementChild.cloneNode(true)
+}
+
+const multipleReferencesFor = field => {
+  if (!Object.hasOwn(multipleReferenceData, field.reference)) {
+    throw new Error(`No multiple reference data configured for: ${field.reference}`)
+  }
+  return multipleReferenceData[field.reference]
+}
+
+const recordLabel = record => {
+  const name = typeof record.name === 'string'
+    ? record.name
+    : record.name?.en ?? Object.values(record.name ?? {}).find(value => typeof value === 'string') ?? ''
+  return `${name} (${record.id})`
+}
+
+const createReferenceRow = (field, recordIndex, value, referenceIndex) => {
+  const row = cloneTemplate('data-list-row-template')
+  row.dataset.rowType = 'reference'
+  const select = row.querySelector('select')
+  select.setAttribute(
+    'aria-label',
+    `Record ${recordIndex + 1}, ${field.label} reference ${referenceIndex + 1}`
+  )
+
+  const placeholder = document.createElement('option')
+  placeholder.value = ''
+  placeholder.textContent = 'Select...'
+  select.append(placeholder)
+
+  for (const record of multipleReferencesFor(field)) {
+    const option = document.createElement('option')
+    option.value = String(record.id)
+    option.textContent = recordLabel(record)
+    select.append(option)
+  }
+  select.value = value === undefined || value === null ? '' : String(value)
+  select.dataset.referenceValue = ''
+  return row
+}
+
+const createReferenceListEditor = (value, present, recordIndex, field) => {
+  if (present && !Array.isArray(value)) {
+    throw new Error(`Record ${recordIndex + 1}, ${field.name}: expected an array of references.`)
+  }
+
+  const editor = document.createElement('div')
+  const listWrapper = cloneTemplate('data-list-template')
+  const list = listWrapper.querySelector('[data-list]')
+  list.dataset.list = 'reference-values'
+
+  for (const [index, id] of (present ? value : []).entries()) {
+    list.append(createReferenceRow(field, recordIndex, id, index))
+  }
+
+  const addButton = listWrapper.querySelector('[data-list-add]')
+  addButton.dataset.action = 'add-reference'
+  addButton.setAttribute('aria-label', `Add ${field.label.toLowerCase()}`)
+  updateDataListOrderButtons(list)
+  editor.append(listWrapper)
+  return editor
+}
+
+const readMultipleReferences = (editor, recordIndex, fieldName) => {
+  const references = multipleReferenceData[editor.dataset.reference]
+  const selectedIds = new Set()
+  return Array.from(editor.querySelectorAll('[data-reference-value]'), select => {
+    const reference = references.find(record => String(record.id) === select.value)
+    if (!reference) {
+      throw new Error(`Record ${recordIndex + 1}, ${fieldName}: select a valid reference.`)
+    }
+    if (selectedIds.has(reference.id)) {
+      throw new Error(`Record ${recordIndex + 1}, ${fieldName}: duplicate reference ID ${reference.id}.`)
+    }
+    selectedIds.add(reference.id)
+    return reference.id
+  })
+}
 
 const blankValue = value => {
   if (typeof value === 'string') return ''
@@ -54,11 +144,17 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
   const editorFor = (value, present, recordIndex, field) => {
     const type = field.type
     const multilingual = type === 'multilingual'
-    const editor = multilingual
-      ? createMultilingualEditor(value, recordIndex, field)
-      : document.createElement(
+    const multipleReference = type === 'reference' && field.multiple === true
+    let editor
+    if (multilingual) {
+      editor = createMultilingualEditor(value, recordIndex, field)
+    } else if (multipleReference) {
+      editor = createReferenceListEditor(value, present, recordIndex, field)
+    } else {
+      editor = document.createElement(
         type === 'boolean' || type === 'enum' || type === 'reference' ? 'select' : 'input'
       )
+    }
 
     if (type === 'text' || type === 'date' || type === 'number') {
       editor.type = type === 'number' ? 'number' : type === 'date' ? 'date' : 'text'
@@ -85,7 +181,7 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
         option.textContent = optionValue
         editor.append(option)
       }
-    } else if (type === 'reference') {
+    } else if (type === 'reference' && !multipleReference) {
       configureReferenceDropdown(editor, field)
     }
 
@@ -94,22 +190,37 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     editor.dataset.type = multilingual ? 'multilingual' : type
     editor.dataset.present = String(present)
     editor.style.width = `${field.width}rem`
-    if (type === 'reference') editor.dataset.reference = field.reference
+    if (type === 'reference') {
+      editor.dataset.reference = field.reference
+      editor.dataset.multiple = String(multipleReference)
+    }
     if (field.name === 'id') editor.readOnly = true
     if (!multilingual) {
       editor.setAttribute('aria-label', `Record ${recordIndex + 1}, ${field.label}`)
-      editor.value = present && value !== null
-        ? String(value)
-        : type === 'boolean' ? 'false' : ''
+      if (multipleReference) editor.setAttribute('role', 'group')
+      if (!multipleReference) {
+        editor.value = present && value !== null
+          ? String(value)
+          : type === 'boolean' ? 'false' : ''
+      }
     }
 
-    const markDirty = () => {
+    const markDirty = target => {
       editor.dataset.dirty = 'true'
+      if (target && target !== editor) target.dataset.dirty = 'true'
       onChange()
       setStatus('Unsaved changes.')
     }
-    editor.addEventListener('input', markDirty)
-    editor.addEventListener('change', markDirty)
+    editor.addEventListener('input', event => markDirty(event.target))
+    editor.addEventListener('change', event => markDirty(event.target))
+
+    if (multipleReference) {
+      attachDataListActions(
+        editor,
+        (button, list) => createReferenceRow(field, recordIndex, undefined, list.children.length),
+        markDirty
+      )
+    }
 
     return editor
   }
@@ -135,7 +246,10 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
         continue
       }
       if (editor.dataset.type === 'reference') {
-        entries.push([field, readReferenceDropdown(editor, recordIndex, field)])
+        const references = editor.dataset.multiple === 'true'
+          ? readMultipleReferences(editor, recordIndex, field)
+          : readReferenceDropdown(editor, recordIndex, field)
+        entries.push([field, references])
         continue
       }
       if (editor.dataset.type === 'number') {
@@ -250,7 +364,11 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
         throw new Error('Each field must have a name, label, and supported type.')
       }
       if (field.type === 'reference') {
-        validateReferenceField(field)
+        if (Object.hasOwn(field, 'multiple') && typeof field.multiple !== 'boolean') {
+          throw new Error(`Reference field ${field.name} multiple must be a boolean.`)
+        }
+        if (field.multiple) multipleReferencesFor(field)
+        else validateReferenceField(field)
       }
       if (fieldNames.has(field.name)) throw new Error(`Duplicate grid field: ${field.name}`)
       fieldNames.add(field.name)
@@ -259,6 +377,23 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       const unknownFields = Object.keys(record).filter(field => !fieldNames.has(field))
       if (unknownFields.length) {
         throw new Error(`No grid field configured for: ${unknownFields.join(', ')}`)
+      }
+      for (const field of loaded.fields.filter(item => item.type === 'reference' && item.multiple)) {
+        if (!Object.hasOwn(record, field.name)) continue
+        if (!Array.isArray(record[field.name])) {
+          throw new Error(`Record ${record.id}, ${field.name}: expected an array of references.`)
+        }
+        const validIds = new Set(multipleReferencesFor(field).map(reference => reference.id))
+        const selectedIds = new Set()
+        for (const id of record[field.name]) {
+          if (!Number.isSafeInteger(id) || !validIds.has(id)) {
+            throw new Error(`Record ${record.id}, ${field.name}: unknown reference ID ${id}.`)
+          }
+          if (selectedIds.has(id)) {
+            throw new Error(`Record ${record.id}, ${field.name}: duplicate reference ID ${id}.`)
+          }
+          selectedIds.add(id)
+        }
       }
     }
 
@@ -287,8 +422,10 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     Array.from(grid.tBodies[0].rows).forEach((row, recordIndex) => {
       for (const editor of row.querySelectorAll('[data-field]')) {
         editor.dataset.present = String(Object.hasOwn(records[recordIndex], editor.dataset.field))
-        editor.removeAttribute('data-dirty')
       }
+    })
+    grid.querySelectorAll('[data-dirty]').forEach(element => {
+      element.removeAttribute('data-dirty')
     })
   }
 

@@ -21,14 +21,23 @@
             <span class="landing-action"><%= text.openPortfolio %> <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
-        <a class="landing-card landing-card-link" href="<%= pagePath('print-resume', language) %>">
+        <% const defaultResumeDataset = datasetOptions.find(option => option.template === 'print-resume') ?? datasetOptions[0] %>
+        <article class="landing-card landing-card-resume">
           <img class="landing-image" src="img/landing-resume.jpg" alt="">
           <div class="landing-card-content">
             <h2><%= text.resume %></h2>
             <p><%= text.resumeDescription %></p>
-            <span class="landing-action"><%= text.openResume %> <span aria-hidden="true">&rarr;</span></span>
+            <div class="landing-dataset-picker">
+              <label for="resume-dataset-select"><%= text.selectDataset %></label>
+              <select id="resume-dataset-select" class="form-select">
+                <% for (const option of datasetOptions) { %>
+                  <option value="<%= option.path %>" <%= option.id === defaultResumeDataset.id ? 'selected' : '' %>><%= option.name %></option>
+                <% } %>
+              </select>
+            </div>
+            <a id="resume-dataset-link" class="landing-action" href="<%= defaultResumeDataset.path %>"><%= text.openResume %> <span aria-hidden="true">&rarr;</span></a>
           </div>
-        </a>
+        </article>
         <a class="landing-card landing-card-link" href="data-editor.html">
           <img class="landing-image" src="img/landing-data-editor.svg" alt="">
           <div class="landing-card-content">

@@ -3,9 +3,8 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
 import ejs from 'ejs'
-import templateData from '../src/templateData.js'
+import templateData, { datasets } from '../src/templateData.js'
 import { languages } from '../src/js/common.js'
-import portfolioDataset from '../src/dataset/portfolio.json' with { type: 'json' }
 
 const readDataFile = async name =>
   JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url))).data
@@ -34,8 +33,8 @@ test('skill percentages render progress bars with colors derived from their valu
 })
 
 test('certifications render translated titles and organization names', async () => {
-  const selectedIds = portfolioDataset.certification.slice()
-  portfolioDataset.certification.splice(0, portfolioDataset.certification.length, ...certifications.map(item => item.id))
+  const selectedIds = datasets.portfolio.certification.slice()
+  datasets.portfolio.certification.splice(0, datasets.portfolio.certification.length, ...certifications.map(item => item.id))
   try {
     for (const language of Object.keys(languages)) {
       const data = templateData(language)
@@ -56,7 +55,7 @@ test('certifications render translated titles and organization names', async () 
       assert.ok(!html.includes('[object Object]'))
     }
   } finally {
-    portfolioDataset.certification.splice(0, portfolioDataset.certification.length, ...selectedIds)
+    datasets.portfolio.certification.splice(0, datasets.portfolio.certification.length, ...selectedIds)
   }
 })
 
@@ -74,8 +73,8 @@ test('recommendation positions render in each language', async () => {
 })
 
 test('training qualifications and organizations render in each language', async () => {
-  const selectedIds = portfolioDataset.training.slice()
-  portfolioDataset.training.splice(0, portfolioDataset.training.length, ...training.map(item => item.id))
+  const selectedIds = datasets.portfolio.training.slice()
+  datasets.portfolio.training.splice(0, datasets.portfolio.training.length, ...training.map(item => item.id))
   try {
     for (const language of Object.keys(languages)) {
       const data = templateData(language)
@@ -98,7 +97,7 @@ test('training qualifications and organizations render in each language', async 
       assert.ok(!html.includes('[object Object]'))
     }
   } finally {
-    portfolioDataset.training.splice(0, portfolioDataset.training.length, ...selectedIds)
+    datasets.portfolio.training.splice(0, datasets.portfolio.training.length, ...selectedIds)
   }
 })
 

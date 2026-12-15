@@ -1,6 +1,7 @@
 import {
   datasetSectionDefinitions, datasetTemplateOptions, validateDataset
 } from './dataset-editor-model.js'
+import { attachDataListActions, updateDataListOrderButtons } from './data-list.js'
 
 const cloneTemplate = id => {
   const template = document.querySelector(`#${id}`)
@@ -70,7 +71,7 @@ const createReferenceList = (key, title, options, selectedValues) => {
   const addButton = listWrapper.querySelector('[data-list-add]')
   addButton.dataset.action = 'add-reference'
   addButton.dataset.referenceKey = key
-  addButton.textContent = `Add ${title.toLowerCase()}`
+  addButton.setAttribute('aria-label', `Add ${title.toLowerCase()}`)
   wrapper.append(listWrapper)
   return wrapper
 }
@@ -120,14 +121,23 @@ const createLanguageRow = value => {
   return row
 }
 
-const updateOrderButtons = list => {
-  const rows = Array.from(list.children).filter(row => row.dataset.rowType)
-  rows.forEach((row, index) => {
-    const up = row.querySelector('[data-action="move-up"]')
-    const down = row.querySelector('[data-action="move-down"]')
-    up.disabled = index === 0
-    down.disabled = index === rows.length - 1
-  })
+const createDatasetListRow = button => {
+  if (button.dataset.action === 'add-item') {
+    const section = button.closest('[data-section]')
+    const definition = datasetSectionDefinitions[section.dataset.section]
+    if (definition.kind === 'ids') {
+      return createIdRow(definition.options, null, `${definition.label} ID`)
+    }
+    if (definition.kind === 'experience') return createExperienceRow()
+    return createLanguageRow()
+  }
+
+  const wrapper = button.closest('[data-reference-list]')
+  const key = wrapper.dataset.referenceList
+  const options = key === 'responsibilityId'
+    ? datasetSectionDefinitions.experience.responsibilities
+    : datasetSectionDefinitions.experience.technologies
+  return createIdRow(options, null, `${wrapper.querySelector('h3').textContent} ID`)
 }
 
 const sectionRows = section => {
@@ -187,18 +197,18 @@ const renderDataset = (container, dataset) => {
       for (const value of dataset[name]) {
         list.append(createIdRow(definition.options, value, `${definition.label} ID`))
       }
-      addButton.textContent = `Add ${definition.label.toLowerCase()} item`
+      addButton.setAttribute('aria-label', `Add ${definition.label.toLowerCase()} item`)
     } else if (definition.kind === 'experience') {
       for (const value of dataset[name]) list.append(createExperienceRow(value))
-      addButton.textContent = 'Add experience'
+      addButton.setAttribute('aria-label', 'Add experience')
     } else {
       for (const value of dataset[name]) list.append(createLanguageRow(value))
-      addButton.textContent = 'Add language'
+      addButton.setAttribute('aria-label', 'Add language')
     }
 
     section.querySelector('[data-section-list]').append(listWrapper)
-    updateOrderButtons(list)
-    section.querySelectorAll('[data-list="references"]').forEach(updateOrderButtons)
+    updateDataListOrderButtons(list)
+    section.querySelectorAll('[data-list="references"]').forEach(updateDataListOrderButtons)
     container.append(section)
   }
 
@@ -257,63 +267,10 @@ const initDatasetEditor = () => {
     isDirty = false
   }
 
+  attachDataListActions(sections, createDatasetListRow, markDirty)
   sections.addEventListener('change', event => markDirty(event.target))
   datasetName.addEventListener('input', () => markDirty(datasetName))
   datasetTemplate.addEventListener('change', () => markDirty(datasetTemplate))
-  sections.addEventListener('click', event => {
-    const button = event.target.closest('[data-action]')
-    if (!button) return
-
-    const action = button.dataset.action
-    if (action === 'add-item') {
-      const section = button.closest('[data-section]')
-      const list = section.querySelector('[data-list]')
-      const definition = datasetSectionDefinitions[section.dataset.section]
-      let row
-      if (definition.kind === 'ids') {
-        row = createIdRow(definition.options, null, `${definition.label} ID`)
-      } else if (definition.kind === 'experience') {
-        row = createExperienceRow()
-      } else {
-        row = createLanguageRow()
-      }
-      list.append(row)
-      updateOrderButtons(list)
-      markDirty(row)
-      return
-    }
-
-    if (action === 'add-reference') {
-      const wrapper = button.closest('[data-reference-list]')
-      const key = wrapper.dataset.referenceList
-      const options = key === 'responsibilityId'
-        ? datasetSectionDefinitions.experience.responsibilities
-        : datasetSectionDefinitions.experience.technologies
-      const list = wrapper.querySelector('[data-list="references"]')
-      const row = createIdRow(options, null, `${wrapper.querySelector('h3').textContent} ID`)
-      list.append(row)
-      updateOrderButtons(list)
-      markDirty(row)
-      return
-    }
-
-    const row = button.closest('[data-row-type]')
-    if (!row) return
-    const list = row.parentElement
-    if (action === 'remove-item') {
-      row.remove()
-      markDirty(list)
-    } else if (action === 'move-up' && row.previousElementSibling) {
-      list.insertBefore(row, row.previousElementSibling)
-      markDirty(row)
-    } else if (action === 'move-down' && row.nextElementSibling) {
-      list.insertBefore(row.nextElementSibling, row)
-      markDirty(row)
-    } else {
-      return
-    }
-    updateOrderButtons(list)
-  })
 
   const errorMessage = error => error instanceof Error ? error.message : String(error)
   const loadFile = async (file, version) => {

@@ -12,6 +12,8 @@ const education = await readDataFile('education')
 const originalExperience = await readDataFile('experience')
 const organizations = await readDataFile('organization')
 const positions = await readDataFile('position')
+const responsibilities = await readDataFile('responsibility')
+const technologies = await readDataFile('technology')
 
 test('references are resolved and validated', () => {
   const resolvedCertifications = resolveReferences(certifications, qualifications, 'qualification', 'certification')
@@ -24,7 +26,23 @@ test('references are resolved and validated', () => {
     assert.throws(() => resolveReferences([{ id: 8, organizationId: 99 }], organizations, 'organization', section),
       new RegExp(`Unknown organization identifier in ${section} 8: 99`))
   }
-  assert.ok(originalExperience.every(item => !Object.hasOwn(item, 'responsibilityId') && !Object.hasOwn(item, 'technologyId')))
+  assert.ok(originalExperience.every(item =>
+    Array.isArray(item.responsibilityId) && Array.isArray(item.technologyId)
+  ))
+  const resolvedResponsibilities = resolveReferences(
+    originalExperience, responsibilities, 'responsibility', 'experience', { multiple: true }
+  )
+  const resolvedTechnologies = resolveReferences(
+    originalExperience, technologies, 'technology', 'experience', { multiple: true }
+  )
+  assert.deepEqual(
+    resolvedResponsibilities.map(item => item.responsibility.map(reference => reference.id)),
+    originalExperience.map(item => item.responsibilityId)
+  )
+  assert.deepEqual(
+    resolvedTechnologies.map(item => item.technology.map(reference => reference.id)),
+    originalExperience.map(item => item.technologyId)
+  )
   for (const [name, references] of [['organization', organizations], ['qualification', qualifications], ['position', positions]]) {
     assert.throws(() => resolveReferences([], [{ id: 1 }, { id: 1 }], name, 'test'), /duplicate identifier/)
     assert.throws(() => resolveReferences([], [{}], name, 'test'), /Missing or duplicate identifier/)

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
 import ejs from 'ejs'
-import templateData from '../src/templateData.js'
+import templateData, { datasets } from '../src/templateData.js'
 import { langLevel, languages } from '../src/js/common.js'
 import { pagePath } from '../src/translations.js'
 import portfolioDataset from '../src/dataset/portfolio.json' with { type: 'json' }
@@ -57,12 +57,12 @@ test('language levels include the CEFR details', () => {
 
 test('each localized page links to the same page in all languages', async () => {
   for (const language of Object.keys(languages)) {
-    for (const page of ['index', 'portfolio', 'print-resume']) {
-      const data = templateData(language, page === 'print-resume' ? 'print-resume' : 'portfolio')
+    for (const page of ['index', ...Object.keys(datasets)]) {
       const template = page === 'index'
         ? path.resolve('src', 'index.ejs')
-        : path.resolve('src', 'templates', `${page}.ejs`)
-      const html = await ejs.renderFile(template, data)
+        : path.resolve('src', 'templates', `${datasets[page].template}.ejs`)
+      const pageData = templateData(language, page === 'index' ? 'portfolio' : page)
+      const html = await ejs.renderFile(template, pageData)
       assert.match(html, new RegExp(`<html lang="${languages[language].htmlLang}">`))
       assert.ok(html.includes('class="language-flag"'))
       assert.ok(!html.includes('undefined'))
@@ -70,7 +70,7 @@ test('each localized page links to the same page in all languages', async () => 
         assert.ok(html.includes(`href="${pagePath(page, code)}"`), `${page} ${language}: ${code}`)
       }
       if (page === 'index') {
-        assert.equal((html.match(/class="landing-card(?: landing-card-link)?"/g) || []).length, 4)
+        assert.equal((html.match(/class="landing-card(?: [^"]*)?"/g) || []).length, 4)
         assert.equal((html.match(/class="landing-image"/g) || []).length, 4)
         assert.ok(html.includes('src="img/landing-portfolio.jpg"'))
         assert.ok(html.includes('src="img/landing-resume.jpg"'))
@@ -78,18 +78,25 @@ test('each localized page links to the same page in all languages', async () => 
         assert.ok(html.includes('src="img/landing-dataset-editor.svg"'))
         assert.ok(html.includes(`href="${pagePath('portfolio', language)}"`))
         assert.ok(html.includes(`href="${pagePath('print-resume', language)}"`))
+        assert.ok(html.includes('id="resume-dataset-select"'))
+        for (const option of pageData.datasetOptions) {
+          assert.ok(html.includes(`<option value="${option.path}"`))
+        }
+        const defaultDataset = pageData.datasetOptions.find(option => option.template === 'print-resume') || pageData.datasetOptions[0]
+        assert.ok(html.includes(`<option value="${defaultDataset.path}" selected>`))
+        assert.ok(html.includes(`id="resume-dataset-link" class="landing-action" href="${defaultDataset.path}"`))
         assert.doesNotMatch(html, /carousel|data-bs-slide/)
         assert.ok(html.includes('href="data-editor.html"'))
         assert.ok(html.includes('href="dataset-editor.html"'))
       }
-      if (page === 'portfolio') {
+      if (page !== 'index' && datasets[page].template === 'portfolio') {
         assert.doesNotMatch(html, /<nav\b/)
         assert.ok(html.includes(`href="${pagePath('print-resume', language)}"`))
-        assert.ok(html.includes(ejs.escapeXML(data.experience[0].responsibility[0].name)))
-        assert.ok(html.includes(data.qualifications.map(item => item.name).join(', ')))
+        assert.ok(html.includes(ejs.escapeXML(pageData.experience[0].responsibility[0].name)))
+        assert.ok(html.includes(pageData.qualifications.map(item => item.name).join(', ')))
         assert.ok(html.includes('src="../img/profile.png"'))
       }
-      if (page === 'print-resume') {
+      if (page !== 'index' && datasets[page].template === 'print-resume') {
         assert.ok(html.includes('src="../img/profile.png"'))
       }
     }
