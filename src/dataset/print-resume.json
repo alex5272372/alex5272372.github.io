@@ -23,6 +23,12 @@
           "technologyId": [
             39
           ]
+        },
+        {
+          "responsibilityId": 51,
+          "technologyId": [
+            57
+          ]
         }
       ]
     },
@@ -184,14 +190,7 @@
     89
   ],
   "recommendation": [],
-  "summary": [
-    4
-  ],
-  "personalInfo": [
-    8,
-    11,
-    12
-  ],
+  "summaryId": 4,
   "certification": [],
   "language": [],
   "training": [],

@@ -14,6 +14,8 @@ test('dataset editor accepts the current datasets', () => {
 test('dataset editor rejects duplicate and unknown section IDs', () => {
   assert.throws(() => validateDataset({ ...portfolio, project: [1, 1] }), /duplicate ID/)
   assert.throws(() => validateDataset({ ...portfolio, project: [999999] }), /unknown ID/)
+  assert.throws(() => validateDataset({ ...portfolio, summaryId: 999999 }), /summaryId must reference a valid summary ID/)
+  assert.throws(() => validateDataset({ ...portfolio, personalInfo: [] }), /Unknown dataset section: personalInfo/)
 })
 
 test('dataset editor validates the optional dataset name', () => {

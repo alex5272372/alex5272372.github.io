@@ -50,7 +50,12 @@ test('dataset sections match data file names', async () => {
     assert.equal(typeof dataset.template, 'string')
     for (const section of Object.keys(dataset)) {
       if (!['name', 'template', 'language'].includes(section)) {
-        assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
+        const source = section === 'summaryId' ? 'summary' : section
+        assert.ok(dataFiles.has(`${source}.json`), `No data file for dataset section ${section}`)
+        if (section === 'summaryId') {
+          const summaries = await readDataFile(source)
+          assert.ok(summaries.some(record => record.id === dataset[section]), `Unknown summary ID ${dataset[section]}`)
+        }
       }
     }
     for (const item of dataset.language) assert.ok(Object.hasOwn(languages, item.code), `Unknown locale ${item.code}`)

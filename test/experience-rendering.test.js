@@ -18,6 +18,7 @@ const positions = await readDataFile('position')
 const responsibilities = await readDataFile('responsibility')
 const outcomes = await readDataFile('outcome')
 const technologies = await readDataFile('technology')
+const skills = await readDataFile('skill')
 
 test('previously removed warehouse efficiency outcome is retained', () => {
   assert.ok(outcomes.some(record => record.name.en === 'increasing efficiency by 50%'))
@@ -38,6 +39,21 @@ test('full resume contains every experience and responsibility in reverse chrono
   }
 })
 
+test('full resume retains selected skills and adds skills linked to responsibility technologies', () => {
+  const selectedSkillIds = new Set(fullResumeDataset.skill)
+  const responsibilityTechnologyIds = new Set(
+    fullResumeDataset.experience.flatMap(experience =>
+      experience.responsibility.flatMap(responsibility => responsibility.technologyId)
+    )
+  )
+  const relevantSkills = skills.filter(skill =>
+    skill.technologyId.some(id => responsibilityTechnologyIds.has(id))
+  )
+
+  assert.ok(portfolioDataset.skill.every(id => selectedSkillIds.has(id)))
+  assert.ok(relevantSkills.every(skill => selectedSkillIds.has(skill.id)))
+})
+
 test('frontend responsibility defaults to React while datasets retain Vue and Ext', () => {
   const responsibility = responsibilities.find(record => record.id === 50)
   assert.equal(responsibility.name.en, 'Developing frontend components')
@@ -47,6 +63,20 @@ test('frontend responsibility defaults to React while datasets retain Vue and Ex
     const selected = new Map(dataset.experience.flatMap(item => item.responsibility)
       .map(item => [item.responsibilityId, item.technologyId]))
     assert.deepEqual(selected.get(50), [26, 33, 34])
+  }
+})
+
+test('Trinetix task management uses Azure DevOps in each dataset', () => {
+  const experience = originalExperience.find(record => record.id === 23)
+  const responsibility = responsibilities.find(record => record.id === 51)
+  const azureDevOps = technologies.find(record => record.name.en === 'Azure DevOps')
+
+  assert.ok(experience.responsibilityId.includes(responsibility.id))
+  assert.equal(azureDevOps.name.en, 'Azure DevOps')
+  for (const dataset of [portfolioDataset, printResumeDataset, fullResumeDataset]) {
+    const selected = dataset.experience.find(record => record.experienceId === experience.id)
+      .responsibility.find(record => record.responsibilityId === responsibility.id)
+    assert.deepEqual(selected.technologyId, [azureDevOps.id])
   }
 })
 

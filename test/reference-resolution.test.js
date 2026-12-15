@@ -11,9 +11,39 @@ const qualifications = await readDataFile('qualification')
 const education = await readDataFile('education')
 const originalExperience = await readDataFile('experience')
 const organizations = await readDataFile('organization')
+const personalInfo = await readDataFile('personalInfo')
 const positions = await readDataFile('position')
 const responsibilities = await readDataFile('responsibility')
+const summaries = await readDataFile('summary')
 const technologies = await readDataFile('technology')
+const skills = await readDataFile('skill')
+
+test('every summary links personal information by type', () => {
+  const fields = [
+    ['firstName', 'firstNameId'],
+    ['lastName', 'lastNameId'],
+    ['address', 'addressId'],
+    ['birthday', 'birthdayId'],
+    ['email', 'emailId'],
+    ['employmentOption', 'employmentOptionId', true],
+    ['phone', 'phoneId', true]
+  ]
+
+  assert.equal(summaries.length, 5)
+  assert.deepEqual(personalInfo.map(item => item.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+  for (const summary of summaries) {
+    assert.equal(summary.addressId, 4)
+    assert.equal(summary.emailId, 7)
+    for (const [type, field, multiple = false] of fields) {
+      const ids = multiple ? summary[field] : [summary[field]]
+      assert.ok(Array.isArray(ids), `summary ${summary.id} ${field} must be an array`)
+      assert.ok(ids.length, `summary ${summary.id} ${field} must not be empty`)
+      for (const id of ids) {
+        assert.equal(personalInfo.find(item => item.id === id)?.type, type, `summary ${summary.id} ${field}`)
+      }
+    }
+  }
+})
 
 test('references are resolved and validated', () => {
   const resolvedCertifications = resolveReferences(certifications, qualifications, 'qualification', 'certification')
@@ -43,6 +73,14 @@ test('references are resolved and validated', () => {
   assert.deepEqual(
     resolvedTechnologies.map(item => item.technology.map(reference => reference.id)),
     responsibilities.map(item => item.technologyId)
+  )
+  assert.ok(skills.every(item => Array.isArray(item.technologyId)))
+  const resolvedSkillTechnologies = resolveReferences(
+    skills, technologies, 'technology', 'skill', { multiple: true }
+  )
+  assert.deepEqual(
+    resolvedSkillTechnologies.map(item => item.technology.map(reference => reference.id)),
+    skills.map(item => item.technologyId)
   )
   assert.deepEqual(responsibilities.find(item => item.id === 51).technologyId, [21])
   for (const [name, references] of [['organization', organizations], ['qualification', qualifications], ['position', positions]]) {

@@ -143,6 +143,33 @@
         "ua": "Керівник команди .NET",
         "bg": "Ръководител на .NET екип"
       }
+    },
+    {
+      "id": 17,
+      "name": {
+        "en": "Lead 1C Programmer",
+        "ru": "Ведущий программист 1С",
+        "ua": "Провідний програміст 1С",
+        "bg": "Водещ програмист 1С"
+      }
+    },
+    {
+      "id": 18,
+      "name": {
+        "en": "Full Stack JavaScript Developer",
+        "ru": "Full Stack JavaScript разработчик",
+        "ua": "Full Stack JavaScript розробник",
+        "bg": "Full Stack JavaScript разработчик"
+      }
+    },
+    {
+      "id": 19,
+      "name": {
+        "en": "Full Stack Developer & Web Developer",
+        "ru": "Full Stack и веб-разработчик",
+        "ua": "Full Stack і веброзробник",
+        "bg": "Full Stack и уеб разработчик"
+      }
     }
   ],
   "fields": [

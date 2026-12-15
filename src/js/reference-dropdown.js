@@ -1,9 +1,11 @@
 import organizations from '../data/organization.json' with { type: 'json' }
+import personalInfo from '../data/personalInfo.json' with { type: 'json' }
 import positions from '../data/position.json' with { type: 'json' }
 import qualifications from '../data/qualification.json' with { type: 'json' }
 
 const referenceData = {
   organization: organizations.data,
+  personalInfo: personalInfo.data,
   position: positions.data,
   qualification: qualifications.data
 }
@@ -15,11 +17,16 @@ const referenceRecordsFor = referenceName => {
   return referenceData[referenceName]
 }
 
-const referenceLabel = record => {
+export const referenceLabel = record => {
   const name = typeof record.name === 'string'
     ? record.name
-    : record.name?.en ?? Object.values(record.name ?? {}).find(value => typeof value === 'string') ?? ''
-  return `${name} (${record.id})`
+    : record.name?.en ?? Object.values(record.name ?? {}).find(value => typeof value === 'string')
+      ?? (typeof record.value === 'string'
+        ? record.value
+        : record.value?.en ?? Object.values(record.value ?? {}).find(value => typeof value === 'string'))
+      ?? ''
+  const label = record.type ? `${record.type}: ${name}` : name
+  return `${label} (${record.id})`
 }
 
 export const validateReferenceField = field => {

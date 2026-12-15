@@ -503,6 +503,24 @@
         "ua": "JSON",
         "bg": "JSON"
       }
+    },
+    {
+      "id": 57,
+      "name": {
+        "en": "Azure DevOps",
+        "ru": "Azure DevOps",
+        "ua": "Azure DevOps",
+        "bg": "Azure DevOps"
+      }
+    },
+    {
+      "id": 58,
+      "name": {
+        "en": "Azure",
+        "ru": "Azure",
+        "ua": "Azure",
+        "bg": "Azure"
+      }
     }
   ],
   "fields": [

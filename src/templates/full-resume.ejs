@@ -1,5 +1,8 @@
 <%
-const fullName = personalInfo.find(item => item.type === 'name')?.value || 'Oleksii Nikolaienko'
+const fullName = [
+  summary[0]?.firstName?.value ?? personalInfo.find(item => item.type === 'firstName')?.value,
+  summary[0]?.lastName?.value ?? personalInfo.find(item => item.type === 'lastName')?.value
+].filter(Boolean).join(' ') || 'Oleksii Nikolaienko'
 const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(item.type))
 %>
 <!doctype html>
@@ -23,7 +26,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
       <header class="full-resume-header">
         <h1><%= fullName %></h1>
         <% if (summary.length) { %>
-        <p class="full-resume-target"><%= summary[0].name %></p>
+        <p class="full-resume-target"><%= summary[0].position.name %></p>
         <% } %>
         <address class="full-resume-contact">
           <% printContacts.forEach(item => { %>

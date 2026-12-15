@@ -27,7 +27,16 @@ test('datasets select translated records independently and in identifier order',
       assert.equal(data.experience[0].position.name, position.name[language])
       assert.equal(data.language, language)
       assert.deepEqual(data.experience.map(item => item.id), dataset.experience.map(item => item.experienceId))
-      assert.deepEqual(data.personalInfo.map(item => item.id), dataset.personalInfo)
+      const summaryPersonalInfo = data.summary.flatMap(summary => [
+        summary.firstName,
+        summary.lastName,
+        ...[].concat(summary.address),
+        summary.birthday,
+        ...[].concat(summary.email),
+        ...summary.employmentOption,
+        ...summary.phone
+      ])
+      assert.deepEqual(data.personalInfo.map(item => item.id), summaryPersonalInfo.map(item => item.id))
       assert.deepEqual(data.languages.map(item => item.code), dataset.language.map(item => item.code))
       assert.deepEqual(data.languages.map(item => item.name), dataset.language.map(item => languages[item.code].name))
       assert.deepEqual(

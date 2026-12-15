@@ -30,8 +30,8 @@
           <div class="col-lg-7 text-center text-lg-start">
             <h3 class="text-white font-weight-normal mb-3"><%= text.intro %></h3>
             <h2 class="display-3 text-uppercase text-primary mb-2" style="-webkit-text-stroke: 2px #ffffff;">
-              <%= personalInfo.find(item => item.type === 'firstName').value %>
-              <%= personalInfo.find(item => item.type === 'lastName').value %>
+              <%= summary[0]?.firstName.value ?? personalInfo.find(item => item.type === 'firstName').value %>
+              <%= summary[0]?.lastName.value ?? personalInfo.find(item => item.type === 'lastName').value %>
             </h2>
             <h2 class="typed-text-output d-inline font-weight-lighter text-white"></h2>
             <div class="typed-text d-none">
@@ -51,7 +51,27 @@
     <!-- Header End -->
 
     <!-- About Start -->
-    <% if (summary.length || personalInfo.length) { %>
+    <%
+      const aboutPersonalInfo = summary.length
+        ? [
+            {
+              type: 'name',
+              value: `${summary[0].firstName.value} ${summary[0].lastName.value}`
+            },
+            ...personalInfo.filter(item =>
+              !['firstName', 'lastName', 'employmentOption', 'phone'].includes(item.type)),
+            {
+              type: 'employmentOption',
+              value: summary[0].employmentOption.map(item => item.value).join(', ')
+            },
+            {
+              type: 'phone',
+              value: summary[0].phone.map(item => item.value).join(', ')
+            }
+          ]
+        : personalInfo
+    %>
+    <% if (summary.length || aboutPersonalInfo.length) { %>
     <div class="container-fluid py-5" id="about">
       <div class="container">
         <div class="position-relative d-flex align-items-center justify-content-center">
@@ -68,12 +88,12 @@
           </div>
           <div class="col-lg-7">
             <% if (summary.length) { %>
-            <h3 class="mb-4"><%= summary[0].name %></h3>
+            <h3 class="mb-4"><%= summary[0].position.name %></h3>
             <p><%= summary[0].description %></p>
             <% } %>
-            <% if (personalInfo.length) { %>
+            <% if (aboutPersonalInfo.length) { %>
             <div class="row mb-3">
-              <% personalInfo.forEach(item => { %>
+              <% aboutPersonalInfo.forEach(item => { %>
               <div class="col-sm-6 py-2">
                 <h6><%= text.personalFields[item.type] || item.type.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase()) %>:
                   <% if (item.type === 'email') { %>

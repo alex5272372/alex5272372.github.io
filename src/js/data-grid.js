@@ -1,15 +1,18 @@
 import {
   configureReferenceDropdown,
   readReferenceDropdown,
+  referenceLabel,
   validateReferenceField
 } from './reference-dropdown.js'
 import { languages } from './common.js'
+import personalInfo from '../data/personalInfo.json' with { type: 'json' }
 import responsibilities from '../data/responsibility.json' with { type: 'json' }
 import technologies from '../data/technology.json' with { type: 'json' }
 import { attachDataListActions, updateDataListOrderButtons } from './data-list.js'
 
 const supportedFieldTypes = new Set(['text', 'date', 'number', 'boolean', 'enum', 'reference', 'multilingual'])
 const multipleReferenceData = {
+  personalInfo: personalInfo.data,
   responsibility: responsibilities.data,
   technology: technologies.data
 }
@@ -25,13 +28,6 @@ const multipleReferencesFor = field => {
     throw new Error(`No multiple reference data configured for: ${field.reference}`)
   }
   return multipleReferenceData[field.reference]
-}
-
-const recordLabel = record => {
-  const name = typeof record.name === 'string'
-    ? record.name
-    : record.name?.en ?? Object.values(record.name ?? {}).find(value => typeof value === 'string') ?? ''
-  return `${name} (${record.id})`
 }
 
 const createReferenceRow = (field, recordIndex, value, referenceIndex) => {
@@ -51,7 +47,7 @@ const createReferenceRow = (field, recordIndex, value, referenceIndex) => {
   for (const record of multipleReferencesFor(field)) {
     const option = document.createElement('option')
     option.value = String(record.id)
-    option.textContent = recordLabel(record)
+    option.textContent = referenceLabel(record)
     select.append(option)
   }
   select.value = value === undefined || value === null ? '' : String(value)

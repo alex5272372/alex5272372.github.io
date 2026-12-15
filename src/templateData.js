@@ -22,7 +22,7 @@ import { messages, pagePath } from './translations.js'
 const collections = {
   project: projects.data, education: education.data, experience: experience.data,
   skill: skills.data, recommendation: recommendations.data, summary: summary.data,
-  personalInfo: personalInfo.data, certification: certifications.data, training: training.data,
+  certification: certifications.data, training: training.data,
   interest: interests.data, qualification: qualifications.data
 }
 const datasetDirectory = new URL('./dataset/', import.meta.url)
@@ -127,6 +127,41 @@ export function resolveReferences(records, referenceRecords, referenceName, sect
   })
 }
 
+const summaryPersonalInfoFields = [
+  ['firstName', 'firstNameId'],
+  ['lastName', 'lastNameId'],
+  ['address', 'addressId'],
+  ['birthday', 'birthdayId'],
+  ['email', 'emailId'],
+  ['employmentOption', 'employmentOptionId', true],
+  ['phone', 'phoneId', true]
+]
+
+const resolveSummaryPersonalInfo = records => {
+  const personalInfoById = new Map(personalInfo.data.map(record => [record.id, record]))
+  return records.map(record => {
+    const resolved = { ...record }
+    for (const [type, idField, multiple = false] of summaryPersonalInfoFields) {
+      const ids = record[idField]
+      if (multiple && !Array.isArray(ids)) {
+        throw new Error(`Expected ${idField} array in summary ${record.id}`)
+      }
+      const resolveId = id => {
+        const reference = personalInfoById.get(id)
+        if (!reference) {
+          throw new Error(`Unknown personalInfo identifier in summary ${record.id} (${idField}): ${id}`)
+        }
+        if (reference.type !== type) {
+          throw new Error(`Expected ${type} personalInfo in summary ${record.id} (${idField}): ${id}`)
+        }
+        return reference
+      }
+      resolved[type] = multiple ? ids.map(resolveId) : resolveId(ids)
+    }
+    return resolved
+  })
+}
+
 const localize = (value, language) => {
   if (Array.isArray(value)) return value.map(item => localize(item, language))
   if (value && typeof value === 'object') {
@@ -150,8 +185,15 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
     path: pagePath(id, language)
   }))
 
-  const selected = resolveDataset(datasets[datasetName], {
+  const { summaryId, ...datasetSections } = datasets[datasetName]
+  const selected = resolveDataset({
+    ...datasetSections,
+    summary: [summaryId]
+  }, {
     ...collections,
+    summary: resolveSummaryPersonalInfo(
+      resolveReferences(summary.data, positions.data, 'position', 'summary')
+    ),
     language: Object.entries(languages).map(([code, locale]) => ({ code, name: locale.name })),
     education: resolveReferences(
       resolveReferences(education.data, organizations.data, 'organization', 'education'),
@@ -171,6 +213,11 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
       qualifications.data, 'qualification', 'training'
     )
   })
+  selected.personalInfo = selected.summary.flatMap(record =>
+    summaryPersonalInfoFields.flatMap(([type]) =>
+      Array.isArray(record[type]) ? record[type] : [record[type]]
+    )
+  )
   selected.language = selected.language.map(record => {
     if (!Object.hasOwn(langLevel, record.level)) {
       throw new Error(`Unknown language level in language ${record.code}: ${record.level}`)

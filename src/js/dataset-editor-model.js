@@ -4,7 +4,6 @@ import experience from '../data/experience.json' with { type: 'json' }
 import skills from '../data/skill.json' with { type: 'json' }
 import recommendations from '../data/recommendation.json' with { type: 'json' }
 import summaries from '../data/summary.json' with { type: 'json' }
-import personalInfo from '../data/personalInfo.json' with { type: 'json' }
 import certifications from '../data/certification.json' with { type: 'json' }
 import organizations from '../data/organization.json' with { type: 'json' }
 import positions from '../data/position.json' with { type: 'json' }
@@ -23,7 +22,6 @@ const sourceData = {
   skill: skills.data,
   recommendation: recommendations.data,
   summary: summaries.data,
-  personalInfo: personalInfo.data,
   certification: certifications.data,
   training: training.data,
   interest: interests.data,
@@ -102,8 +100,7 @@ export const datasetSectionDefinitions = {
   },
   skill: { label: 'Skills', kind: 'ids', options: idOptions('skill') },
   recommendation: { label: 'Recommendations', kind: 'ids', options: idOptions('recommendation') },
-  summary: { label: 'Summary', kind: 'ids', options: idOptions('summary') },
-  personalInfo: { label: 'Personal information', kind: 'ids', options: idOptions('personalInfo') },
+  summaryId: { label: 'Summary', kind: 'id', reference: 'summary', options: idOptions('summary') },
   certification: { label: 'Certifications', kind: 'ids', options: idOptions('certification') },
   language: {
     label: 'Languages',
@@ -158,6 +155,12 @@ export const validateDataset = dataset => {
 
   for (const [section, definition] of Object.entries(datasetSectionDefinitions)) {
     const values = dataset[section]
+    if (definition.kind === 'id') {
+      if (!Number.isSafeInteger(values) || !recordsById[definition.reference].has(values)) {
+        throw new Error(`Dataset ${section} must reference a valid ${definition.reference} ID.`)
+      }
+      continue
+    }
     if (!Array.isArray(values)) throw new Error(`Dataset section ${section} must be an array.`)
 
     if (definition.kind === 'ids') {

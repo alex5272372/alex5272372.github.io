@@ -14,7 +14,7 @@ export const messages = {
     pagesTitle: 'Explore my pages',
     portfolioDescription: 'Explore my projects, skills, and experience.', openPortfolio: 'View portfolio',
     resumeDescription: 'View a print-friendly overview of my experience.', openResume: 'View resume',
-    personalFields: { firstName: 'First Name', lastName: 'Last Name', name: 'Name', address: 'Address', birthday: 'Birthday', degree: 'Degree', email: 'Email', employmentOptions: 'Employment Options', experience: 'Experience', phone: 'Phone', salaryExpectation: 'Salary Expectation', website: 'Website', linkedin: 'LinkedIn' }
+    personalFields: { firstName: 'First Name', lastName: 'Last Name', name: 'Name', address: 'Address', birthday: 'Birthday', degree: 'Degree', email: 'Email', employmentOption: 'Employment Option', experience: 'Experience', phone: 'Phone', salaryExpectation: 'Salary Expectation', website: 'Website', linkedin: 'LinkedIn' }
   },
   ru: {
     language: 'Язык', home: 'Главная', about: 'Обо мне', aboutMe: 'Обо мне',
@@ -31,7 +31,7 @@ export const messages = {
     pagesTitle: 'Мои страницы',
     portfolioDescription: 'Мои проекты, навыки и опыт.', openPortfolio: 'Открыть портфолио',
     resumeDescription: 'Версия резюме для просмотра и печати.', openResume: 'Открыть резюме',
-    personalFields: { firstName: 'Имя', lastName: 'Фамилия', name: 'Имя', address: 'Адрес', birthday: 'Дата рождения', degree: 'Образование', email: 'Эл. почта', employmentOptions: 'Формат работы', experience: 'Опыт', phone: 'Телефон', salaryExpectation: 'Ожидания по зарплате', website: 'Веб-сайт', linkedin: 'LinkedIn' }
+    personalFields: { firstName: 'Имя', lastName: 'Фамилия', name: 'Имя', address: 'Адрес', birthday: 'Дата рождения', degree: 'Образование', email: 'Эл. почта', employmentOption: 'Формат работы', experience: 'Опыт', phone: 'Телефон', salaryExpectation: 'Ожидания по зарплате', website: 'Веб-сайт', linkedin: 'LinkedIn' }
   },
   ua: {
     language: 'Мова', home: 'Головна', about: 'Про мене', aboutMe: 'Про мене',
@@ -48,7 +48,7 @@ export const messages = {
     pagesTitle: 'Мої сторінки',
     portfolioDescription: 'Мої проєкти, навички та досвід.', openPortfolio: 'Відкрити портфоліо',
     resumeDescription: 'Версія резюме для перегляду та друку.', openResume: 'Відкрити резюме',
-    personalFields: { firstName: "Ім'я", lastName: 'Прізвище', name: "Ім'я", address: 'Адреса', birthday: 'Дата народження', degree: 'Освіта', email: 'Ел. пошта', employmentOptions: 'Формат роботи', experience: 'Досвід', phone: 'Телефон', salaryExpectation: 'Очікування щодо зарплати', website: 'Вебсайт', linkedin: 'LinkedIn' }
+    personalFields: { firstName: "Ім'я", lastName: 'Прізвище', name: "Ім'я", address: 'Адреса', birthday: 'Дата народження', degree: 'Освіта', email: 'Ел. пошта', employmentOption: 'Формат роботи', experience: 'Досвід', phone: 'Телефон', salaryExpectation: 'Очікування щодо зарплати', website: 'Вебсайт', linkedin: 'LinkedIn' }
   },
   bg: {
     language: 'Език', home: 'Начало', about: 'За мен', aboutMe: 'За мен',
@@ -65,7 +65,7 @@ export const messages = {
     pagesTitle: 'Моите страници',
     portfolioDescription: 'Моите проекти, умения и опит.', openPortfolio: 'Вижте портфолиото',
     resumeDescription: 'Автобиография за преглед и печат.', openResume: 'Вижте автобиографията',
-    personalFields: { firstName: 'Име', lastName: 'Фамилия', name: 'Име', address: 'Адрес', birthday: 'Дата на раждане', degree: 'Образование', email: 'Имейл', employmentOptions: 'Начин на работа', experience: 'Опит', phone: 'Телефон', salaryExpectation: 'Очаквано заплащане', website: 'Уебсайт', linkedin: 'LinkedIn' }
+    personalFields: { firstName: 'Име', lastName: 'Фамилия', name: 'Име', address: 'Адрес', birthday: 'Дата на раждане', degree: 'Образование', email: 'Имейл', employmentOption: 'Начин на работа', experience: 'Опит', phone: 'Телефон', salaryExpectation: 'Очаквано заплащане', website: 'Уебсайт', linkedin: 'LinkedIn' }
   }
 }
 

@@ -177,6 +177,9 @@ const readDataset = (container, datasetNameInput, templateSelect) => ({
   ...Object.fromEntries(Array.from(container.children, section => {
     const name = section.dataset.section
     const definition = datasetSectionDefinitions[name]
+    if (definition.kind === 'id') {
+      return [name, numericValue(section.querySelector('[data-role="single-id"]').value)]
+    }
     const rows = sectionRows(section)
 
     if (definition.kind === 'ids') {
@@ -217,6 +220,13 @@ const renderDataset = (container, dataset) => {
     const section = cloneTemplate('data-section-template')
     section.dataset.section = name
     section.querySelector('[data-section-label]').textContent = definition.label
+    if (definition.kind === 'id') {
+      const select = createSelect(definition.options, dataset[name], `${definition.label} ID`)
+      select.dataset.role = 'single-id'
+      section.querySelector('[data-section-list]').append(select)
+      container.append(section)
+      continue
+    }
     const listWrapper = cloneTemplate('data-list-template')
     const list = listWrapper.querySelector('[data-list]')
     list.dataset.list = definition.kind
