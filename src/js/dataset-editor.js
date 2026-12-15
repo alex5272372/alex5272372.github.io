@@ -1,4 +1,6 @@
-import { datasetSectionDefinitions, validateDataset } from './dataset-editor-model.js'
+import {
+  datasetSectionDefinitions, datasetTemplateOptions, validateDataset
+} from './dataset-editor-model.js'
 
 const cloneTemplate = id => {
   const template = document.querySelector(`#${id}`)
@@ -135,8 +137,10 @@ const sectionRows = section => {
 
 const numericValue = value => value === '' ? null : Number(value)
 
-const readDataset = container => Object.fromEntries(
-  Array.from(container.children, section => {
+const readDataset = (container, datasetNameInput, templateSelect) => ({
+  name: datasetNameInput.value,
+  template: templateSelect.value,
+  ...Object.fromEntries(Array.from(container.children, section => {
     const name = section.dataset.section
     const definition = datasetSectionDefinitions[name]
     const rows = sectionRows(section)
@@ -163,8 +167,8 @@ const readDataset = container => Object.fromEntries(
       code: row.querySelector('[data-role="language-code"]').value,
       level: row.querySelector('[data-role="language-level"]').value
     }))]
-  })
-)
+  }))
+})
 
 const renderDataset = (container, dataset) => {
   container.replaceChildren()
@@ -208,7 +212,12 @@ const initDatasetEditor = () => {
   const saveButton = document.querySelector('#save-dataset-file')
   const status = document.querySelector('#dataset-editor-status')
   const sections = document.querySelector('#dataset-editor-sections')
-  if (!fileName || !fileInput || !selectButton || !saveButton || !status || !sections) return
+  const datasetName = document.querySelector('#dataset-name')
+  const datasetTemplate = document.querySelector('#dataset-template')
+  const datasetMetadataFields = document.querySelectorAll('.dataset-editor-metadata-field')
+  if (!fileName || !fileInput || !selectButton || !saveButton || !status || !sections ||
+    !datasetName || !datasetTemplate || !datasetMetadataFields.length) return
+  fillSelect(datasetTemplate, datasetTemplateOptions, null, 'Dataset template')
 
   let selectedFile
   let selectedFileHandle
@@ -224,16 +233,33 @@ const initDatasetEditor = () => {
     isDirty = false
     sections.replaceChildren()
     sections.hidden = true
+    datasetName.value = ''
+    datasetName.removeAttribute('data-dirty')
+    datasetTemplate.value = ''
+    datasetTemplate.removeAttribute('data-dirty')
+    datasetMetadataFields.forEach(field => { field.hidden = true })
     saveButton.disabled = true
   }
 
-  const markDirty = () => {
+  const markDirty = target => {
+    if (target) target.dataset.dirty = 'true'
     isDirty = true
     saveButton.disabled = false
     setStatus('Unsaved changes.')
   }
 
-  sections.addEventListener('change', markDirty)
+  const markSaved = () => {
+    sections.querySelectorAll('[data-dirty]').forEach(element => {
+      element.removeAttribute('data-dirty')
+    })
+    datasetName.removeAttribute('data-dirty')
+    datasetTemplate.removeAttribute('data-dirty')
+    isDirty = false
+  }
+
+  sections.addEventListener('change', event => markDirty(event.target))
+  datasetName.addEventListener('input', () => markDirty(datasetName))
+  datasetTemplate.addEventListener('change', () => markDirty(datasetTemplate))
   sections.addEventListener('click', event => {
     const button = event.target.closest('[data-action]')
     if (!button) return
@@ -243,15 +269,17 @@ const initDatasetEditor = () => {
       const section = button.closest('[data-section]')
       const list = section.querySelector('[data-list]')
       const definition = datasetSectionDefinitions[section.dataset.section]
+      let row
       if (definition.kind === 'ids') {
-        list.append(createIdRow(definition.options, null, `${definition.label} ID`))
+        row = createIdRow(definition.options, null, `${definition.label} ID`)
       } else if (definition.kind === 'experience') {
-        list.append(createExperienceRow())
+        row = createExperienceRow()
       } else {
-        list.append(createLanguageRow())
+        row = createLanguageRow()
       }
+      list.append(row)
       updateOrderButtons(list)
-      markDirty()
+      markDirty(row)
       return
     }
 
@@ -262,9 +290,10 @@ const initDatasetEditor = () => {
         ? datasetSectionDefinitions.experience.responsibilities
         : datasetSectionDefinitions.experience.technologies
       const list = wrapper.querySelector('[data-list="references"]')
-      list.append(createIdRow(options, null, `${wrapper.querySelector('h3').textContent} ID`))
+      const row = createIdRow(options, null, `${wrapper.querySelector('h3').textContent} ID`)
+      list.append(row)
       updateOrderButtons(list)
-      markDirty()
+      markDirty(row)
       return
     }
 
@@ -273,15 +302,17 @@ const initDatasetEditor = () => {
     const list = row.parentElement
     if (action === 'remove-item') {
       row.remove()
+      markDirty(list)
     } else if (action === 'move-up' && row.previousElementSibling) {
       list.insertBefore(row, row.previousElementSibling)
+      markDirty(row)
     } else if (action === 'move-down' && row.nextElementSibling) {
       list.insertBefore(row.nextElementSibling, row)
+      markDirty(row)
     } else {
       return
     }
     updateOrderButtons(list)
-    markDirty()
   })
 
   const errorMessage = error => error instanceof Error ? error.message : String(error)
@@ -291,6 +322,11 @@ const initDatasetEditor = () => {
       if (version !== selectionVersion) return
       validateDataset(dataset)
       renderDataset(sections, dataset)
+      datasetName.value = dataset.name ?? file.name.replace(/\.json$/i, '')
+      const fileTemplate = file.name.replace(/\.json$/i, '')
+      datasetTemplate.value = dataset.template ??
+        datasetTemplateOptions.find(option => option.value === fileTemplate)?.value ?? ''
+      datasetMetadataFields.forEach(field => { field.hidden = false })
       isDirty = false
       saveButton.disabled = false
       setStatus(`Loaded ${file.name}.`)
@@ -341,7 +377,7 @@ const initDatasetEditor = () => {
 
   saveButton.addEventListener('click', async () => {
     try {
-      const dataset = readDataset(sections)
+      const dataset = readDataset(sections, datasetName, datasetTemplate)
       validateDataset(dataset)
       const contents = `${JSON.stringify(dataset, null, 2)}\n`
 
@@ -354,7 +390,7 @@ const initDatasetEditor = () => {
           await writable.abort()
           throw error
         }
-        isDirty = false
+        markSaved()
         setStatus(`Saved changes to ${selectedFile.name}.`)
         return
       }
@@ -365,7 +401,7 @@ const initDatasetEditor = () => {
       download.download = selectedFile.name
       download.click()
       window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
-      isDirty = false
+      markSaved()
       setStatus(`Downloaded ${selectedFile.name}. Replace the original file if needed.`)
     } catch (error) {
       setStatus(errorMessage(error), true)

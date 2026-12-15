@@ -4,6 +4,16 @@
     margin-top: 1rem;
 }
 
+.dataset-editor-metadata-field:not([hidden]) {
+    display: grid;
+    gap: .35rem;
+    margin-top: 1rem;
+}
+
+.dataset-editor-metadata-field label {
+    font-weight: 700;
+}
+
 .dataset-editor-section {
     min-width: 0;
     margin: 0;
@@ -39,6 +49,25 @@
 
 .dataset-editor-select {
     width: 100%;
+}
+
+.dataset-editor-select[data-dirty="true"],
+.dataset-editor-metadata-field input[data-dirty="true"],
+.dataset-editor-metadata-field select[data-dirty="true"] {
+    background-color: #fff3cd;
+    border-color: #d39e00;
+}
+
+.dataset-editor-item-row[data-dirty="true"],
+.dataset-editor-experience-item[data-dirty="true"],
+.dataset-editor-language-item[data-dirty="true"] {
+    background-color: #fff3cd;
+    outline: 1px solid #d39e00;
+}
+
+.dataset-editor-items[data-dirty="true"] {
+    outline: 2px solid #d39e00;
+    outline-offset: 2px;
 }
 
 .dataset-editor-actions {

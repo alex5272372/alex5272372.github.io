@@ -113,6 +113,11 @@ export const datasetSectionDefinitions = {
   qualification: { label: 'Qualifications', kind: 'ids', options: idOptions('qualification') }
 }
 
+export const datasetTemplateOptions = [
+  { value: 'portfolio', label: 'Portfolio (portfolio.ejs)' },
+  { value: 'print-resume', label: 'Print resume (print-resume.ejs)' }
+]
+
 const validateIds = (values, validValues, label) => {
   if (!Array.isArray(values)) throw new Error(`${label} must be an array.`)
   const selected = new Set()
@@ -131,9 +136,20 @@ export const validateDataset = dataset => {
   }
 
   for (const section of Object.keys(dataset)) {
+    if (section === 'name' || section === 'template') continue
     if (!Object.hasOwn(datasetSectionDefinitions, section)) {
       throw new Error(`Unknown dataset section: ${section}.`)
     }
+  }
+
+  if (Object.hasOwn(dataset, 'name') &&
+    (typeof dataset.name !== 'string' || !dataset.name.trim())) {
+    throw new Error('Dataset name must be a non-empty string.')
+  }
+
+  if (Object.hasOwn(dataset, 'template') &&
+    !datasetTemplateOptions.some(option => option.value === dataset.template)) {
+    throw new Error(`Unknown dataset template: ${dataset.template}.`)
   }
 
   for (const [section, definition] of Object.entries(datasetSectionDefinitions)) {

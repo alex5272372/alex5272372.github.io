@@ -8,6 +8,8 @@ test('dataset references are validated and preserve their order', () => {
     language: [{ code: 'en' }, { code: 'ua' }]
   }
   const dataset = {
+    name: 'Example',
+    template: 'portfolio',
     experience: [
       { experienceId: 2, responsibilityId: [2], technologyId: [3] },
       { experienceId: 1, responsibilityId: [], technologyId: [] }

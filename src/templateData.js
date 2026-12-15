@@ -28,6 +28,7 @@ const datasets = { portfolio, 'print-resume': printResume }
 
 export function resolveDataset(dataset, sources) {
   for (const section of Object.keys(dataset)) {
+    if (section === 'name' || section === 'template') continue
     if (!Object.hasOwn(sources, section)) throw new Error(`Unknown dataset section: ${section}`)
   }
 

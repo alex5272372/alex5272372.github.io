@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import portfolio from '../src/dataset/portfolio.json' with { type: 'json' }
 import printResume from '../src/dataset/print-resume.json' with { type: 'json' }
-import { datasetSectionDefinitions, validateDataset } from '../src/js/dataset-editor-model.js'
+import {
+  datasetSectionDefinitions, datasetTemplateOptions, validateDataset
+} from '../src/js/dataset-editor-model.js'
 
 test('dataset editor accepts the current datasets', () => {
   assert.doesNotThrow(() => validateDataset(portfolio))
@@ -12,6 +14,22 @@ test('dataset editor accepts the current datasets', () => {
 test('dataset editor rejects duplicate and unknown section IDs', () => {
   assert.throws(() => validateDataset({ ...portfolio, project: [1, 1] }), /duplicate ID/)
   assert.throws(() => validateDataset({ ...portfolio, project: [999999] }), /unknown ID/)
+})
+
+test('dataset editor validates the optional dataset name', () => {
+  assert.doesNotThrow(() => validateDataset({ ...portfolio, name: 'Custom dataset' }))
+  assert.doesNotThrow(() => validateDataset(Object.fromEntries(
+    Object.entries(portfolio).filter(([key]) => key !== 'name')
+  )))
+  assert.throws(() => validateDataset({ ...portfolio, name: '  ' }), /non-empty string/)
+  assert.throws(() => validateDataset({ ...portfolio, name: 42 }), /non-empty string/)
+})
+
+test('dataset editor validates supported template names', () => {
+  assert.ok(datasetTemplateOptions.some(option => option.value === 'portfolio'))
+  assert.ok(datasetTemplateOptions.some(option => option.value === 'print-resume'))
+  assert.doesNotThrow(() => validateDataset({ ...portfolio, template: 'portfolio' }))
+  assert.throws(() => validateDataset({ ...portfolio, template: 'portfolio.ejs' }), /Unknown dataset template/)
 })
 
 test('dataset editor validates experience references and language selections', () => {

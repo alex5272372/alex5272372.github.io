@@ -34,8 +34,12 @@ test('dataset sections match data file names', async () => {
     }
   }
   for (const dataset of [portfolio, printResume]) {
+    assert.equal(typeof dataset.name, 'string')
+    assert.equal(typeof dataset.template, 'string')
     for (const section of Object.keys(dataset)) {
-      if (section !== 'language') assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
+      if (!['name', 'template', 'language'].includes(section)) {
+        assert.ok(dataFiles.has(`${section}.json`), `No data file for dataset section ${section}`)
+      }
     }
     for (const item of dataset.language) assert.ok(Object.hasOwn(languages, item.code), `Unknown locale ${item.code}`)
   }

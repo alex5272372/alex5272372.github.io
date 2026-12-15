@@ -208,8 +208,11 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       const removeRecordButton = document.createElement('button')
       removeRecordButton.type = 'button'
       removeRecordButton.className = 'data-editor-remove-record'
-      removeRecordButton.textContent = 'Remove'
       removeRecordButton.setAttribute('aria-label', `Remove record ${recordIndex + 1}`)
+      const removeIcon = document.createElement('i')
+      removeIcon.className = 'fa fa-trash'
+      removeIcon.setAttribute('aria-hidden', 'true')
+      removeRecordButton.append(removeIcon)
       removeRecordButton.addEventListener('click', () => {
         if (!syncGrid()) return
         records.splice(recordIndex, 1)
