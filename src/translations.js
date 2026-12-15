@@ -1,6 +1,6 @@
 export const messages = {
   en: {
-    language: 'Language', about: 'About', aboutMe: 'About Me',
+    language: 'Language', home: 'Home', about: 'About', aboutMe: 'About Me',
     quality: 'Quality', educationExperience: 'Education & Experience',
     skills: 'Skills', mySkills: 'My Skills', portfolio: 'Portfolio',
     gallery: 'Gallery', myProjects: 'My Projects', recommendations: 'Recommendations',
@@ -17,7 +17,7 @@ export const messages = {
     personalFields: { firstName: 'First Name', lastName: 'Last Name', name: 'Name', address: 'Address', birthday: 'Birthday', degree: 'Degree', email: 'Email', employmentOptions: 'Employment Options', experience: 'Experience', phone: 'Phone', salaryExpectation: 'Salary Expectation', website: 'Website', linkedin: 'LinkedIn' }
   },
   ru: {
-    language: 'Язык', about: 'Обо мне', aboutMe: 'Обо мне',
+    language: 'Язык', home: 'Главная', about: 'Обо мне', aboutMe: 'Обо мне',
     quality: 'Квалификация', educationExperience: 'Образование и опыт',
     skills: 'Навыки', mySkills: 'Мои навыки', portfolio: 'Портфолио',
     gallery: 'Галерея', myProjects: 'Мои проекты', recommendations: 'Рекомендации',
@@ -34,7 +34,7 @@ export const messages = {
     personalFields: { firstName: 'Имя', lastName: 'Фамилия', name: 'Имя', address: 'Адрес', birthday: 'Дата рождения', degree: 'Образование', email: 'Эл. почта', employmentOptions: 'Формат работы', experience: 'Опыт', phone: 'Телефон', salaryExpectation: 'Ожидания по зарплате', website: 'Веб-сайт', linkedin: 'LinkedIn' }
   },
   ua: {
-    language: 'Мова', about: 'Про мене', aboutMe: 'Про мене',
+    language: 'Мова', home: 'Головна', about: 'Про мене', aboutMe: 'Про мене',
     quality: 'Кваліфікація', educationExperience: 'Освіта та досвід',
     skills: 'Навички', mySkills: 'Мої навички', portfolio: 'Портфоліо',
     gallery: 'Галерея', myProjects: 'Мої проєкти', recommendations: 'Рекомендації',
@@ -51,7 +51,7 @@ export const messages = {
     personalFields: { firstName: "Ім'я", lastName: 'Прізвище', name: "Ім'я", address: 'Адреса', birthday: 'Дата народження', degree: 'Освіта', email: 'Ел. пошта', employmentOptions: 'Формат роботи', experience: 'Досвід', phone: 'Телефон', salaryExpectation: 'Очікування щодо зарплати', website: 'Вебсайт', linkedin: 'LinkedIn' }
   },
   bg: {
-    language: 'Език', about: 'За мен', aboutMe: 'За мен',
+    language: 'Език', home: 'Начало', about: 'За мен', aboutMe: 'За мен',
     quality: 'Квалификация', educationExperience: 'Образование и опит',
     skills: 'Умения', mySkills: 'Моите умения', portfolio: 'Портфолио',
     gallery: 'Галерия', myProjects: 'Моите проекти', recommendations: 'Препоръки',

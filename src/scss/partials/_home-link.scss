@@ -1,0 +1,31 @@
+.home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px 10px;
+    background: #fff;
+    color: #292929;
+    font: 14px Arial, sans-serif;
+    text-decoration: none;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+    background: #eee;
+    color: #292929;
+}
+
+.home-link-site {
+    position: fixed;
+    top: 10px;
+    left: 16px;
+    z-index: 1040;
+}
+
+@media print {
+    .home-link-site {
+        display: none;
+    }
+}

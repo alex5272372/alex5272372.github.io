@@ -13,12 +13,18 @@
     top: 0;
     z-index: 10;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: flex-end;
     gap: 12px;
     width: min(210mm, 100%);
     margin: 0 auto;
     padding: 10px 12mm;
     background: #ffffff;
+}
+
+.print-toolbar .home-link {
+    margin-right: auto;
 }
 
 .print-button {
@@ -222,11 +228,12 @@
 
 @media print {
     @page {
-        size: A4;
-        margin: 0;
+        size: A4 portrait;
+        margin: 12mm;
     }
 
     .print-resume-page {
+        margin: 0;
         background: #ffffff;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
@@ -237,8 +244,26 @@
     }
 
     .resume-sheet {
-        width: 210mm;
+        width: auto;
+        min-height: 0;
         margin: 0;
+        border: 0;
+        padding: 0;
         box-shadow: none;
+    }
+
+    .resume-header,
+    .resume-section {
+        break-inside: avoid-page;
+    }
+
+    .resume-experience {
+        break-inside: auto;
+    }
+
+    // A break-after rule on grid titles can keep subsequent sections together.
+    .resume-experience-item,
+    .resume-education-item {
+        break-inside: avoid-page;
     }
 }

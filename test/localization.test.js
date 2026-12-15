@@ -65,7 +65,15 @@ test('each localized page links to the same page in all languages', async () => 
       const html = await ejs.renderFile(template, pageData)
       assert.match(html, new RegExp(`<html lang="${languages[language].htmlLang}">`))
       assert.ok(html.includes('class="language-flag"'))
+      const flags = html.match(/<svg class="language-flag"[^>]*>/g) || []
+      assert.equal(flags.length, Object.keys(languages).length + 1)
+      for (const flag of flags) assert.match(flag, /width="30" height="20"/)
       assert.ok(!html.includes('undefined'))
+      if (page !== 'index') {
+        assert.ok(html.includes(`href="${pagePath('index', language)}"`))
+        assert.match(html, /<i class="fas fa-home" aria-hidden="true"><\/i>/)
+        assert.ok(html.includes(`<span>${ejs.escapeXML(pageData.text.home)}</span>`))
+      }
       for (const code of Object.keys(languages)) {
         assert.ok(html.includes(`href="${pagePath(page, code)}"`), `${page} ${language}: ${code}`)
       }
@@ -100,5 +108,14 @@ test('each localized page links to the same page in all languages', async () => 
         assert.ok(html.includes('src="../img/profile.png"'))
       }
     }
+  }
+})
+
+test('editors link home with an icon', async () => {
+  for (const editor of ['data-editor', 'dataset-editor']) {
+    const html = await ejs.renderFile(path.resolve('src', 'templates', `${editor}.ejs`), templateData('en'))
+    assert.match(html, /<a class="home-link" href="index\.html">/)
+    assert.match(html, /<i class="fas fa-home" aria-hidden="true"><\/i>/)
+    assert.ok(html.includes('<span>Home</span>'))
   }
 })
