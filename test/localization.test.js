@@ -120,6 +120,19 @@ test('each localized page links to the same page in all languages', async () => 
   }
 })
 
+test('job-specific full resume renders its selected certifications and training', async () => {
+  const data = templateData('en', 'yug-neftegaz-1c-programmer')
+  const html = await ejs.renderFile(
+    path.resolve('src', 'templates', 'full-resume.ejs'),
+    data
+  )
+
+  assert.match(html, /1C:Professional - Platform 8\.2/)
+  assert.match(html, /1C:Professional - Accounting for Ukraine/)
+  assert.match(html, /Cost Calculation Algorithms in RAUZ Mode/)
+  assert.match(html, /Accountant/)
+})
+
 test('editors link home with an icon', async () => {
   for (const editor of ['data-editor', 'dataset-editor']) {
     const html = await ejs.renderFile(path.resolve('src', 'templates', `${editor}.ejs`), templateData('en'))

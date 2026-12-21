@@ -109,7 +109,8 @@
 }
 
 .full-resume-experience-item,
-.full-resume-education-item {
+.full-resume-education-item,
+.full-resume-credential-item {
     margin-bottom: 3.5mm;
     break-inside: avoid-page;
 }
@@ -123,7 +124,8 @@
 }
 
 .full-resume-role-heading h3,
-.full-resume-education-item h3 {
+.full-resume-education-item h3,
+.full-resume-credential-item h3 {
     margin: 0;
     font-size: 10pt;
     font-weight: 700;
@@ -159,6 +161,14 @@
 }
 
 .full-resume-education-item p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1mm 4mm;
+    margin: 0.5mm 0 0;
+}
+
+.full-resume-credential-meta {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

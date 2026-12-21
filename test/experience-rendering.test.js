@@ -8,6 +8,7 @@ import { languages } from '../src/js/common.js'
 import portfolioDataset from '../src/dataset/portfolio.json' with { type: 'json' }
 import printResumeDataset from '../src/dataset/print-resume.json' with { type: 'json' }
 import fullResumeDataset from '../src/dataset/full-resume.json' with { type: 'json' }
+import yugNeftegasDataset from '../src/dataset/yug-neftegaz-1c-programmer.json' with { type: 'json' }
 
 const readDataFile = async name =>
   JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url))).data
@@ -37,6 +38,70 @@ test('full resume contains every experience and responsibility in reverse chrono
       item.responsibilityId
     )
   }
+})
+
+test('Triumph Media Group project management includes 1C Document Management', () => {
+  const responsibility = responsibilities.find(record => record.id === 40)
+  assert.ok(responsibility.technologyId.includes(18))
+
+  for (const [datasetName, dataset] of [
+    ['full-resume', fullResumeDataset],
+    ['yug-neftegaz-1c-programmer', yugNeftegasDataset]
+  ]) {
+    const experience = dataset.experience.find(item => item.experienceId === 17)
+    const selected = experience.responsibility.find(item => item.responsibilityId === 40)
+    assert.ok(selected.technologyId.includes(18), datasetName)
+
+    const rendered = templateData('en', datasetName).experience.find(item => item.id === 17)
+    const renderedResponsibility = rendered.responsibility.find(item => item.id === 40)
+    assert.ok(renderedResponsibility.technology.some(item => item.name === '1C:Document Management'))
+  }
+})
+
+test('data-exchange responsibilities include 1C Data Conversion 2.0', () => {
+  const conversion = technologies.find(record => record.id === 15)
+  const dataExchangeResponsibilities = [16, 21, 29, 41]
+
+  assert.equal(conversion.name.en, '1C:Data Conversion 2.0')
+  for (const responsibilityId of dataExchangeResponsibilities) {
+    assert.ok(responsibilities.find(record => record.id === responsibilityId)
+      .technologyId.includes(conversion.id))
+  }
+
+  for (const dataset of [fullResumeDataset, yugNeftegasDataset]) {
+    for (const selected of dataset.experience.flatMap(item => item.responsibility)
+      .filter(item => dataExchangeResponsibilities.includes(item.responsibilityId))) {
+      assert.ok(selected.technologyId.includes(conversion.id))
+    }
+  }
+})
+
+test('warehouse accounting and import responsibilities include 1C Trade Management', () => {
+  const tradeManagement = technologies.find(record => record.id === 47)
+  const responsibilityIds = [37, 44]
+
+  assert.equal(tradeManagement.name.en, '1C:Trade Management')
+  for (const responsibilityId of responsibilityIds) {
+    assert.ok(responsibilities.find(record => record.id === responsibilityId)
+      .technologyId.includes(tradeManagement.id))
+  }
+
+  for (const dataset of [fullResumeDataset, yugNeftegasDataset]) {
+    for (const selected of dataset.experience.flatMap(item => item.responsibility)
+      .filter(item => responsibilityIds.includes(item.responsibilityId))) {
+      assert.ok(selected.technologyId.includes(tradeManagement.id))
+    }
+  }
+})
+
+test('Yug-Neftegas dataset includes the Epicentr K experience', () => {
+  const experience = templateData('en', 'yug-neftegaz-1c-programmer')
+    .experience.find(item => item.id === 18)
+
+  assert.equal(experience.organization.name, 'Epicentr K')
+  assert.deepEqual(experience.responsibility.map(item => item.id), [42, 43, 44, 45, 73])
+  assert.ok(experience.responsibility.find(item => item.id === 44)
+    .technology.some(item => item.name === '1C:Trade Management'))
 })
 
 test('full resume retains selected skills and adds skills linked to responsibility technologies', () => {

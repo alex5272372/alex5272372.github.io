@@ -152,7 +152,7 @@
     },
     {
       "id": 16,
-      "technologyId": [8],
+      "technologyId": [8, 15],
       "name": {
         "en": "Managing data exchange across a distributed information database",
         "ru": "Управление обменом данными в распределенной информационной базе",
@@ -202,7 +202,7 @@
     },
     {
       "id": 21,
-      "technologyId": [8],
+      "technologyId": [8, 15],
       "name": {
         "en": "Implementing report uploads and data exchange with government services",
         "ru": "Внедрение загрузки отчетов и обмена данными с государственными службами",
@@ -282,7 +282,7 @@
     },
     {
       "id": 29,
-      "technologyId": [8],
+      "technologyId": [8, 15],
       "name": {
         "en": "Coordinating data exchange between configurations",
         "ru": "Координация обмена данными между конфигурациями",
@@ -362,7 +362,7 @@
     },
     {
       "id": 37,
-      "technologyId": [8],
+      "technologyId": [8, 47],
       "name": {
         "en": "Developing the Import subsystem",
         "ru": "Разработка подсистемы импорта",
@@ -392,7 +392,7 @@
     },
     {
       "id": 40,
-      "technologyId": [20],
+      "technologyId": [20, 18],
       "name": {
         "en": "Managing a project",
         "ru": "Руководство проектом",
@@ -402,7 +402,7 @@
     },
     {
       "id": 41,
-      "technologyId": [8],
+      "technologyId": [8, 15],
       "name": {
         "en": "Configuring data exchange",
         "ru": "Настройка обмена данными",
@@ -432,7 +432,7 @@
     },
     {
       "id": 44,
-      "technologyId": [8],
+      "technologyId": [8, 47],
       "name": {
         "en": "Implementing warehouse balance and targeted-storage accounting",
         "ru": "Внедрение учета складских остатков и адресного хранения",

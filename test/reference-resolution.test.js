@@ -29,7 +29,7 @@ test('every summary links personal information by type', () => {
     ['phone', 'phoneId', true]
   ]
 
-  assert.equal(summaries.length, 5)
+  assert.equal(summaries.length, 6)
   assert.deepEqual(personalInfo.map(item => item.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
   for (const summary of summaries) {
     assert.equal(summary.addressId, 4)

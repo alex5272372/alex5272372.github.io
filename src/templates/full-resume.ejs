@@ -16,7 +16,7 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
   <body class="full-resume-page">
     <div class="full-resume-toolbar" role="toolbar" aria-label="<%= text.resumeActions %>">
       <%- include('partials/home-link.ejs', { fixed: false }) %>
-      <%- include('partials/language-selector.ejs', { page: 'full-resume' }) %>
+      <%- include('partials/language-selector.ejs', { page: datasetName }) %>
       <button class="full-resume-print-button" type="button" onclick="window.print()">
         <i class="fas fa-print" aria-hidden="true"></i>
         <%= text.printResume %>
@@ -101,6 +101,48 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
             <span class="full-resume-dates"><%= item.startDate.slice(0, 4) %> - <%= item.endDate.slice(0, 4) %></span>
             <% } %>
           </p>
+        </article>
+        <% }) %>
+      </section>
+      <% } %>
+
+      <% if (certifications.length) { %>
+      <section class="full-resume-section">
+        <h2><%= text.certifications %></h2>
+        <% certifications.forEach(item => { %>
+        <article class="full-resume-credential-item">
+          <h3><%= item.qualification.name %><% if (item.certificateNumber) { %> (<%= text.certificate %> <%= item.certificateNumber %>)<% } %></h3>
+          <p class="full-resume-credential-meta">
+            <strong><%= item.organization.name %></strong>
+            <% if (item.startDate || item.endDate) { %>
+            <span class="full-resume-dates"><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></span>
+            <% } %>
+          </p>
+          <% if (item.url) { %>
+          <p><a href="<%= item.url %>"><%= text.viewCertificate %></a></p>
+          <% } %>
+        </article>
+        <% }) %>
+      </section>
+      <% } %>
+
+      <% if (training.length) { %>
+      <section class="full-resume-section">
+        <h2><%= text.training %></h2>
+        <% training.forEach(item => { %>
+        <article class="full-resume-credential-item">
+          <h3><%= item.qualification.name %></h3>
+          <% if (item.organization || item.startDate || item.endDate) { %>
+          <p class="full-resume-credential-meta">
+            <% if (item.organization) { %><strong><%= item.organization.name %></strong><% } %>
+            <% if (item.startDate || item.endDate) { %>
+            <span class="full-resume-dates"><%= formatDate(item.startDate) %><% if (item.endDate && item.endDate !== item.startDate) { %> - <%= formatDate(item.endDate) %><% } %></span>
+            <% } %>
+          </p>
+          <% } %>
+          <% if (item.description) { %>
+          <p><%= item.description %></p>
+          <% } %>
         </article>
         <% }) %>
       </section>

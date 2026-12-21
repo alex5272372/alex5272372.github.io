@@ -237,7 +237,8 @@
         {
           "responsibilityId": 44,
           "technologyId": [
-            8
+            8,
+            47
           ]
         },
         {
@@ -256,7 +257,8 @@
         {
           "responsibilityId": 40,
           "technologyId": [
-            20
+            20,
+            18
           ]
         },
         {
@@ -268,7 +270,8 @@
         {
           "responsibilityId": 41,
           "technologyId": [
-            22
+            22,
+            15
           ]
         }
       ]
@@ -298,7 +301,8 @@
         {
           "responsibilityId": 41,
           "technologyId": [
-            8
+            8,
+            15
           ]
         }
       ]
@@ -342,7 +346,8 @@
         {
           "responsibilityId": 37,
           "technologyId": [
-            8
+            8,
+            47
           ]
         },
         {
@@ -407,7 +412,8 @@
         {
           "responsibilityId": 29,
           "technologyId": [
-            8
+            8,
+            15
           ]
         }
       ]
@@ -461,7 +467,8 @@
         {
           "responsibilityId": 21,
           "technologyId": [
-            8
+            8,
+            15
           ]
         },
         {
@@ -484,7 +491,8 @@
         {
           "responsibilityId": 16,
           "technologyId": [
-            8
+            8,
+            15
           ]
         },
         {
@@ -677,6 +685,8 @@
     19,
     20,
     21,
+    22,
+    23,
     27,
     28,
     29,

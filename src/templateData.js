@@ -265,7 +265,7 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
   } = localize(selected, language)
 
   return {
-    language, languageInfo: languages, text: messages[language], pagePath, formatDate, datasetOptions,
+    language, languageInfo: languages, text: messages[language], pagePath, formatDate, datasetName, datasetOptions,
     ...remaining, projects: project, skills: skill, recommendations: recommendation,
     certifications: certification, languages: selectedLanguages, interests: interest,
     qualifications: qualification
