@@ -100,6 +100,19 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
       </section>
       <% } %>
 
+      <% if (languages.length) { %>
+      <section class="resume-section">
+        <h2 class="resume-section-title"><%= text.languages %></h2>
+        <div class="resume-section-content">
+          <ul class="resume-language-list">
+            <% languages.forEach(item => { %>
+            <li><%= item.name %>: <%= item.level.name %></li>
+            <% }) %>
+          </ul>
+        </div>
+      </section>
+      <% } %>
+
       <% if (education.length) { %>
       <section class="resume-section">
         <h2 class="resume-section-title"><%= text.education %></h2>

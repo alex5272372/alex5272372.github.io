@@ -521,6 +521,33 @@
         "ua": "Azure",
         "bg": "Azure"
       }
+    },
+    {
+      "id": 59,
+      "name": {
+        "en": "SpecKit",
+        "ru": "SpecKit",
+        "ua": "SpecKit",
+        "bg": "SpecKit"
+      }
+    },
+    {
+      "id": 60,
+      "name": {
+        "en": "xUnit",
+        "ru": "xUnit",
+        "ua": "xUnit",
+        "bg": "xUnit"
+      }
+    },
+    {
+      "id": 61,
+      "name": {
+        "en": "Azure DevOps Pipelines",
+        "ru": "Azure DevOps Pipelines",
+        "ua": "Azure DevOps Pipelines",
+        "bg": "Azure DevOps Pipelines"
+      }
     }
   ],
   "fields": [

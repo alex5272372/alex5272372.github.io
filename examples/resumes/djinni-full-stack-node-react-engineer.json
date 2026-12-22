@@ -1,0 +1,183 @@
+{
+  "source": "https://djinni.co/q/996baff59b/",
+  "title": "Full-Stack Engineer (Node.js / React.js)",
+  "summary": "Full-stack engineer with 3.5 years of experience focused on Node.js and React.js. The profile describes ownership across the feature lifecycle, from database schema and business logic through APIs and frontend integration, with strengths in backend logic, data consistency, and multi-tenant SaaS.",
+  "totalExperience": "3.5 years",
+  "skills": [
+    {
+      "name": "Node.js",
+      "experience": "3 years"
+    },
+    {
+      "name": "TypeScript",
+      "experience": "3 years"
+    },
+    {
+      "name": "PostgreSQL",
+      "experience": "3 years"
+    },
+    {
+      "name": "API Integration",
+      "experience": "3 years"
+    },
+    {
+      "name": "WebSockets",
+      "experience": "3 years"
+    },
+    {
+      "name": "Swagger",
+      "experience": "3 years"
+    },
+    {
+      "name": "Database Design and Architecture",
+      "experience": "3 years"
+    },
+    {
+      "name": "Nest.js",
+      "experience": "1.5 years"
+    },
+    {
+      "name": "Express.js",
+      "experience": "6 months"
+    },
+    {
+      "name": "Fastify",
+      "experience": "6 months"
+    },
+    {
+      "name": "Koa.js",
+      "experience": "6 months"
+    },
+    {
+      "name": "AWS",
+      "experience": "1.5 years"
+    },
+    {
+      "name": "Redis",
+      "experience": "1 year"
+    },
+    {
+      "name": "React.js",
+      "experience": "1.5 years"
+    },
+    {
+      "name": "Redux",
+      "experience": "1.5 years"
+    },
+    {
+      "name": "Creative AI Integration",
+      "experience": "1 year"
+    }
+  ],
+  "additionalSkills": [
+    "Payment Gateway Integration"
+  ],
+  "agenticCodingExperience": [
+    {
+      "name": "Claude Code",
+      "experience": "2.5 years"
+    },
+    {
+      "name": "Cursor",
+      "experience": "2.5 years"
+    }
+  ],
+  "domains": [
+    {
+      "name": "Dating",
+      "experience": "1 year"
+    },
+    {
+      "name": "SaaS",
+      "experience": "2 years"
+    },
+    {
+      "name": "Fintech",
+      "experience": "6 months"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Ukrainian",
+      "level": "Native"
+    },
+    {
+      "name": "Russian",
+      "level": "C2 - Proficient"
+    },
+    {
+      "name": "English",
+      "level": "B2 - Upper Intermediate"
+    }
+  ],
+  "education": {
+    "degree": "Bachelor's"
+  },
+  "technicalExperience": {
+    "backend": [
+      "Node.js",
+      "Nest.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Knex.js",
+      "Redis"
+    ],
+    "frontend": [
+      "Next.js",
+      "React.js",
+      "Redux",
+      "Zustand",
+      "TanStack / React Query",
+      "Tailwind",
+      "Shadcn"
+    ],
+    "otherTechnologies": [
+      "Koa.js",
+      "Fastify.js",
+      "MongoDB",
+      "FFmpeg",
+      "GraphQL",
+      "Jest",
+      "Swagger"
+    ],
+    "infrastructure": [
+      "CI/CD",
+      "Docker",
+      "AWS EC2",
+      "AWS S3",
+      "AWS Lambda",
+      "CloudFront",
+      "Nginx",
+      "SSL",
+      "Linux",
+      "DNS"
+    ]
+  },
+  "experienceOverview": [
+    "Works across the full feature lifecycle: database schema, business logic, API layer, and backend integration on the frontend.",
+    "Describes experience with full-project ownership, one-to-one communication with foreign clients, and preparing TTD.",
+    "Highlights backend logic, data consistency, multi-tenant SaaS, and maintaining complex business systems."
+  ],
+  "jobPreferences": {
+    "role": "Full-Stack Engineer (Node.js / React.js)",
+    "location": "Bulgaria, Burgas",
+    "workMode": "Remote",
+    "schedule": [
+      "Full-time",
+      "Part-time"
+    ],
+    "fullTimeCompensation": "$2,600 per month gross",
+    "partTimeCompensation": "$20 per hour",
+    "excludedDomains": [
+      "Adult",
+      "Gambling",
+      "Gamedev",
+      "Blockchain / Crypto"
+    ]
+  },
+  "profileNotes": [
+    "The profile gives total experience but no employer names or employment dates.",
+    "Education is listed as a bachelor's degree; no field or graduation date is provided."
+  ]
+}

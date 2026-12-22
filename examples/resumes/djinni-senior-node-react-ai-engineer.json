@@ -1,0 +1,173 @@
+{
+  "source": "https://djinni.co/q/6ba1d4e17c/",
+  "title": "Senior Software Engineer (Nodejs / Reactjs / AI)",
+  "summary": "Senior software engineer with 10 years of experience. The profile highlights Node.js and TypeScript backend systems, React frontend work, event-driven microservices, payroll and maritime systems, infrastructure automation, and AI-agent integration.",
+  "skills": [
+    {
+      "name": "TypeScript",
+      "experience": "7 years"
+    },
+    {
+      "name": "JavaScript",
+      "experience": "8 years"
+    },
+    {
+      "name": "Microservices",
+      "experience": "6 years"
+    },
+    {
+      "name": "Node.js",
+      "experience": "8 years"
+    },
+    {
+      "name": "PostgreSQL",
+      "experience": "7 years"
+    },
+    {
+      "name": "MySQL",
+      "experience": "6 years"
+    },
+    {
+      "name": "Redis",
+      "experience": "6 years"
+    },
+    {
+      "name": "AWS",
+      "experience": "6 years"
+    },
+    {
+      "name": "Express.js",
+      "experience": "7 years"
+    },
+    {
+      "name": "Nest.js",
+      "experience": "6 years"
+    },
+    {
+      "name": "React.js",
+      "experience": "6 years"
+    },
+    {
+      "name": "Docker",
+      "experience": "8 years"
+    },
+    {
+      "name": "Terraform",
+      "experience": "2 years"
+    },
+    {
+      "name": "Linux",
+      "experience": "8 years"
+    },
+    {
+      "name": "Git",
+      "experience": "10 years"
+    },
+    {
+      "name": "Redux",
+      "experience": "5 years"
+    },
+    {
+      "name": "Webpack",
+      "experience": "4 years"
+    },
+    {
+      "name": "TypeORM",
+      "experience": "3 years"
+    }
+  ],
+  "additionalSkills": [
+    "Nginx",
+    "AWS SQS/SNS",
+    "AWS SES"
+  ],
+  "agenticCodingExperience": [
+    {
+      "name": "Claude Code"
+    },
+    {
+      "name": "Cursor"
+    }
+  ],
+  "totalExperience": "10 years",
+  "languages": [
+    {
+      "name": "English",
+      "level": "C1 - Advanced"
+    },
+    {
+      "name": "Ukrainian",
+      "level": "Native"
+    }
+  ],
+  "technicalExperience": {
+    "backend": [
+      "JavaScript",
+      "Node.js",
+      "TypeScript",
+      "Nest.js",
+      "Express.js"
+    ],
+    "frontend": [
+      "React.js",
+      "TypeScript",
+      "Next.js",
+      "Redux",
+      "Sass",
+      "Webpack",
+      "Vite",
+      "Styled-components",
+      "MUI",
+      "Storybook"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "MongoDB"
+    ],
+    "orms": [
+      "Sequelize.js",
+      "TypeORM",
+      "Objection.js"
+    ],
+    "messaging": [
+      "RabbitMQ",
+      "Kafka",
+      "NATS",
+      "AWS SNS/SQS"
+    ],
+    "infrastructure": [
+      "Git",
+      "Docker",
+      "Terraform",
+      "AWS SES",
+      "S3",
+      "Nginx"
+    ]
+  },
+  "highlights": [
+    "Engineered an event-driven microservice that automated manual payroll and payment operations and scaled to more than 6 million events per month.",
+    "Designed event-driven microservices for maritime operations involving vessels and ports, using Domain-Driven Design principles.",
+    "Developed a tracking system for more than 1,000 vessels and over 500 million location data points, with millisecond-speed data retrieval.",
+    "Implemented API-key logic and a multi-tenant access-control system, along with caching, rate limiting, and automated API documentation.",
+    "Automated cloud infrastructure and deployment using infrastructure as code and CI/CD pipelines.",
+    "Integrated AI agents into software development workflows.",
+    "Designed a solution for concurrency issues when processing large sets of events in parallel.",
+    "Led migration from legacy services to a new system, transferring millions of rows with safeguards against data loss.",
+    "Acted as solution architect on several projects and delivered them to production.",
+    "Built an email service integrated with external providers and refactored legacy email handling to improve stability, performance, and high-volume processing.",
+    "Created polyguist.com, a personal project for learning vocabulary through visualizations."
+  ],
+  "jobPreferences": {
+    "workMode": "Remote",
+    "fullTimeCompensation": "$4,000 per month net",
+    "partTimeCompensation": "$30 per hour",
+    "locations": "Romania, Buharest, Konstantsa, Kluzh-Napoka"
+  },
+  "profileNotes": [
+    "The profile reports 10 years of experience but does not provide employer names or employment dates.",
+    "Eight initially collapsed skill entries were expanded on the profile and are included above.",
+    "Nginx, AWS SQS/SNS, and AWS SES are also listed in the profile's technology overview without experience durations."
+  ]
+}

@@ -120,6 +120,17 @@ test('each localized page links to the same page in all languages', async () => 
   }
 })
 
+test('print resume renders its selected language proficiencies', async () => {
+  for (const language of Object.keys(languages)) {
+    const data = templateData(language, 'print-resume')
+    const html = await ejs.renderFile(path.resolve('src', 'templates', 'print-resume.ejs'), data)
+    assert.ok(html.includes(`<h2 class="resume-section-title">${data.text.languages}</h2>`))
+    for (const item of data.languages) {
+      assert.ok(html.includes(`${item.name}: ${item.level.name}`))
+    }
+  }
+})
+
 test('job-specific full resume renders its selected certifications and training', async () => {
   const data = templateData('en', 'yug-neftegaz-1c-programmer')
   const html = await ejs.renderFile(

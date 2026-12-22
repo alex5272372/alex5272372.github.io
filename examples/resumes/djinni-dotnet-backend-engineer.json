@@ -1,0 +1,155 @@
+{
+  "source": "https://djinni.co/q/e009e7c69a/",
+  "title": "Backend .NET Developer",
+  "summary": "Backend .NET developer with 10 years of commercial C# experience across multi-tenant retail and FMCG SaaS, Microsoft Dynamics CRM/365 integrations, and invoice-processing software.",
+  "skills": [
+    {
+      "name": ".NET",
+      "experience": "10 years"
+    },
+    {
+      "name": "ASP.NET Core",
+      "experience": "7 years"
+    },
+    {
+      "name": "REST API",
+      "experience": "7 years"
+    },
+    {
+      "name": "Git",
+      "experience": "4 years"
+    },
+    {
+      "name": "LINQ",
+      "experience": "7 years"
+    },
+    {
+      "name": "JSON",
+      "experience": "7 years"
+    },
+    {
+      "name": "XML",
+      "experience": "7 years"
+    },
+    {
+      "name": "Entity Framework",
+      "experience": "7 years"
+    },
+    {
+      "name": "Swagger",
+      "experience": "5 years"
+    },
+    {
+      "name": "MS SQL Server",
+      "experience": "7 years"
+    }
+  ],
+  "additionalSkills": [
+    "PostgreSQL",
+    "Azure Storage",
+    "Azure Service Bus",
+    "Redis",
+    "CI/CD",
+    "Entity Framework Core",
+    "Azure",
+    "MongoDB",
+    "OOP",
+    "SOLID"
+  ],
+  "additionalSkillsNotExpanded": 9,
+  "agenticCodingExperience": [
+    {
+      "name": "Microsoft Copilot",
+      "experience": "6 months"
+    },
+    {
+      "name": "Claude Code",
+      "experience": "6 months"
+    }
+  ],
+  "domains": [
+    {
+      "name": "SaaS",
+      "experience": "4 years"
+    },
+    {
+      "name": "Fintech",
+      "experience": "3 years"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Ukrainian",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "B2 - Upper Intermediate"
+    }
+  ],
+  "workExperience": [
+    {
+      "area": "Multi-tenant retail and FMCG SaaS",
+      "period": "Past 4 years; exact dates and employer not specified",
+      "summary": "Developed a SaaS platform serving 60,000-90,000 users, with clients including Nestle and Coca-Cola. Took features from requirements and design through implementation, xUnit tests, production release, and post-release support.",
+      "technologies": [
+        "ASP.NET Core REST APIs",
+        "Azure Service Bus",
+        "Blob Storage",
+        "Azure ML",
+        "MS SQL Server",
+        "Entity Framework Core",
+        "xUnit"
+      ]
+    },
+    {
+      "area": "Microsoft Dynamics CRM / 365 integrations",
+      "period": "Earlier experience; exact dates not specified",
+      "summary": "Delivered integrations for banking, retail, and logistics clients. Served as the sole backend developer on a large-bank CRM rollout, covering Web API, plugins, workflows, banking API integrations, and a shared event-logging module.",
+      "technologies": [
+        "Microsoft Dynamics CRM",
+        "Microsoft Dynamics 365",
+        "Web API",
+        "Plugins",
+        "Workflows"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "InvoiceImport1C",
+      "period": "2026",
+      "summary": "Built an invoice-processing service that receives invoices by email, reads Excel directly and uses an LLM to extract data from PDFs, matches invoice lines to a 1C product catalog, and reconciles totals.",
+      "outcomes": [
+        "About 65% of invoice lines match automatically.",
+        "Invoice entry takes 10-15 minutes instead of 20-30 minutes."
+      ]
+    }
+  ],
+  "highlights": [
+    "Reduced false matches in a shelf-photo recognition pipeline from about 180 to about 12 per day by adapting matching logic to each product and client.",
+    "Reduced route planning for 30-40 field agents from 4-8 hours to 10-20 minutes.",
+    "Built a configurable KPI rules engine with email and Telegram notifications, producing about 1,000 notifications weekly.",
+    "Developed more than 30 of approximately 90 API modules in a schema-per-tenant architecture.",
+    "Implemented Excel import/export for files up to 100,000 rows, including validation and configurable scenarios.",
+    "Built invoice automation that matches lines to a 1C catalog and reconciles totals."
+  ],
+  "jobPreferences": {
+    "role": "Full-time remote .NET backend",
+    "preferredCompany": "Product company or stable engineering team",
+    "interests": [
+      "Long-term projects",
+      "Feature ownership",
+      "Technical input",
+      "Code review",
+      "CI/CD",
+      "Automated testing"
+    ],
+    "timeZone": "UTC+2",
+    "workSetup": [
+      "Reliable power supply",
+      "Fiber internet"
+    ],
+    "preferredLanguage": "Ukrainian"
+  }
+}

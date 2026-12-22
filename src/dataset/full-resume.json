@@ -15,7 +15,8 @@
         {
           "responsibilityId": 68,
           "technologyId": [
-            41
+            41,
+            60
           ]
         },
         {
@@ -28,6 +29,18 @@
           "responsibilityId": 51,
           "technologyId": [
             57
+          ]
+        },
+        {
+          "responsibilityId": 81,
+          "technologyId": [
+            59
+          ]
+        },
+        {
+          "responsibilityId": 82,
+          "technologyId": [
+            61
           ]
         }
       ]

@@ -1,0 +1,185 @@
+{
+  "source": "https://djinni.co/q/e7c8aa3d62/",
+  "title": "Senior .NET Software Engineer",
+  "summary": "15+ years in software development, database architecture, and financial risk analytics, with experience spanning UAV and computer-vision software, e-commerce, municipal systems, and banking.",
+  "skills": [
+    {
+      "name": "C#",
+      "experience": "8 years"
+    },
+    {
+      "name": ".NET",
+      "experience": "8 years"
+    },
+    {
+      "name": "Git",
+      "experience": "4 years"
+    },
+    {
+      "name": "Entity Framework",
+      "experience": "8 years"
+    },
+    {
+      "name": "SQL",
+      "experience": "More than 10 years"
+    },
+    {
+      "name": "REST API",
+      "experience": "8 years"
+    },
+    {
+      "name": "LINQ",
+      "experience": "8 years"
+    },
+    {
+      "name": "SOLID",
+      "experience": "8 years"
+    },
+    {
+      "name": "Docker",
+      "experience": "1 year"
+    },
+    {
+      "name": "MAVLink",
+      "experience": "2 years"
+    }
+  ],
+  "additionalSkillsNotExpanded": 15,
+  "agenticCodingExperience": [
+    {
+      "name": "Gemini",
+      "experience": "2 years"
+    }
+  ],
+  "domains": [
+    {
+      "name": "E-commerce / Marketplace",
+      "experience": "4 years"
+    },
+    {
+      "name": "Fintech",
+      "experience": "4 years"
+    },
+    {
+      "name": "Hardware / IoT",
+      "experience": "2 years"
+    },
+    {
+      "name": "DefTech",
+      "experience": "2 years"
+    },
+    {
+      "name": "Machine Learning / Big Data",
+      "experience": "3 years"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "B2 - Upper Intermediate"
+    },
+    {
+      "name": "Ukrainian",
+      "level": "Native"
+    }
+  ],
+  "workExperience": [
+    {
+      "area": "UAV, Computer Vision & Applied Software",
+      "employer": "Talan AI LLC",
+      "period": {
+        "start": 2023,
+        "end": "Present"
+      },
+      "summary": "Developed mathematical models, real-time video-processing software, backend services, and control interfaces for UAV applications. Worked with containerized services, autopilot and simulation ecosystems, MAVLink, and a biometric SDK.",
+      "technologies": [
+        "C#",
+        ".NET Core",
+        "Entity Framework Core",
+        "Python",
+        "Docker",
+        "Docker Compose",
+        "MAVLink",
+        "PX4",
+        "ArduPilot",
+        "QGroundControl",
+        "AirSim",
+        "jMAVSim",
+        "Neurotechnology biometric SDK"
+      ]
+    },
+    {
+      "area": "High-Load E-Commerce",
+      "employers": [
+        "Entry LLC",
+        "Foxtrot Group"
+      ],
+      "period": {
+        "start": 2019,
+        "end": 2023
+      },
+      "summary": "Contributed to refactoring and migrating platform modules to .NET Core 3.1, containerized services, and optimized queries, stored procedures, and data pipelines across several database systems. Also worked with search, caching, payments, maps, and cloud storage integrations.",
+      "technologies": [
+        ".NET Core 3.1",
+        "Docker",
+        "MS SQL Server",
+        "Oracle",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Redis",
+        "AWS S3",
+        "Google Pay",
+        "Google Maps",
+        "OpenStreetMap APIs"
+      ]
+    },
+    {
+      "area": "Municipal & Dispatching Systems",
+      "employer": "SEA Systems SE",
+      "period": {
+        "start": 2018,
+        "end": 2019
+      },
+      "summary": "Architected and built a municipal parking-payment system for Kyiv and an elevator dispatching and monitoring system used across Ukrainian cities.",
+      "technologies": [
+        "C#",
+        "ASP.NET MVC",
+        "WCF",
+        "MS SQL Server",
+        "MySQL",
+        "FreeSWITCH"
+      ]
+    },
+    {
+      "area": "Banking, Lending & Risk Analytics",
+      "employers": [
+        "FUIB",
+        "Bank Forum",
+        "VTB Bank",
+        "Nadra Bank"
+      ],
+      "period": {
+        "start": 2007,
+        "end": 2018
+      },
+      "summary": "Supported consumer-lending front-office systems and built internal tools at FUIB. Earlier banking work included credit scoring, portfolio, liquidity and operational-risk analysis, and reporting automation.",
+      "technologies": [
+        "C#",
+        "WCF",
+        "Oracle PL/SQL",
+        "MS SQL Server",
+        "SQL",
+        "C++",
+        "VBA"
+      ]
+    }
+  ],
+  "highlights": [
+    "Computer-vision and real-time video-processing software for UAV applications.",
+    "Contributed to Foxtrot platform migration to .NET Core 3.1 and improvements to search and caching.",
+    "Containerized backend services with Docker and Docker Compose.",
+    "Built municipal parking-payment and elevator-dispatching systems.",
+    "Optimized queries, stored procedures, and data pipelines across MS SQL Server, Oracle, and PostgreSQL.",
+    "Applied software engineering and data analysis to banking risk and reporting."
+  ]
+}

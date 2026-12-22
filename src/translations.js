@@ -2,7 +2,7 @@ export const messages = {
   en: {
     language: 'Language', home: 'Home', about: 'About', aboutMe: 'About Me',
     quality: 'Quality', educationExperience: 'Education & Experience',
-    skills: 'Skills', mySkills: 'My Skills', portfolio: 'Portfolio',
+    skills: 'Skills', mySkills: 'My Skills', languages: 'Languages', portfolio: 'Portfolio',
     gallery: 'Gallery', myProjects: 'My Projects', recommendations: 'Recommendations',
     peopleSay: 'People Say', intro: "I'm", printResume: 'Print Resume',
     playVideo: 'Play Video', myEducation: 'My Education',
@@ -19,7 +19,7 @@ export const messages = {
   ru: {
     language: 'Язык', home: 'Главная', about: 'Обо мне', aboutMe: 'Обо мне',
     quality: 'Квалификация', educationExperience: 'Образование и опыт',
-    skills: 'Навыки', mySkills: 'Мои навыки', portfolio: 'Портфолио',
+    skills: 'Навыки', mySkills: 'Мои навыки', languages: 'Языки', portfolio: 'Портфолио',
     gallery: 'Галерея', myProjects: 'Мои проекты', recommendations: 'Рекомендации',
     peopleSay: 'Отзывы', intro: 'Я', printResume: 'Печать резюме',
     playVideo: 'Смотреть видео', myEducation: 'Мое образование',
@@ -36,7 +36,7 @@ export const messages = {
   ua: {
     language: 'Мова', home: 'Головна', about: 'Про мене', aboutMe: 'Про мене',
     quality: 'Кваліфікація', educationExperience: 'Освіта та досвід',
-    skills: 'Навички', mySkills: 'Мої навички', portfolio: 'Портфоліо',
+    skills: 'Навички', mySkills: 'Мої навички', languages: 'Мови', portfolio: 'Портфоліо',
     gallery: 'Галерея', myProjects: 'Мої проєкти', recommendations: 'Рекомендації',
     peopleSay: 'Відгуки', intro: 'Я', printResume: 'Друк резюме',
     playVideo: 'Дивитися відео', myEducation: 'Моя освіта',
@@ -53,7 +53,7 @@ export const messages = {
   bg: {
     language: 'Език', home: 'Начало', about: 'За мен', aboutMe: 'За мен',
     quality: 'Квалификация', educationExperience: 'Образование и опит',
-    skills: 'Умения', mySkills: 'Моите умения', portfolio: 'Портфолио',
+    skills: 'Умения', mySkills: 'Моите умения', languages: 'Езици', portfolio: 'Портфолио',
     gallery: 'Галерия', myProjects: 'Моите проекти', recommendations: 'Препоръки',
     peopleSay: 'Отзиви', intro: 'Аз съм', printResume: 'Печат на автобиография',
     playVideo: 'Гледайте видеото', myEducation: 'Моето образование',
