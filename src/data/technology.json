@@ -566,6 +566,24 @@
         "ua": "Python",
         "bg": "Python"
       }
+    },
+    {
+      "id": 64,
+      "name": {
+        "en": "Entity Framework",
+        "ru": "Entity Framework",
+        "ua": "Entity Framework",
+        "bg": "Entity Framework"
+      }
+    },
+    {
+      "id": 65,
+      "name": {
+        "en": "MongoDB",
+        "ru": "MongoDB",
+        "ua": "MongoDB",
+        "bg": "MongoDB"
+      }
     }
   ],
   "fields": [

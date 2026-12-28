@@ -1,0 +1,69 @@
+{
+  "name": "GT Protocol Full-Stack Engineer",
+  "template": "print-resume",
+  "project": [],
+  "education": [4, 3, 1],
+  "experience": [
+    {
+      "experienceId": 23,
+      "responsibility": [
+        { "responsibilityId": 83, "technologyId": [62, 63, 65] },
+        { "responsibilityId": 75, "technologyId": [39] },
+        { "responsibilityId": 82, "technologyId": [61] },
+        { "responsibilityId": 81, "technologyId": [59] }
+      ]
+    },
+    {
+      "experienceId": 22,
+      "responsibility": [
+        { "responsibilityId": 62, "technologyId": [27, 26, 29, 28] },
+        { "responsibilityId": 66, "outcomeId": 4, "technologyId": [9, 42] }
+      ]
+    },
+    {
+      "experienceId": 21,
+      "responsibility": [
+        { "responsibilityId": 56, "technologyId": [27, 26, 28, 36, 39, 40] },
+        { "responsibilityId": 57, "technologyId": [27, 26, 29, 37, 30, 31] },
+        { "responsibilityId": 60, "technologyId": [1] },
+        { "responsibilityId": 47, "technologyId": [55] },
+        { "responsibilityId": 58, "technologyId": [38, 52, 53, 54] }
+      ]
+    },
+    {
+      "experienceId": 20,
+      "responsibility": [
+        { "responsibilityId": 50, "technologyId": [26, 33, 34] },
+        { "responsibilityId": 70, "technologyId": [28, 35] }
+      ]
+    },
+    {
+      "experienceId": 19,
+      "responsibility": [
+        { "responsibilityId": 46, "technologyId": [25, 32] },
+        { "responsibilityId": 47, "technologyId": [28] },
+        { "responsibilityId": 49, "technologyId": [26, 27, 29, 30, 31] }
+      ]
+    },
+    {
+      "experienceId": 18,
+      "responsibility": [
+        { "responsibilityId": 42, "technologyId": [23, 24, 56] },
+        { "responsibilityId": 43, "technologyId": [8, 24] }
+      ]
+    }
+  ],
+  "skill": [103, 102, 94, 80, 62, 82, 75, 69, 100, 65, 55, 72, 79],
+  "recommendation": [],
+  "summaryId": 7,
+  "certification": [],
+  "language": [
+    { "code": "en", "level": "B2" },
+    { "code": "ru", "level": "C1" },
+    { "code": "ua", "level": "C1" },
+    { "code": "bg", "level": "B2" }
+  ],
+  "training": [],
+  "interest": [],
+  "qualification": []
+}

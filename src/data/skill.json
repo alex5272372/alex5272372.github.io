@@ -870,8 +870,9 @@
         "ua": "MongoDB",
         "bg": "MongoDB"
       },
-      "years": 0,
-      "technologyId": []
+      "technologyId": [
+        65
+      ]
     },
     {
       "id": 70,

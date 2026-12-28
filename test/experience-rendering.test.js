@@ -113,10 +113,62 @@ test('ZentixSoft dataset includes Trinetix Azure Functions and Python work', asy
   const html = await ejs.renderFile(path.resolve('src', 'templates', 'print-resume.ejs'), data)
 
   assert.equal(responsibility.name, 'Developing Azure Functions using Python')
-  assert.deepEqual(responsibility.technology.map(item => item.name), ['Azure Functions', 'Python'])
+  assert.deepEqual(responsibility.technology.map(item => item.name), ['Azure Functions', 'Python', 'MongoDB'])
   assert.ok(data.skills.some(item => item.name === 'Azure Functions'))
   assert.ok(data.skills.some(item => item.name === 'Python'))
   assert.ok(html.includes('Developing Azure Functions using Python'))
+})
+
+test('Trinetix Azure Functions work includes MongoDB in selected datasets', () => {
+  const mongoDB = technologies.find(item => item.name.en === 'MongoDB')
+  assert.ok(mongoDB)
+  assert.ok(responsibilities.find(item => item.id === 83).technologyId.includes(mongoDB.id))
+  assert.ok(skills.find(item => item.name.en === 'MongoDB').technologyId.includes(mongoDB.id))
+
+  for (const dataset of ['full-resume', 'zentixsoft-full-stack', 'gt-protocol-full-stack', 'blackthorn-react-dotnet']) {
+    const experience = templateData('en', dataset).experience.find(item => item.id === 23)
+    const responsibility = experience.responsibility.find(item => item.id === 83)
+    assert.ok(responsibility.technology.some(item => item.id === mongoDB.id), dataset)
+  }
+})
+
+test('GT Protocol resume highlights supported Python, real-time and AI-tool experience', async () => {
+  for (const language of Object.keys(languages)) {
+    const data = templateData(language, 'gt-protocol-full-stack')
+    const html = await ejs.renderFile(path.resolve('src', 'templates', 'print-resume.ejs'), data)
+    const trinetix = data.experience.find(item => item.id === 23)
+    const svitla = data.experience.find(item => item.id === 21)
+    assert.ok(trinetix.responsibility.some(item => item.id === 83))
+    assert.ok(svitla.responsibility.some(item => item.id === 60))
+    assert.ok(data.skills.some(item => item.id === 103))
+    assert.ok(data.summary[0].description.includes('GitHub Copilot'))
+    assert.ok(html.includes('GitHub Copilot'))
+  }
+})
+
+test('Blackthorn resume includes React, .NET and RabbitMQ experience', async () => {
+  const data = templateData('en', 'blackthorn-react-dotnet')
+  const trinetix = data.experience.find(item => item.id === 23)
+  const svitla = data.experience.find(item => item.id === 21)
+  const epicentr = data.experience.find(item => item.id === 18)
+  const html = await ejs.renderFile(path.resolve('src', 'templates', 'print-resume.ejs'), data)
+
+  assert.ok(trinetix.responsibility.some(item => item.technology.some(tech => tech.name === '.NET')))
+  assert.ok(svitla.responsibility.some(item => item.technology.some(tech => tech.name === 'React.js')))
+  assert.ok(epicentr.responsibility.some(item => item.technology.some(tech => tech.name === 'RabbitMQ')))
+  assert.ok(html.includes('RabbitMQ'))
+})
+
+test('Trinetix application development includes Entity Framework', () => {
+  const entityFramework = technologies.find(item => item.name.en === 'Entity Framework')
+  assert.ok(entityFramework)
+  assert.ok(responsibilities.find(item => item.id === 68).technologyId.includes(entityFramework.id))
+
+  for (const dataset of ['portfolio', 'print-resume', 'full-resume', 'blackthorn-react-dotnet']) {
+    const experience = templateData('en', dataset).experience.find(item => item.id === 23)
+    const responsibility = experience.responsibility.find(item => item.id === 68)
+    assert.ok(responsibility.technology.some(item => item.id === entityFramework.id), dataset)
+  }
 })
 
 test('full resume retains selected skills and adds skills linked to responsibility technologies', () => {

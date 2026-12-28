@@ -1,76 +1,101 @@
-# Portfolio
+# Portfolio and resume
 
-A personal portfolio and resume website built with EJS templates, Sass, and Webpack. A tile-based landing page links to the portfolio and printable resume.
+A static, multilingual portfolio and resume site built with EJS, Sass, Bootstrap, and Webpack. Content is stored in shared JSON records; independent datasets select what appears on each generated page.
 
-## Requirements
+## Get started
 
-- Node.js and npm
-
-## Getting started
-
-Install the project dependencies:
+Use Node.js 22 and npm. CI uses Node.js 22.
 
 ```sh
-npm install
-```
-
-Start the development server at [http://localhost:8080](http://localhost:8080):
-
-```sh
+npm ci
 npm start
 ```
 
-Use the JSON data editor at `http://localhost:8080/data-editor.html` to load and edit a data file. Saving writes directly to the selected file when the browser supports file access; otherwise, it downloads the edited JSON.
+Open [http://localhost:8080](http://localhost:8080). The landing page has four working tiles:
 
-Create a production build:
+- **Portfolio** opens the portfolio page.
+- **Resume** lets you select a dataset and open its generated page. The default is the print resume.
+- **Data editor** opens the editor for shared data records.
+- **Dataset editor** opens the editor for page selections.
+
+Build and test the site with:
 
 ```sh
 npm run build
+npm test
 ```
 
-Webpack writes the static site to `dist/`, including the landing page, portfolio, printable resumes, and bundled assets. Deploy the contents of `dist/` to a static web host.
+The production build writes static HTML and assets to `dist/`. Deploy that directory to a static host. The [GitHub Actions workflow](.github/workflows/webpack.yml) builds on pushes and pull requests and deploys pushes to `main` to GitHub Pages.
 
-The English pages use `index.html`, `portfolio.html`, and `print-resume.html`. Russian, Ukrainian, and Bulgarian pages use the `-ru`, `-ua`, and `-bg` suffixes (for example, `portfolio-ua.html`). The language selector links to the corresponding page in each language. The landing page includes two placeholder tiles for future pages.
+## Pages and languages
 
-The portfolio and resume tiles use static English-page thumbnails in `src/img/landing-portfolio.jpg` and `src/img/landing-resume.jpg`. Refresh them when the page previews change; the resume thumbnail omits contact details.
+Every JSON file in [`src/dataset/`](src/dataset/) generates a page for each supported language using its `template`:
 
-## Updating portfolio content
-
-Content is stored in JSON files in `src/data/`. Each file is an object containing a `data` array of records and a `fields` array of grid descriptors (`name`, `label`, and `type`). Supported grid types are `text`, `date`, `number`, `boolean`, and `json`. The files `src/dataset/portfolio.json` and `src/dataset/print-resume.json` select records independently for the portfolio and printable resume. Most dataset sections contain an array of record IDs; experience and language sections contain objects with their identifier and dataset-specific fields. The array order determines display order. Language names come from `src/translations.js`, and their levels are selected with `langLevel`.
-
-To show or hide a record, add or remove its identifier in the relevant dataset. Records not selected by a dataset remain in the data files. Each identifier must be unique within its data file and dataset section; missing or duplicate references fail the build.
-
-Translatable data fields use objects with `en`, `ru`, `ua`, and `bg` keys. Language-independent values such as dates, URLs, and technology names remain shared. Interface labels are translated in `src/translations.js`. Ukrainian uses `ua` as the data key and `uk` as the HTML language tag.
-
-Education, experience, certification, and training records reference an organization by `organizationId` in `organization.json`; the organization name is displayed in the selected language. Training may omit the organization if unknown. Experience entries link to the organization's URL when provided. Organization records are shared reference data, not a dataset section. Invalid organization references or duplicate organization IDs fail the build. Education, certifications, and training reference their names by `qualificationId` in `qualification.json`; certifications can also include an optional `certificateNumber`. Qualification references are resolved independently of the qualifications selected for the animated text; invalid references or duplicate qualification IDs fail the build.
-
-Experience and recommendation records reference positions by `positionId` in `position.json`. Position records are shared reference data, not a dataset section; invalid references or duplicate position IDs fail the build.
-
-Experience records reference ordered responsibilities. Shared responsibility records contain their associated `technologyId` arrays, editable in the data editor. Each dataset experience selects an ordered `responsibility` array: each entry has a `responsibilityId`, an optional `outcomeId`, and a dataset-specific `technologyId` array. The dataset editor lets you edit these nested selections independently of the shared responsibility technologies. Responsibilities, outcomes, and technologies are shared reference data, not dataset sections; invalid references or duplicate IDs fail the build. Selected technologies appear after the responsibility name, followed by any outcome.
-
-Available content files:
-
-| File | Content |
+| Template | Purpose |
 | --- | --- |
-| `certification.json` | Certifications |
-| `personalInfo.json` | Personal and contact details |
-| `education.json` | Education |
-| `experience.json` | Work experience |
-| `interest.json` | Interests |
-| `outcome.json` | Shared responsibility outcomes |
-| `organization.json` | Education and training organizations, employers, and certification issuers |
-| `position.json` | Shared work positions |
-| `qualification.json` | Shared qualification names and animated text |
-| `project.json` | Portfolio projects |
-| `recommendation.json` | Recommendations |
-| `responsibility.json` | Shared work responsibilities |
-| `skill.json` | Skills |
-| `summary.json` | Profile summary |
-| `technology.json` | Shared work technologies |
-| `training.json` | Training |
+| `portfolio` | Portfolio with experience, skills, projects, and other selected content |
+| `print-resume` | Print-friendly resume; use the page's print button to save a PDF |
+| `full-resume` | Detailed resume |
 
-The landing page template is `src/index.ejs`; the portfolio and resume templates are in `src/templates/`, with shared partials in `src/partials/`. Styles are in `src/scss/`, and images and other visual assets are in `src/img/`.
+The filename without `.json` becomes the page name. For example, `print-resume.json` generates `print-resume.html` in English and `print-resume-ua.html` in Ukrainian. Russian and Bulgarian pages use `-ru` and `-bg`; English has no suffix. Landing pages follow the same convention, starting with `index.html`. The editors are available at `data-editor.html` and `dataset-editor.html`.
 
-After updating content or styles, run `npm run build` to generate the updated site.
+The language selector links to the same page in English, Russian, Ukrainian, and Bulgarian. Translatable records use `en`, `ru`, `ua`, and `bg` keys; Ukrainian uses `uk` as the HTML language tag. UI text is in [`src/translations.js`](src/translations.js), and language metadata and proficiency levels are in [`src/js/common.js`](src/js/common.js). The editor interfaces are in English.
 
-Run the tests with `npm test`.
+## Edit content
+
+Shared records live in [`src/data/`](src/data/). Each JSON file contains a `data` array and a `fields` array describing the data editor's columns. Supported field types are `text`, `date`, `number`, `boolean`, `enum`, `reference`, and `multilingual`. Records use IDs and do not have a `state` field.
+
+To edit records:
+
+1. Open **Data editor** and select a JSON file from `src/data/`.
+2. Edit, add, or remove records as needed. Reference fields select records from the configured source.
+3. Save the file. With browser file-system access, the editor writes to the selected file; otherwise it downloads JSON for you to replace the original.
+
+The editor validates the file and reports errors. Its reference choices come from the site's data at build time; rebuild or restart the development server and reload the editor after changing shared reference data.
+
+## Datasets
+
+Datasets in [`src/dataset/`](src/dataset/) select and order records without changing the source data. The main datasets are `portfolio.json`, `print-resume.json`, and `full-resume.json`; other files can target particular jobs. Each dataset has a display `name`, a `template`, a `summaryId`, and sections for the supported collections. Most sections are arrays of record IDs; unused sections can be empty arrays. Keep all required sections when copying or creating a dataset.
+
+Experience entries select responsibilities and their dataset-specific technologies. For example:
+
+```json
+{
+  "experienceId": 23,
+  "responsibility": [
+    { "responsibilityId": 83, "technologyId": [62, 63] }
+  ]
+}
+```
+
+A responsibility entry can also specify an `outcomeId`. Language entries use objects such as `{ "code": "en", "level": "B2" }`. Selection order determines display order. References and duplicate selections are validated; invalid IDs cause an error.
+
+Open **Dataset editor** to load an existing dataset, choose its name and template, and select or reorder records, responsibilities, outcomes, technologies, and languages. Save it using the same direct-write or download behavior as the data editor. To make a new dataset, copy an existing dataset to a new `.json` file in `src/dataset/` and edit the copy. A build generates its localized pages automatically.
+
+### Shared references and skills
+
+- Experiences and recommendations refer to positions; experiences, education, certifications, and optionally training refer to organizations.
+- Education, certifications, and training refer to qualifications. Responsibilities refer to technologies; datasets select responsibilities, technologies, and optional outcomes for each experience.
+- A skill's optional `groupId` refers to another skill. The group heading uses that skill's localized name.
+- The portfolio converts a skill's optional `years` to a percentage on a five-year scale: four years is 80%, and five or more years is 100%. A skill without `years` has no progress bar.
+
+## Tailor a resume
+
+Store job descriptions or notes in [`examples/jobs/`](examples/jobs/). Create a separate dataset for an application, selecting and ordering relevant, supported records while leaving existing datasets unchanged. Add source records only for facts supported by the candidate's evidence. Run `npm run build`, open the generated page from the landing-page selector, and review it before printing.
+
+The [resume-building workflow](.github/skills/resume-building/SKILL.md) describes how to add evidence and tailor a dataset.
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/data/` | Shared content and reference records |
+| `src/dataset/` | Page-specific selections and template choices |
+| `src/templateData.js` | Dataset loading, reference resolution, and localization |
+| `src/index.ejs` | Landing page |
+| `src/templates/` | Page templates and shared partials |
+| `src/js/`, `src/scss/`, `src/img/` | Browser code, styles, and images |
+| `examples/` | Job postings and sample resume data |
+| `test/` | Node.js tests |
+
+The portfolio and resume tiles use static thumbnails in `src/img/landing-portfolio.jpg` and `src/img/landing-resume.jpg`; update them when their previews become outdated.

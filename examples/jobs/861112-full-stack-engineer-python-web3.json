@@ -1,0 +1,37 @@
+{
+  "source": "https://djinni.co/jobs/861112-full-stack-engineer-python-web3-experience-mu/",
+  "title": "Full Stack Engineer (Python / Web3 experience MUST HAVE)",
+  "company": "GT Protocol",
+  "postedDate": "2026-12-04",
+  "resumeDataset": "gt-protocol-full-stack",
+  "employment": {
+    "type": "Full-time",
+    "location": "Europe",
+    "workMode": "Remote"
+  },
+  "workMode": "Distributed team with remote members",
+  "responsibilities": [
+    "Build and maintain an AI-powered trading platform",
+    "Develop Python backend services and React, Next.js, and TypeScript frontend applications",
+    "Integrate exchanges, blockchain networks, and third-party APIs",
+    "Build real-time systems, AI-powered features, analytics, trading automation, and Telegram products",
+    "Participate in architecture, code reviews, performance, scalability, and security improvements"
+  ],
+  "requirements": [
+    "4+ years of commercial software development experience",
+    "Experience with cryptocurrency, trading, fintech, Web3, or blockchain products",
+    "Experience with distributed remote teams and production web applications and APIs",
+    "Python, FastAPI, asyncio, aiohttp, WebSockets, SQLAlchemy, PostgreSQL, MongoDB, and Redis",
+    "JavaScript, TypeScript, React, Next.js, Redux, and Tailwind CSS",
+    "Docker, Docker Swarm, Linux, and Git",
+    "JWT, RBAC, bcrypt, and OTP authentication flows",
+    "aiogram, CCXT, web3.py, Solana SDK, Alchemy, CoinGecko, and GeckoTerminal APIs",
+    "Active use of AI coding tools as a core part of the development workflow",
+    "External API integration, scalable distributed systems, and real-time applications"
+  ],
+  "niceToHave": [
+    "Bachelor's degree",
+    "Personal projects",
+    "English at B2 or higher"
+  ]
+}

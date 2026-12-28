@@ -1,0 +1,35 @@
+{
+  "source": "https://djinni.co/jobs/860983-middle-strong-middle-full-stack-engineer-reac/",
+  "postedDate": "2026-12-03",
+  "title": "Middle/Strong Middle Full-Stack Engineer (React+.NET)",
+  "company": "Blackthorn Vision",
+  "resumeDataset": "blackthorn-react-dotnet",
+  "employment": {
+    "type": "Full-time",
+    "locations": ["Lviv, Ukraine", "Poland"]
+  },
+  "responsibilities": [
+    "Develop and maintain React and .NET applications",
+    "Own feature delivery from architecture and implementation through testing and support-team onboarding",
+    "Build customer and admin portal features, integrate APIs, and implement access controls, feature flags, and real-time UI updates",
+    "Collaborate with product, support, design, backend, and QA; participate in code reviews",
+    "Troubleshoot defects and produce technical specifications, documentation, and architecture diagrams",
+    "Participate in Agile sprint planning and reviews"
+  ],
+  "requirements": [
+    "3+ years of commercial software development experience",
+    "Strong production experience with React, TypeScript, JavaScript, HTML, and CSS",
+    "Redux Toolkit, RTK Query, REST APIs, and complex application state",
+    ".NET and C#, including data access with Entity Framework and MongoDB",
+    "SQL and NoSQL databases",
+    "Microservices, parallel and asynchronous programming, and architectural patterns",
+    "Azure Entra ID, Storage Accounts, Service Bus, and Container Registry",
+    "React Router, React Hook Form, Zod, frontend testing, authentication, permissions, accessibility, and responsive UI",
+    "Upper-Intermediate English"
+  ],
+  "niceToHave": [
+    "Kubernetes",
+    "Docker",
+    "RabbitMQ"
+  ]
+}

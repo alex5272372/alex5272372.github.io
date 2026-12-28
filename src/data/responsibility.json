@@ -672,7 +672,7 @@
     },
     {
       "id": 68,
-      "technologyId": [41, 60],
+      "technologyId": [41, 60, 64],
       "name": {
         "en": "Developing applications",
         "ru": "Разработка приложений",
@@ -822,7 +822,7 @@
     },
     {
       "id": 83,
-      "technologyId": [62, 63],
+      "technologyId": [62, 63, 65],
       "name": {
         "en": "Developing Azure Functions using Python",
         "ru": "Разработка Azure Functions на Python",
