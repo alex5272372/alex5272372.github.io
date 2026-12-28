@@ -1187,6 +1187,31 @@
       "technologyId": [
         11
       ]
+    },
+    {
+      "id": 102,
+      "name": {
+        "en": "Azure Functions",
+        "ru": "Azure Functions",
+        "ua": "Azure Functions",
+        "bg": "Azure Functions"
+      },
+      "groupId": 37,
+      "technologyId": [
+        62
+      ]
+    },
+    {
+      "id": 103,
+      "name": {
+        "en": "Python",
+        "ru": "Python",
+        "ua": "Python",
+        "bg": "Python"
+      },
+      "technologyId": [
+        63
+      ]
     }
   ],
   "fields": [

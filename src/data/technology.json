@@ -548,6 +548,24 @@
         "ua": "Azure DevOps Pipelines",
         "bg": "Azure DevOps Pipelines"
       }
+    },
+    {
+      "id": 62,
+      "name": {
+        "en": "Azure Functions",
+        "ru": "Azure Functions",
+        "ua": "Azure Functions",
+        "bg": "Azure Functions"
+      }
+    },
+    {
+      "id": 63,
+      "name": {
+        "en": "Python",
+        "ru": "Python",
+        "ua": "Python",
+        "bg": "Python"
+      }
     }
   ],
   "fields": [

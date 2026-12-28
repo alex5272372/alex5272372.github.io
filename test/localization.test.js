@@ -99,7 +99,9 @@ test('each localized page links to the same page in all languages', async () => 
         for (const option of pageData.datasetOptions) {
           assert.ok(html.includes(`<option value="${option.path}"`))
         }
-        const defaultDataset = pageData.datasetOptions.find(option => option.template === 'print-resume') || pageData.datasetOptions[0]
+        const defaultDataset = pageData.datasetOptions.find(option => option.id === 'print-resume') ||
+          pageData.datasetOptions.find(option => option.template === 'print-resume') ||
+          pageData.datasetOptions[0]
         assert.ok(html.includes(`<option value="${defaultDataset.path}" selected>`))
         assert.ok(html.includes(`id="resume-dataset-link" class="landing-action" href="${defaultDataset.path}"`))
         assert.doesNotMatch(html, /carousel|data-bs-slide/)

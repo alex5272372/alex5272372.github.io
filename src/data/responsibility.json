@@ -819,6 +819,16 @@
         "ua": "Збирання та розгортання застосунків за допомогою CI/CD-пайплайнів",
         "bg": "Изграждане и внедряване на приложения чрез CI/CD конвейери"
       }
+    },
+    {
+      "id": 83,
+      "technologyId": [62, 63],
+      "name": {
+        "en": "Developing Azure Functions using Python",
+        "ru": "Разработка Azure Functions на Python",
+        "ua": "Розробка Azure Functions на Python",
+        "bg": "Разработване на Azure Functions на Python"
+      }
     }
   ],
   "fields": [

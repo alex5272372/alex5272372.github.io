@@ -10,6 +10,8 @@ import printResumeDataset from '../src/dataset/print-resume.json' with { type: '
 import fullResumeDataset from '../src/dataset/full-resume.json' with { type: 'json' }
 import yugNeftegasDataset from '../src/dataset/yug-neftegaz-1c-programmer.json' with { type: 'json' }
 
+const jobDatasetName = 'zentixsoft-full-stack'
+
 const readDataFile = async name =>
   JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url))).data
 
@@ -102,6 +104,19 @@ test('Yug-Neftegas dataset includes the Epicentr K experience', () => {
   assert.deepEqual(experience.responsibility.map(item => item.id), [42, 43, 44, 45, 73])
   assert.ok(experience.responsibility.find(item => item.id === 44)
     .technology.some(item => item.name === '1C:Trade Management'))
+})
+
+test('ZentixSoft dataset includes Trinetix Azure Functions and Python work', async () => {
+  const data = templateData('en', jobDatasetName)
+  const experience = data.experience.find(item => item.id === 23)
+  const responsibility = experience.responsibility.find(item => item.id === 83)
+  const html = await ejs.renderFile(path.resolve('src', 'templates', 'print-resume.ejs'), data)
+
+  assert.equal(responsibility.name, 'Developing Azure Functions using Python')
+  assert.deepEqual(responsibility.technology.map(item => item.name), ['Azure Functions', 'Python'])
+  assert.ok(data.skills.some(item => item.name === 'Azure Functions'))
+  assert.ok(data.skills.some(item => item.name === 'Python'))
+  assert.ok(html.includes('Developing Azure Functions using Python'))
 })
 
 test('full resume retains selected skills and adds skills linked to responsibility technologies', () => {

@@ -1,0 +1,32 @@
+{
+  "source": "https://djinni.co/jobs/859915-senior-full-stack-engineer-typescript-react-b/",
+  "title": "Senior Full-Stack Engineer",
+  "company": "ZentixSoft",
+  "resumeDataset": "zentixsoft-full-stack",
+  "employment": {
+    "type": "Full-time outstaffing",
+    "workMode": "100% remote",
+    "startDate": "ASAP"
+  },
+  "responsibilities": [
+    "Architect, build, and deploy end-to-end product features in TypeScript",
+    "Design and maintain REST and GraphQL APIs",
+    "Build responsive React UI components",
+    "Write and optimize SQL and BigQuery queries",
+    "Mentor engineers through code reviews and architecture discussions"
+  ],
+  "requirements": [
+    "5+ years of commercial full-stack TypeScript experience",
+    "3+ years of React or similar component-based framework experience",
+    "REST and GraphQL API design",
+    "SQL and BigQuery proficiency",
+    "Independent delivery of production-ready code and long-term maintainable architecture"
+  ],
+  "niceToHave": [
+    "Python",
+    "Design systems",
+    "Frontend performance optimization for large data volumes",
+    "Data visualization libraries",
+    "Marketing technology, e-commerce, or ad tech experience"
+  ]
+}
