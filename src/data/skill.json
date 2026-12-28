@@ -8,7 +8,7 @@
         "ua": ".NET",
         "bg": ".NET"
       },
-      "percent": 50,
+      "years": 4,
       "technologyId": [
         41
       ]
@@ -21,7 +21,8 @@
         "ua": "Конфігурація 1С для автоматизації торгівлі алкоголем",
         "bg": "Конфигурация на 1С за автоматизация на търговията с алкохол"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -34,7 +35,8 @@
         "ua": "Бібліотека підключуваного обладнання 1С",
         "bg": "Библиотека за свързано оборудване на 1С"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -47,7 +49,8 @@
         "ua": "Конвертація даних 1С",
         "bg": "Конвертиране на данни в 1С"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 3.4,
       "technologyId": [
         15
       ]
@@ -60,7 +63,8 @@
         "ua": "HTTP-сервіси 1С",
         "bg": "HTTP услуги на 1С"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 0,
       "technologyId": [
         22
       ]
@@ -73,7 +77,8 @@
         "ua": "Конфігурація 1С для управління автотранспортом",
         "bg": "Конфигурация на 1С за управление на автотранспорт"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -86,7 +91,8 @@
         "ua": "Центр управління продуктивністю 1С",
         "bg": "Център за управление на производителността на 1С"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -99,7 +105,8 @@
         "ua": "Сценарне тестування 1С",
         "bg": "Сценарно тестване на 1С"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -112,7 +119,8 @@
         "ua": "Бібліотека стандартних підсистем 1С",
         "bg": "Библиотека на стандартните подсистеми на 1С"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -125,7 +133,8 @@
         "ua": "Центр тестування 1С",
         "bg": "Център за тестване на 1С"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -138,7 +147,8 @@
         "ua": "Конфігурація 1С для транспортної логістики та експедирування",
         "bg": "Конфигурация на 1С за транспортна логистика и спедиция"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -151,7 +161,8 @@
         "ua": "Конфігурація 1С для управління складом",
         "bg": "Конфигурация на 1С за управление на склад"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -164,7 +175,8 @@
         "ua": "Бібліотека інтеграції з 1С:Документообігом",
         "bg": "Библиотека за интеграция с 1С:Документооборот"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 3.6,
       "technologyId": [
         18
       ]
@@ -177,20 +189,8 @@
         "ua": "Конфігурація 1С:Підприємство «Бухгалтерія»",
         "bg": "Конфигурация на 1С:Предприятие „Счетоводство“"
       },
-      "percent": 50,
-      "technologyId": [
-        46
-      ]
-    },
-    {
-      "id": 15,
-      "name": {
-        "en": "1C:Enterprise Accounting configuration (Russia)",
-        "ru": "Конфигурация 1С:Предприятие «Бухгалтерия предприятия»",
-        "ua": "Конфігурація 1С:Підприємство «Бухгалтерія підприємства»",
-        "bg": "Конфигурация на 1С:Предприятие „Счетоводство на предприятието“"
-      },
-      "percent": 50,
+      "groupId": 21,
+      "years": 0,
       "technologyId": [
         46
       ]
@@ -203,7 +203,8 @@
         "ua": "Вбудована мова 1С:Підприємства",
         "bg": "Вграденият език на 1С:Предприятие"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -216,7 +217,8 @@
         "ua": "Конфігурація 1С:Підприємство «Комплексна автоматизація»",
         "bg": "Конфигурация на 1С:Предприятие „Комплексна автоматизация“"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 0,
       "technologyId": [
         50
       ]
@@ -229,7 +231,8 @@
         "ua": "Конфігурація 1С:Підприємство «Документообіг»",
         "bg": "Конфигурация на 1С:Предприятие „Документооборот“"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 3.6,
       "technologyId": [
         18
       ]
@@ -242,7 +245,8 @@
         "ua": "Конфігурація 1С:Підприємство «Управління виробничим підприємством»",
         "bg": "Конфигурация на 1С:Предприятие „Управление на производствено предприятие“"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 2.8,
       "technologyId": [
         17
       ]
@@ -255,7 +259,8 @@
         "ua": "Конфігурація 1С:Підприємство «Зарплата і управління персоналом»",
         "bg": "Конфигурация на 1С:Предприятие „Заплати и управление на персонала“"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 1.3,
       "technologyId": [
         14
       ]
@@ -268,7 +273,7 @@
         "ua": "Платформа 1С:Підприємство (версії 7.7-8.3)",
         "bg": "Платформа 1С:Предприятие (версии 7.7-8.3)"
       },
-      "percent": 50,
+      "years": 11.6,
       "technologyId": [
         4,
         5,
@@ -284,7 +289,8 @@
         "ua": "Конфігурація 1С:Підприємство «Управління торгівлею»",
         "bg": "Конфигурация на 1С:Предприятие „Управление на търговията“"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 4.9,
       "technologyId": [
         47
       ]
@@ -297,7 +303,8 @@
         "ua": "Конфігурація 1С:Підприємство «Управління торгівлею для України»",
         "bg": "Конфигурация на 1С:Предприятие „Управление на търговията за Украйна“"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 4.9,
       "technologyId": [
         47
       ]
@@ -310,7 +317,8 @@
         "ua": "Конфігурація 1С:Підприємство УНФ",
         "bg": "Конфигурация на 1С:Предприятие УНФ"
       },
-      "percent": 50,
+      "groupId": 21,
+      "years": 0,
       "technologyId": [
         51
       ]
@@ -323,18 +331,7 @@
         "ua": "Agile",
         "bg": "Agile"
       },
-      "percent": 50,
-      "technologyId": []
-    },
-    {
-      "id": 26,
-      "name": {
-        "en": "Attention to detail",
-        "ru": "Внимание к деталям",
-        "ua": "Увага до деталей",
-        "bg": "Внимание към детайла"
-      },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -345,7 +342,7 @@
         "ua": "AWS",
         "bg": "AWS"
       },
-      "percent": 50,
+      "years": 2.2,
       "technologyId": [
         38
       ]
@@ -358,7 +355,8 @@
         "ua": "AWS Amplify",
         "bg": "AWS Amplify"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38,
         54
@@ -372,7 +370,8 @@
         "ua": "AWS CloudWatch",
         "bg": "AWS CloudWatch"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38
       ]
@@ -385,7 +384,8 @@
         "ua": "AWS EC2",
         "bg": "AWS EC2"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38,
         52
@@ -399,7 +399,8 @@
         "ua": "AWS IAM",
         "bg": "AWS IAM"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38
       ]
@@ -412,7 +413,8 @@
         "ua": "AWS Lambda",
         "bg": "AWS Lambda"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38
       ]
@@ -425,7 +427,8 @@
         "ua": "Балансувальники навантаження AWS",
         "bg": "Балансиране на натоварването на AWS"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38
       ]
@@ -438,7 +441,8 @@
         "ua": "AWS RDS",
         "bg": "AWS RDS"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38,
         53
@@ -452,7 +456,8 @@
         "ua": "AWS Route 53",
         "bg": "AWS Route 53"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38
       ]
@@ -465,7 +470,8 @@
         "ua": "AWS S3",
         "bg": "AWS S3"
       },
-      "percent": 50,
+      "groupId": 27,
+      "years": 2.2,
       "technologyId": [
         38
       ]
@@ -478,7 +484,7 @@
         "ua": "Azure",
         "bg": "Azure"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": [
         58
       ]
@@ -491,7 +497,8 @@
         "ua": "Azure Key Vault",
         "bg": "Azure Key Vault"
       },
-      "percent": 50,
+      "groupId": 37,
+      "years": 0,
       "technologyId": [
         58
       ]
@@ -504,7 +511,8 @@
         "ua": "Облікові записи сховища Azure",
         "bg": "Акаунти за съхранение на Azure"
       },
-      "percent": 50,
+      "groupId": 37,
+      "years": 0,
       "technologyId": [
         58
       ]
@@ -517,7 +525,8 @@
         "ua": "Віртуальні машини Azure",
         "bg": "Виртуални машини на Azure"
       },
-      "percent": 50,
+      "groupId": 37,
+      "years": 0,
       "technologyId": [
         58
       ]
@@ -530,7 +539,7 @@
         "ua": "BEM",
         "bg": "BEM"
       },
-      "percent": 50,
+      "years": 2.7,
       "technologyId": [
         31
       ]
@@ -543,7 +552,7 @@
         "ua": "Bitbucket",
         "bg": "Bitbucket"
       },
-      "percent": 50,
+      "years": 0.5,
       "technologyId": [
         32
       ]
@@ -556,7 +565,7 @@
         "ua": "C#",
         "bg": "C#"
       },
-      "percent": 50,
+      "years": 3.6,
       "technologyId": [
         23
       ]
@@ -569,7 +578,7 @@
         "ua": "CI/CD",
         "bg": "CI/CD"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": [
         57
       ]
@@ -582,18 +591,7 @@
         "ua": "ClickUp",
         "bg": "ClickUp"
       },
-      "percent": 50,
-      "technologyId": []
-    },
-    {
-      "id": 46,
-      "name": {
-        "en": "Communication skills",
-        "ru": "Коммуникативные навыки",
-        "ua": "Комунікативні навички",
-        "bg": "Комуникационни умения"
-      },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -604,7 +602,7 @@
         "ua": "Confluence",
         "bg": "Confluence"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -615,7 +613,7 @@
         "ua": "CSS",
         "bg": "CSS"
       },
-      "percent": 85,
+      "years": 2.7,
       "technologyId": [
         31
       ]
@@ -628,7 +626,7 @@
         "ua": "Обмін даними DBF",
         "bg": "Обмен на данни DBF"
       },
-      "percent": 50,
+      "years": 0.7,
       "technologyId": [
         12
       ]
@@ -641,7 +639,7 @@
         "ua": "Розподілені інформаційні системи",
         "bg": "Разпределени информационни системи"
       },
-      "percent": 50,
+      "years": 11.1,
       "technologyId": [
         8
       ]
@@ -654,7 +652,7 @@
         "ua": "Docker",
         "bg": "Docker"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -665,7 +663,7 @@
         "ua": "DynamoDB",
         "bg": "DynamoDB"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -676,7 +674,7 @@
         "ua": "Наскрізне тестування",
         "bg": "Цялостно тестване"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -687,7 +685,7 @@
         "ua": "Express",
         "bg": "Express"
       },
-      "percent": 50,
+      "years": 2.2,
       "technologyId": [
         36
       ]
@@ -700,7 +698,7 @@
         "ua": "Git",
         "bg": "Git"
       },
-      "percent": 50,
+      "years": 0.5,
       "technologyId": [
         32
       ]
@@ -713,7 +711,7 @@
         "ua": "GitHub",
         "bg": "GitHub"
       },
-      "percent": 50,
+      "years": 0.5,
       "technologyId": [
         32
       ]
@@ -726,7 +724,8 @@
         "ua": "GitHub Actions",
         "bg": "GitHub Actions"
       },
-      "percent": 50,
+      "groupId": 56,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -737,7 +736,7 @@
         "ua": "GraphQL",
         "bg": "GraphQL"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -748,7 +747,7 @@
         "ua": "HTML",
         "bg": "HTML"
       },
-      "percent": 95,
+      "years": 2.7,
       "technologyId": [
         30
       ]
@@ -761,7 +760,7 @@
         "ua": "Інтеграційне тестування",
         "bg": "Интеграционно тестване"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -772,7 +771,7 @@
         "ua": "Java",
         "bg": "Java"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -783,7 +782,7 @@
         "ua": "JavaScript",
         "bg": "JavaScript"
       },
-      "percent": 90,
+      "years": 4.9,
       "technologyId": [
         26
       ]
@@ -796,7 +795,7 @@
         "ua": "Jira",
         "bg": "Jira"
       },
-      "percent": 50,
+      "years": 4,
       "technologyId": [
         21
       ]
@@ -809,7 +808,7 @@
         "ua": "Kanban",
         "bg": "Kanban"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -820,7 +819,7 @@
         "ua": "Linux",
         "bg": "Linux"
       },
-      "percent": 50,
+      "years": 2.2,
       "technologyId": [
         40
       ]
@@ -833,7 +832,7 @@
         "ua": "Розробка баз даних Lotus Notes",
         "bg": "Разработка на бази данни Lotus Notes"
       },
-      "percent": 50,
+      "years": 0.9,
       "technologyId": [
         2,
         3
@@ -847,7 +846,7 @@
         "ua": "Мікросервісна архітектура",
         "bg": "Микросервизна архитектура"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -858,7 +857,7 @@
         "ua": "Microsoft SQL Server",
         "bg": "Microsoft SQL Server"
       },
-      "percent": 50,
+      "years": 1.4,
       "technologyId": [
         9
       ]
@@ -871,7 +870,7 @@
         "ua": "MongoDB",
         "bg": "MongoDB"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -882,7 +881,7 @@
         "ua": "Монолітна архітектура",
         "bg": "Монолитна архитектура"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -893,7 +892,7 @@
         "ua": "nginx",
         "bg": "nginx"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -904,7 +903,7 @@
         "ua": "Node.js",
         "bg": "Node.js"
       },
-      "percent": 90,
+      "years": 4.9,
       "technologyId": [
         28
       ]
@@ -917,7 +916,7 @@
         "ua": "OLE",
         "bg": "OLE"
       },
-      "percent": 50,
+      "years": 0.7,
       "technologyId": [
         13
       ]
@@ -930,7 +929,7 @@
         "ua": "PM2",
         "bg": "PM2"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -941,7 +940,7 @@
         "ua": "PostgreSQL",
         "bg": "PostgreSQL"
       },
-      "percent": 50,
+      "years": 5.3,
       "technologyId": [
         39
       ]
@@ -954,7 +953,7 @@
         "ua": "Power BI",
         "bg": "Power BI"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -965,18 +964,7 @@
         "ua": "Prisma",
         "bg": "Prisma"
       },
-      "percent": 50,
-      "technologyId": []
-    },
-    {
-      "id": 78,
-      "name": {
-        "en": "Punctuality",
-        "ru": "Пунктуальность",
-        "ua": "Пунктуальність",
-        "bg": "Точност"
-      },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -987,7 +975,7 @@
         "ua": "RabbitMQ",
         "bg": "RabbitMQ"
       },
-      "percent": 50,
+      "years": 2.2,
       "technologyId": [
         24
       ]
@@ -1000,7 +988,7 @@
         "ua": "React",
         "bg": "React"
       },
-      "percent": 75,
+      "years": 4.9,
       "technologyId": [
         29
       ]
@@ -1013,7 +1001,7 @@
         "ua": "Redis",
         "bg": "Redis"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -1024,21 +1012,10 @@
         "ua": "Redux",
         "bg": "Redux"
       },
-      "percent": 50,
+      "years": 2.2,
       "technologyId": [
         37
       ]
-    },
-    {
-      "id": 83,
-      "name": {
-        "en": "Responsibility",
-        "ru": "Ответственность",
-        "ua": "Відповідальність",
-        "bg": "Отговорност"
-      },
-      "percent": 50,
-      "technologyId": []
     },
     {
       "id": 84,
@@ -1048,18 +1025,7 @@
         "ua": "REST",
         "bg": "REST"
       },
-      "percent": 50,
-      "technologyId": []
-    },
-    {
-      "id": 85,
-      "name": {
-        "en": "Russian",
-        "ru": "Русский язык",
-        "ua": "Російська мова",
-        "bg": "Руски език"
-      },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -1070,7 +1036,7 @@
         "ua": "Налаштування модуля управління персоналом SAP R/3",
         "bg": "Конфигуриране на модула за човешки ресурси в SAP R/3"
       },
-      "percent": 50,
+      "years": 2,
       "technologyId": [
         6,
         7
@@ -1084,7 +1050,7 @@
         "ua": "Sass",
         "bg": "Sass"
       },
-      "percent": 50,
+      "years": 2.7,
       "technologyId": [
         31
       ]
@@ -1097,7 +1063,7 @@
         "ua": "Scrum",
         "bg": "Scrum"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -1108,7 +1074,7 @@
         "ua": "SQL",
         "bg": "SQL"
       },
-      "percent": 85,
+      "years": 1.4,
       "technologyId": [
         42
       ]
@@ -1121,29 +1087,7 @@
         "ua": "SVN",
         "bg": "SVN"
       },
-      "percent": 50,
-      "technologyId": []
-    },
-    {
-      "id": 91,
-      "name": {
-        "en": "Systems thinking",
-        "ru": "Системное мышление",
-        "ua": "Системне мислення",
-        "bg": "Системно мислене"
-      },
-      "percent": 50,
-      "technologyId": []
-    },
-    {
-      "id": 92,
-      "name": {
-        "en": "Technical English",
-        "ru": "Технический английский",
-        "ua": "Технічна англійська",
-        "bg": "Технически английски"
-      },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -1154,7 +1098,7 @@
         "ua": "Обмін даними TXT",
         "bg": "Обмен на данни TXT"
       },
-      "percent": 50,
+      "years": 0.7,
       "technologyId": [
         10
       ]
@@ -1167,7 +1111,7 @@
         "ua": "TypeScript",
         "bg": "TypeScript"
       },
-      "percent": 50,
+      "years": 4.2,
       "technologyId": [
         27
       ]
@@ -1180,21 +1124,10 @@
         "ua": "Ubuntu",
         "bg": "Ubuntu"
       },
-      "percent": 50,
+      "years": 2.2,
       "technologyId": [
         40
       ]
-    },
-    {
-      "id": 96,
-      "name": {
-        "en": "Ukrainian",
-        "ru": "Украинский язык",
-        "ua": "Українська мова",
-        "bg": "Украински език"
-      },
-      "percent": 50,
-      "technologyId": []
     },
     {
       "id": 97,
@@ -1204,7 +1137,7 @@
         "ua": "UML-діаграми",
         "bg": "UML диаграми"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -1215,7 +1148,7 @@
         "ua": "Модульне тестування",
         "bg": "Модулно тестване"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -1226,7 +1159,7 @@
         "ua": "webpack",
         "bg": "webpack"
       },
-      "percent": 50,
+      "years": 0,
       "technologyId": []
     },
     {
@@ -1237,7 +1170,7 @@
         "ua": "WebSocket",
         "bg": "WebSocket"
       },
-      "percent": 50,
+      "years": 2.2,
       "technologyId": [
         1
       ]
@@ -1250,7 +1183,7 @@
         "ua": "Обмін даними XML",
         "bg": "Обмен на данни XML"
       },
-      "percent": 50,
+      "years": 0.7,
       "technologyId": [
         11
       ]
@@ -1270,8 +1203,16 @@
       "width": 16
     },
     {
-      "name": "percent",
-      "label": "Percent",
+      "name": "groupId",
+      "label": "Group",
+      "type": "reference",
+      "reference": "skill",
+      "optional": true,
+      "width": 12
+    },
+    {
+      "name": "years",
+      "label": "Years",
       "type": "number",
       "width": 8
     },

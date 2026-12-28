@@ -160,6 +160,19 @@
     padding-left: 5mm;
 }
 
+.full-resume-skill-group {
+    grid-column: 1 / -1;
+    list-style: none;
+}
+
+.full-resume-skill-group ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1mm 8mm;
+    margin: 0;
+    padding-left: 5mm;
+}
+
 .full-resume-education-item p {
     display: flex;
     flex-wrap: wrap;
@@ -191,6 +204,10 @@
     }
 
     .full-resume-skill-list {
+        grid-template-columns: 1fr;
+    }
+
+    .full-resume-skill-group ul {
         grid-template-columns: 1fr;
     }
 }

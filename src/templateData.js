@@ -174,6 +174,27 @@ const localize = (value, language) => {
   return value
 }
 
+const groupSkills = skills => {
+  const groups = []
+  const parentIds = new Set(skills.filter(skill => skill.groupId != null).map(skill => skill.groupId))
+  const groupsById = new Map()
+  for (const skill of skills) {
+    const groupId = skill.groupId ?? (parentIds.has(skill.id) ? skill.id : null)
+    if (groupId === null) {
+      groups.push({ name: null, skills: [skill] })
+      continue
+    }
+    let group = groupsById.get(groupId)
+    if (!group) {
+      group = { name: skill.groupName ?? skill.name, skills: [] }
+      groupsById.set(groupId, group)
+      groups.push(group)
+    }
+    group.skills.push(skill)
+  }
+  return groups
+}
+
 export default function templateData(language = 'en', datasetName = 'portfolio') {
   if (!Object.hasOwn(languages, language)) throw new Error(`Unsupported language: ${language}`)
   if (!Object.hasOwn(datasets, datasetName)) throw new Error(`Unknown dataset: ${datasetName}`)
@@ -263,10 +284,21 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
     project, skill, recommendation, certification, language: selectedLanguages,
     interest, qualification, ...remaining
   } = localize(selected, language)
+  const skillRecordsById = new Map(skills.data.map(record => [record.id, record]))
+  const skillsWithGroupNames = skill.map(record => {
+    if (record.groupId == null) return record
+    const group = skillRecordsById.get(record.groupId)
+    if (!group) {
+      throw new Error(`Unknown skill group in skill ${record.id}: ${record.groupId}`)
+    }
+    return { ...record, groupName: localize(group.name, language) }
+  })
+  const skillGroups = groupSkills(skillsWithGroupNames)
 
   return {
     language, languageInfo: languages, text: messages[language], pagePath, formatDate, datasetName, datasetOptions,
     ...remaining, projects: project, skills: skill, recommendations: recommendation,
+    skillGroups,
     certifications: certification, languages: selectedLanguages, interests: interest,
     qualifications: qualification
   }

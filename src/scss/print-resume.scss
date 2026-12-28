@@ -177,6 +177,19 @@
     padding-left: 5mm;
 }
 
+.resume-skill-group {
+    grid-column: 1 / -1;
+    list-style: none;
+}
+
+.resume-skill-group ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8mm;
+    margin: 0;
+    padding-left: 5mm;
+}
+
 .resume-language-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -230,6 +243,10 @@
     }
 
     .resume-skill-list {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-skill-group ul {
         grid-template-columns: 1fr;
     }
 

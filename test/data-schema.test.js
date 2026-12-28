@@ -28,6 +28,9 @@ test('dataset sections match data file names', async () => {
         if (Object.hasOwn(field, 'multiple')) {
           assert.equal(typeof field.multiple, 'boolean', `${file} reference multiplicity`)
         }
+        if (Object.hasOwn(field, 'optional')) {
+          assert.equal(typeof field.optional, 'boolean', `${file} reference optionality`)
+        }
         const referenceIds = new Set((await readDataFile(field.reference)).map(record => record.id))
         for (const record of data) {
           if (!Object.hasOwn(record, field.name)) continue
@@ -72,6 +75,11 @@ test('data records no longer contain state fields', async () => {
       assert.ok(!Object.hasOwn(record, 'state'), `${name}.json`)
     }
   }
+})
+
+test('training organization reference is optional', async () => {
+  const training = JSON.parse(await readFile(new URL('../src/data/training.json', import.meta.url)))
+  assert.equal(training.fields.find(field => field.name === 'organizationId').optional, true)
 })
 
 test('data files contain no title keys', async () => {

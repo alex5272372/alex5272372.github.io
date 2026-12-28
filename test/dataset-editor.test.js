@@ -75,4 +75,6 @@ test('dataset editor exposes labeled options from the source records', () => {
   const projectOptions = datasetSectionDefinitions.project.options
   assert.ok(projectOptions.some(option => option.value === 1 && option.label.includes('Hireterra')))
   assert.ok(datasetSectionDefinitions.experience.responsibilities.some(option => option.value === 68))
+  assert.equal(datasetSectionDefinitions.experience.outcome.optional, true)
+  assert.ok(datasetSectionDefinitions.experience.outcome.options.some(option => option.value === 4))
 })

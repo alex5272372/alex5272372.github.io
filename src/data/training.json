@@ -74,6 +74,7 @@
       "label": "Organization ID",
       "type": "reference",
       "reference": "organization",
+      "optional": true,
       "width": 16
     }
   ]

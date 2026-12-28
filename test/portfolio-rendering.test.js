@@ -5,6 +5,7 @@ import test from 'node:test'
 import ejs from 'ejs'
 import templateData, { datasets } from '../src/templateData.js'
 import { languages } from '../src/js/common.js'
+import { readReferenceDropdown, validateReferenceField } from '../src/js/reference-dropdown.js'
 
 const readDataFile = async name =>
   JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url))).data
@@ -16,20 +17,70 @@ const positions = await readDataFile('position')
 const recommendations = await readDataFile('recommendation')
 const training = await readDataFile('training')
 
-test('skill percentages render progress bars with colors derived from their values', async () => {
+test('skill years render progress percentages on a five-year scale', async () => {
   const data = templateData('en')
   data.skills = [
-    { name: 'Beginner', percent: 0 },
-    { name: 'Intermediate', percent: 50 },
-    { name: 'Advanced', percent: 100 },
+    { name: 'Beginner', years: 0 },
+    { name: 'Intermediate', years: 2.5 },
+    { name: 'Four years', years: 4 },
+    { name: 'Advanced', years: 5 },
+    { name: 'Over five years', years: 8 },
     { name: 'Unrated' }
   ]
+  data.skillGroups = data.skills.map(skill => ({ name: null, skills: [skill] }))
   const html = await ejs.renderFile(path.resolve('src', 'templates', 'portfolio.ejs'), data)
-  for (const [name, percent, hue] of [['Beginner', 0, 0], ['Intermediate', 50, 60], ['Advanced', 100, 120]]) {
+  for (const [name, percent, hue] of [
+    ['Beginner', 0, 0],
+    ['Intermediate', 50, 60],
+    ['Four years', 80, 96],
+    ['Advanced', 100, 120],
+    ['Over five years', 100, 120]
+  ]) {
     assert.match(html, new RegExp(`${name}</h6>\\s*<h6 class="font-weight-bold">${percent}%</h6>[\\s\\S]*?style="background-color: hsl\\(${hue}, 70%, 35%\\);"\\s*role="progressbar"\\s*aria-valuenow="${percent}"`))
   }
   assert.match(html, /Unrated<\/h6>\s*<\/div>/)
-  assert.equal((html.match(/role="progressbar"/g) || []).length, 3)
+  assert.equal((html.match(/role="progressbar"/g) || []).length, 5)
+})
+
+test('related skills render under one group heading without splitting the group', async () => {
+  const data = templateData('en')
+  data.skills = [
+    { id: 56, name: 'GitHub', years: 2 },
+    { id: 57, name: 'GitHub Actions', groupId: 56, groupName: 'GitHub', years: 1 },
+    { id: 43, name: 'C#', years: 4 }
+  ]
+  data.skillGroups = [
+    { name: 'GitHub', skills: data.skills.slice(0, 2) },
+    { name: null, skills: [data.skills[2]] }
+  ]
+  const html = await ejs.renderFile(path.resolve('src', 'templates', 'portfolio.ejs'), data)
+  const groupHeading = html.indexOf('<h5 class="font-weight-bold text-primary mt-4 mb-3">GitHub</h5>')
+  const githubSkill = html.indexOf('<h6 class="font-weight-bold">GitHub</h6>')
+  const actionsSkill = html.indexOf('<h6 class="font-weight-bold">GitHub Actions</h6>')
+
+  assert.ok(groupHeading >= 0)
+  assert.ok(groupHeading < githubSkill)
+  assert.ok(githubSkill < actionsSkill)
+  assert.equal((html.match(/<h5 class="font-weight-bold text-primary mt-4 mb-3">GitHub<\/h5>/g) || []).length, 1)
+  assert.ok(html.includes('C#</h6>'))
+
+  for (const page of ['full-resume', 'print-resume']) {
+    const resumeHtml = await ejs.renderFile(path.resolve('src', 'templates', `${page}.ejs`), data)
+    assert.match(resumeHtml, /<strong>GitHub<\/strong>[\s\S]*<li>GitHub<\/li>[\s\S]*<li>GitHub Actions<\/li>/)
+  }
+
+  const jobSkills = templateData('en', 'yug-neftegaz-1c-programmer')
+  assert.ok(jobSkills.skillGroups.some(group =>
+    group.name === '1C:Enterprise platform (versions 7.7-8.3)' &&
+    group.skills.some(skill => skill.groupId === 21)
+  ))
+})
+
+test('skill group dropdowns use the skill list as their reference source', () => {
+  validateReferenceField({ name: 'groupId', reference: 'skill' })
+  const dropdown = { dataset: { reference: 'skill' }, value: '' }
+  assert.equal(readReferenceDropdown(dropdown, 92, 'groupId', true), undefined)
+  assert.throws(() => readReferenceDropdown(dropdown, 92, 'groupId'), /Record 93, groupId: select a valid reference/)
 })
 
 test('certifications render translated titles and organization names', async () => {

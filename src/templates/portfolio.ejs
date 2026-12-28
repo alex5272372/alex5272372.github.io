@@ -239,24 +239,39 @@
         </div>
         <div class="row align-items-center">
           <%
-            const mid = Math.ceil(skills.length / 2);
-            const leftColumn = skills.slice(0, mid);
-            const rightColumn = skills.slice(mid);
+            const leftGroups = [];
+            const rightGroups = [];
+            const leftColumnTarget = Math.ceil(skills.length / 2);
+            let leftColumnCount = 0;
+            for (const group of skillGroups) {
+              if (leftColumnCount < leftColumnTarget || !leftGroups.length) {
+                leftGroups.push(group);
+                leftColumnCount += group.skills.length;
+              } else {
+                rightGroups.push(group);
+              }
+            }
           %>
           <div class="col-md-6">
-            <% leftColumn.forEach(skill => { %>
+            <% leftGroups.forEach(group => { %>
+            <% if (group.name) { %>
+            <h5 class="font-weight-bold text-primary mt-4 mb-3"><%= group.name %></h5>
+            <% } %>
+            <% group.skills.forEach(skill => { %>
             <div class="skill mb-4">
-              <% if (skill.percent != null) { %>
+              <% if (skill.years != null) {
+                const progressPercent = Math.min(Math.round(skill.years * 20), 100)
+              %>
               <div class="d-flex justify-content-between">
                 <h6 class="font-weight-bold"><%= skill.name %></h6>
-                <h6 class="font-weight-bold"><%= skill.percent %>%</h6>
+                <h6 class="font-weight-bold"><%= progressPercent %>%</h6>
               </div>
               <div class="progress">
                 <div
                   class="progress-bar"
-                  style="background-color: hsl(<%= skill.percent * 1.2 %>, 70%, 35%);"
+                  style="background-color: hsl(<%= progressPercent * 1.2 %>, 70%, 35%);"
                   role="progressbar"
-                  aria-valuenow="<%= skill.percent %>"
+                  aria-valuenow="<%= progressPercent %>"
                   aria-valuemin="0"
                   aria-valuemax="100"
                 ></div>
@@ -266,21 +281,28 @@
               <% } %>
             </div>
             <% }) %>
+            <% }) %>
           </div>
           <div class="col-md-6">
-            <% rightColumn.forEach(skill => { %>
+            <% rightGroups.forEach(group => { %>
+            <% if (group.name) { %>
+            <h5 class="font-weight-bold text-primary mt-4 mb-3"><%= group.name %></h5>
+            <% } %>
+            <% group.skills.forEach(skill => { %>
             <div class="skill mb-4">
-              <% if (skill.percent != null) { %>
+              <% if (skill.years != null) {
+                const progressPercent = Math.min(Math.round(skill.years * 20), 100)
+              %>
               <div class="d-flex justify-content-between">
                 <h6 class="font-weight-bold"><%= skill.name %></h6>
-                <h6 class="font-weight-bold"><%= skill.percent %>%</h6>
+                <h6 class="font-weight-bold"><%= progressPercent %>%</h6>
               </div>
               <div class="progress">
                 <div
                   class="progress-bar"
-                  style="background-color: hsl(<%= skill.percent * 1.2 %>, 70%, 35%);"
+                  style="background-color: hsl(<%= progressPercent * 1.2 %>, 70%, 35%);"
                   role="progressbar"
-                  aria-valuenow="<%= skill.percent %>"
+                  aria-valuenow="<%= progressPercent %>"
                   aria-valuemin="0"
                   aria-valuemax="100"
                 ></div>
@@ -289,6 +311,7 @@
               <h6 class="font-weight-bold"><%= skill.name %></h6>
               <% } %>
             </div>
+            <% }) %>
             <% }) %>
           </div>
         </div>

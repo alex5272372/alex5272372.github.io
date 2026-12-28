@@ -95,7 +95,7 @@ export const datasetSectionDefinitions = {
     kind: 'experience',
     options: idOptions('experience'),
     responsibilities: idOptions('responsibility'),
-    outcomes: idOptions('outcome'),
+    outcome: { label: 'Outcome', optional: true, options: idOptions('outcome') },
     technologies: idOptions('technology')
   },
   skill: { label: 'Skills', kind: 'ids', options: idOptions('skill') },
@@ -208,6 +208,10 @@ export const validateDataset = dataset => {
             throw new Error(`${responsibilityLabel} repeats responsibility ID ${responsibility.responsibilityId}.`)
           }
           responsibilityIds.add(responsibility.responsibilityId)
+          if (!datasetSectionDefinitions.experience.outcome.optional &&
+            !Object.hasOwn(responsibility, 'outcomeId')) {
+            throw new Error(`${responsibilityLabel} is missing the required outcome ID.`)
+          }
           if (Object.hasOwn(responsibility, 'outcomeId') &&
             (!Number.isSafeInteger(responsibility.outcomeId) ||
               !recordsById.outcome.has(responsibility.outcomeId))) {

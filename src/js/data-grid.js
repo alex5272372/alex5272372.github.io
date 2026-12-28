@@ -189,6 +189,7 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
     if (type === 'reference') {
       editor.dataset.reference = field.reference
       editor.dataset.multiple = String(multipleReference)
+      editor.dataset.optional = String(field.optional === true)
     }
     if (field.name === 'id') editor.readOnly = true
     if (!multilingual) {
@@ -244,8 +245,8 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       if (editor.dataset.type === 'reference') {
         const references = editor.dataset.multiple === 'true'
           ? readMultipleReferences(editor, recordIndex, field)
-          : readReferenceDropdown(editor, recordIndex, field)
-        entries.push([field, references])
+          : readReferenceDropdown(editor, recordIndex, field, editor.dataset.optional === 'true')
+        if (references !== undefined) entries.push([field, references])
         continue
       }
       if (editor.dataset.type === 'number') {
@@ -362,6 +363,9 @@ export default function createDataGrid({ grid, gridWrap, addRecordButton, setSta
       if (field.type === 'reference') {
         if (Object.hasOwn(field, 'multiple') && typeof field.multiple !== 'boolean') {
           throw new Error(`Reference field ${field.name} multiple must be a boolean.`)
+        }
+        if (Object.hasOwn(field, 'optional') && typeof field.optional !== 'boolean') {
+          throw new Error(`Reference field ${field.name} optional must be a boolean.`)
         }
         if (field.multiple) multipleReferencesFor(field)
         else validateReferenceField(field)

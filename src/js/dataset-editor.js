@@ -87,8 +87,11 @@ const createResponsibilityRow = value => {
   header.append(select)
   createActionGroup(header)
 
+  const outcomeDefinition = datasetSectionDefinitions.experience.outcome
   const outcome = createSelect(
-    datasetSectionDefinitions.experience.outcomes, value?.outcomeId, 'Outcome (optional)'
+    outcomeDefinition.options,
+    value?.outcomeId,
+    `${outcomeDefinition.label}${outcomeDefinition.optional ? ' (optional)' : ''}`
   )
   outcome.dataset.role = 'outcome-id'
   outcome.firstElementChild.textContent = 'No outcome'

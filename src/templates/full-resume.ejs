@@ -82,8 +82,19 @@ const printContacts = personalInfo.filter(item => ['phone', 'email'].includes(it
       <section class="full-resume-section">
         <h2><%= text.skills %></h2>
         <ul class="full-resume-skill-list">
-          <% skills.forEach(skill => { %>
-          <li><%= skill.name %></li>
+          <% skillGroups.forEach(group => { %>
+          <% if (group.name) { %>
+          <li class="full-resume-skill-group">
+            <strong><%= group.name %></strong>
+            <ul>
+              <% group.skills.forEach(skill => { %>
+              <li><%= skill.name %></li>
+              <% }) %>
+            </ul>
+          </li>
+          <% } else { %>
+          <li><%= group.skills[0].name %></li>
+          <% } %>
           <% }) %>
         </ul>
       </section>

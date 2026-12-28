@@ -2,12 +2,14 @@ import organizations from '../data/organization.json' with { type: 'json' }
 import personalInfo from '../data/personalInfo.json' with { type: 'json' }
 import positions from '../data/position.json' with { type: 'json' }
 import qualifications from '../data/qualification.json' with { type: 'json' }
+import skills from '../data/skill.json' with { type: 'json' }
 
 const referenceData = {
   organization: organizations.data,
   personalInfo: personalInfo.data,
   position: positions.data,
-  qualification: qualifications.data
+  qualification: qualifications.data,
+  skill: skills.data
 }
 
 const referenceRecordsFor = referenceName => {
@@ -52,7 +54,9 @@ export const configureReferenceDropdown = (dropdown, field) => {
   }
 }
 
-export const readReferenceDropdown = (dropdown, recordIndex, fieldName) => {
+export const readReferenceDropdown = (dropdown, recordIndex, fieldName, optional = false) => {
+  if (optional && !dropdown.value) return undefined
+
   const reference = referenceRecordsFor(dropdown.dataset.reference)
     .find(record => String(record.id) === dropdown.value)
   if (!reference) {
