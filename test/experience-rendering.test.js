@@ -256,6 +256,10 @@ test('experience positions, organizations and optional links render in every dat
         assert.equal(item.organization.name, name)
         assert.equal(item.organization.url, organization.url)
         const escapedName = ejs.escapeXML(name)
+        if (page === 'full-resume') {
+          const dates = `${data.formatDate(item.startDate, true)} - ${data.formatDate(item.endDate, true)}`
+          assert.ok(html.includes(dates), `${page} ${language}: full experience dates`)
+        }
         if (organization.url) {
           assert.ok(html.includes(`<a href="${ejs.escapeXML(organization.url)}">${escapedName}</a>`), `${page} ${language}: ${name}`)
         } else {

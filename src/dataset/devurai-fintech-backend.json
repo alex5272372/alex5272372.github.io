@@ -1,0 +1,56 @@
+{
+  "name": "Devurai Senior Backend-Focused Full-Stack Engineer",
+  "template": "print-resume",
+  "project": [],
+  "education": [4, 3, 1],
+  "experience": [
+    {
+      "experienceId": 23,
+      "responsibility": [
+        { "responsibilityId": 83, "technologyId": [62, 63, 65] },
+        { "responsibilityId": 68, "technologyId": [41, 60, 64] },
+        { "responsibilityId": 75, "technologyId": [39] },
+        { "responsibilityId": 82, "technologyId": [61] },
+        { "responsibilityId": 81, "technologyId": [59] }
+      ]
+    },
+    {
+      "experienceId": 22,
+      "responsibility": [
+        { "responsibilityId": 62, "technologyId": [27, 26, 29, 28] },
+        { "responsibilityId": 63, "technologyId": [23, 41] },
+        { "responsibilityId": 66, "technologyId": [9, 42] }
+      ]
+    },
+    {
+      "experienceId": 21,
+      "responsibility": [
+        { "responsibilityId": 56, "technologyId": [27, 26, 28, 36, 39, 40] },
+        { "responsibilityId": 47, "technologyId": [55] },
+        { "responsibilityId": 60, "technologyId": [1] },
+        { "responsibilityId": 58, "technologyId": [38, 52, 53, 54] },
+        { "responsibilityId": 57, "technologyId": [27, 26, 29, 37, 30, 31] },
+        { "responsibilityId": 61, "technologyId": [38, 52, 53, 54] }
+      ]
+    },
+    {
+      "experienceId": 19,
+      "responsibility": [
+        { "responsibilityId": 47, "technologyId": [28] }
+      ]
+    }
+  ],
+  "skill": [94, 72, 75, 54, 62, 89, 80, 100, 1, 68, 65, 69, 102, 103],
+  "recommendation": [],
+  "summaryId": 7,
+  "certification": [],
+  "language": [
+    { "code": "en", "level": "B2" },
+    { "code": "ru", "level": "C1" },
+    { "code": "ua", "level": "C1" },
+    { "code": "bg", "level": "B2" }
+  ],
+  "training": [],
+  "interest": [],
+  "qualification": []
+}

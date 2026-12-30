@@ -1,0 +1,41 @@
+{
+  "source": "https://djinni.co/jobs/860080-senior-full-stack-engineer-backend-focused-fi/",
+  "title": "Senior Full-Stack Engineer (Backend-Focused)",
+  "company": "Devurai",
+  "resumeDataset": "devurai-fintech-backend",
+  "projectOverview": "Build a fintech product from scratch for businesses to complete verification, top up a balance, issue corporate cards, and manage company expenses. The initial goal is to deliver an MVP in 2.5–3.5 months, covering verification in a processor's test environment, balance top-up, card issuance, payment, and reconciliation.",
+  "role": "Join as the first engineer on the fintech project. Devurai builds IT teams for businesses and describes its environment as low-bureaucracy, with a focus on practical processes, accountability, and impact on the client's product.",
+  "responsibilities": [
+    "Spend approximately 50% of the time on the product core, 20% on money flows and reconciliation, 20% on interfaces, and 10% on infrastructure and security",
+    "At the start, help choose the technology stack, write a 2–3 page architecture proposal, and present and defend it",
+    "Work across feature-level and business requirements: clarify needs, explore edge cases, and own implementation through release",
+    "Read processor documentation and payment-network rules, validate answers against primary sources, propose solutions, and write code daily"
+  ],
+  "requirements": [
+    "7+ years of software development experience, including 2+ years with systems that move money",
+    "Practical understanding of payment authorization, clearing, settlement, reconciliation, idempotency, and double-entry accounting",
+    "A production integration with a processor, bank, or payment service, including webhooks, retries, and failure handling",
+    "At least one system personally designed and delivered to production",
+    "Strong backend experience, preferably Node.js and TypeScript; Java is also considered",
+    "Full-stack capability across backend, PostgreSQL, a straightforward frontend, and hands-on cloud deployment",
+    "Independent work with business requirements and ownership of feature delivery",
+    "Daily use of Claude Code or a similar AI coding tool",
+    "KYC/KYB and transaction monitoring experience, including Sumsub",
+    "Cryptocurrency payments and stablecoins experience",
+    "English at B2+ for documentation, client communication, and provider calls"
+  ],
+  "niceToHave": [
+    "NestJS and React",
+    "Card processors such as Thredd, Marqeta, Galileo, Paymentology, or Enfuce",
+    "Mastercard or Visa rules and dispute handling",
+    "PCI DSS or ISO 27001",
+    "Experience as the first engineer in a startup"
+  ],
+  "workArrangement": "Flexible schedule; remote or hybrid work, with an office in central Kyiv.",
+  "hiringProcess": [
+    "Recruiter conversation, up to 40 minutes",
+    "Technical conversation with the Tech Lead, up to 90 minutes, without live coding; discuss a previous payment system and complete a design exercise",
+    "A 2–3 hour practical exercise using Claude: review a processor documentation excerpt and prepare an integration plan",
+    "Final conversation with the CEO"
+  ]
+}

@@ -268,11 +268,11 @@ export default function templateData(language = 'en', datasetName = 'portfolio')
       }))
     }
   })
-  const formatDate = value => {
+  const formatDate = (value, includeDay = false) => {
     if (!value) return ''
 
     const [year, month, day] = value.split('-').map(Number)
-    const options = day === 1
+    const options = day === 1 && !includeDay
       ? { month: 'long', year: 'numeric', timeZone: 'UTC' }
       : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
 

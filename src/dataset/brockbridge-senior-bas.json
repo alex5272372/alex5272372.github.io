@@ -1,0 +1,81 @@
+{
+  "name": "Brockbridge Senior BAS Developer",
+  "template": "print-resume",
+  "project": [],
+  "education": [3, 1],
+  "experience": [
+    {
+      "experienceId": 23,
+      "responsibility": [
+        { "responsibilityId": 68, "technologyId": [41, 60, 64] },
+        { "responsibilityId": 75, "technologyId": [39] }
+      ]
+    },
+    {
+      "experienceId": 22,
+      "responsibility": [
+        { "responsibilityId": 66, "technologyId": [9, 42] }
+      ]
+    },
+    {
+      "experienceId": 18,
+      "responsibility": [
+        { "responsibilityId": 42, "technologyId": [23, 24, 56] },
+        { "responsibilityId": 43, "technologyId": [8, 24] },
+        { "responsibilityId": 44, "technologyId": [8, 47] },
+        { "responsibilityId": 45, "technologyId": [] },
+        { "responsibilityId": 73, "technologyId": [] }
+      ]
+    },
+    {
+      "experienceId": 17,
+      "responsibility": [
+        { "responsibilityId": 40, "technologyId": [20, 18] },
+        { "responsibilityId": 41, "technologyId": [22, 15] }
+      ]
+    },
+    {
+      "experienceId": 16,
+      "responsibility": [
+        { "responsibilityId": 28, "technologyId": [8, 14] },
+        { "responsibilityId": 39, "technologyId": [8] },
+        { "responsibilityId": 41, "technologyId": [8, 15] }
+      ]
+    },
+    {
+      "experienceId": 15,
+      "responsibility": [
+        { "responsibilityId": 34, "technologyId": [8, 17] },
+        { "responsibilityId": 79, "technologyId": [8, 17] },
+        { "responsibilityId": 35, "technologyId": [8] },
+        { "responsibilityId": 80, "technologyId": [8] },
+        { "responsibilityId": 36, "technologyId": [8, 18] },
+        { "responsibilityId": 37, "technologyId": [8, 47] },
+        { "responsibilityId": 76, "technologyId": [8] },
+        { "responsibilityId": 74, "technologyId": [8] }
+      ]
+    },
+    {
+      "experienceId": 14,
+      "responsibility": [
+        { "responsibilityId": 31, "technologyId": [] },
+        { "responsibilityId": 78, "technologyId": [] },
+        { "responsibilityId": 32, "technologyId": [4, 15] },
+        { "responsibilityId": 33, "technologyId": [16] }
+      ]
+    }
+  ],
+  "skill": [2, 4, 5, 6, 11, 12, 13, 18, 19, 21, 22, 23, 49, 68, 89, 93, 101],
+  "recommendation": [],
+  "summaryId": 6,
+  "certification": [1, 2, 3],
+  "language": [
+    { "code": "en", "level": "B2" },
+    { "code": "ru", "level": "C1" },
+    { "code": "ua", "level": "C1" },
+    { "code": "bg", "level": "B2" }
+  ],
+  "training": [1, 3],
+  "interest": [],
+  "qualification": [6, 7, 8, 11, 12, 14]
+}
